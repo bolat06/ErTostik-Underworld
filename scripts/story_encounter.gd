@@ -131,6 +131,11 @@ func build_floor() -> void:
 	exit_marker.material_override = flat_material(Color("#9eefd2"))
 	exit_marker.position = EXIT_MARK + Vector3.UP * .075
 	geometry.add_child(exit_marker)
+	# the flat ring becomes a real portal
+	var portal_fx := preload("res://scripts/exit_portal.gd").new()
+	portal_fx.chapter = self
+	exit_marker.add_child(portal_fx)
+	exit_marker.mesh = null
 	for point: Vector3 in [Vector3(-1, 1.8, 7), Vector3(-2.75, 2.1, 1.9),
 			Vector3(2.75, 2.1, -1.5), Vector3(1.0, 1.9, -7)]:
 		var torch := OmniLight3D.new()

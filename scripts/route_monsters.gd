@@ -950,6 +950,8 @@ func _build_skeleton(beast: Beast) -> void:
 	var tints := {"mine": Color("#f3d9b0"), "lake": Color("#cfe9f2"), "shadow": Color("#d4c2ff"), "prison": Color("#ffc9b5"), "surface": Color("#f6e3bd")}
 	var info := MODELS.rig(beast.actor.body, {"file": "Skeleton_Warrior", "s": 1.55 * lerpf(.82, 1.0, beast.power),
 		"props": ["Skeleton_Axe"], "tint": tints.get(style, Color.WHITE)})
+	# KayKit models look down +Z; the game's actors look down -Z
+	(beast.actor.body.get_child(0) as Node3D).rotation.y = PI
 	beast.player = info.get("ap")
 	beast.actor.player = beast.player
 	if beast.player:

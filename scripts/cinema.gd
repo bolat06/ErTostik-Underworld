@@ -36,6 +36,7 @@ const ALLY_GIFTS := {
 	"tolagay": ["Тау көтерген күш: алып соққы", "Сила, поднявшая гору: удар великана", "The strength that lifted a mountain"],
 }
 ## Jam secret words: [kk, ru (official), en] + lowercase fragments to spot them in any language.
+const SHOW_WORD_PLAQUES := false
 const WORDS := {
 	"sacrifice": [["ҚҰРБАНДЫҚ", "ЖЕРТВА", "SACRIFICE"], ["жертв", "құрбанд", "sacrific"]],
 	"heir": [["МҰРАГЕР", "НАСЛЕДНИК", "HEIR"], ["наследник", "мұрагер", " heir"]],
@@ -353,9 +354,10 @@ func _process(delta: float) -> void:
 		for i in range(freed_count, freed.size()):
 			_rescued(String(freed[i]))
 		freed_count = freed.size()
-	# secret words in dialogue / hints
+	# secret words: the pop-up plaques were removed (players found them out of place);
+	# the words stay woven into the story itself. Set SHOW_WORD_PLAQUES to bring them back.
 	scan_clock -= delta
-	if scan_clock <= 0.0:
+	if SHOW_WORD_PLAQUES and scan_clock <= 0.0:
 		scan_clock = .25
 		var text := ""
 		var bar = chapter.get("bar")

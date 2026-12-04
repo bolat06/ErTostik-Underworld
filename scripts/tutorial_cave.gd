@@ -390,6 +390,7 @@ func _physics_process(delta: float) -> void:
 	var mv := movement_input() if not reading and hp > 0 else Vector3.ZERO
 	var aim := cursor_aim() if not reading and hp > 0 else Vector3.ZERO
 	step_player(delta, mv, Input.is_physical_key_pressed(KEY_SHIFT), aim)
+	update_blade(delta)
 	if hp > 0:
 		if lesson == Lesson.DODGE:
 			step_practice(delta)
@@ -1041,11 +1042,13 @@ func move_body(body: Node3D, offset: Vector3, radius: float) -> bool:
 	var before := body.position
 	var increments := maxi(1, ceili(Vector2(offset.x, offset.z).length() / .12))
 	var stride := offset / increments
+	# Something already overlaps us (a prop that just closed, a push): let the body slide back out.
+	var stuck := not walkable(body.position, radius)
 	for _i in increments:
 		for step in [Vector3(stride.x, 0, 0), Vector3(0, 0, stride.z)]:
 			var at: Vector3 = body.position + step
 			at.y = ground_height(at)
-			if walkable(at, radius):
+			if walkable(at, radius) or (stuck and walkable(at, radius * .3)):
 				body.position = at
 	return body.position.distance_squared_to(before) > .000001
 
@@ -1097,6 +1100,29 @@ func spawn_hero(at: Vector3) -> void:
 	if not visual:
 		Models.box(hero, Vector3.UP * .8, Vector3(.55, 1.6, .42), Color("#b98857"))
 	hero_player = animation_player(visual)
+	if visual:
+		hero_blade = visual.find_child("Attack_Sword", true, false) as Node3D
+
+
+## The drawn blade only shows in a fight; walking around, Er Tostik carries it in the scabbard.
+var hero_blade: Node3D
+var blade_time := 0.0
+
+
+func update_blade(delta: float) -> void:
+	if not is_instance_valid(hero_blade):
+		return
+	if not action.is_empty() or hp <= 0:
+		blade_time = 2.4
+	else:
+		for other in foes:
+			if is_instance_valid(other.body) and other.body.visible and other.hp > 0 and other.body.position.distance_to(hero.position) < 6.0:
+				blade_time = 2.4
+				break
+	blade_time = maxf(0.0, blade_time - delta)
+	var drawn := blade_time > 0.0
+	if hero_blade.visible != drawn:
+		hero_blade.visible = drawn
 
 
 func place_prop(scene: PackedScene, at: Vector3, size := 1.0) -> Props:
@@ -1262,6 +1288,12 @@ func build_chapter_hud(title_id: String) -> void:
 	meters.add_child(action_status)
 	bar = preload("res://scripts/chapter_hud.gd").new()
 	bar.build(canvas, hint, stats)
+	# clear key-cap action bar instead of the old text line
+	var actions := preload("res://scripts/action_bar.gd").new()
+	actions.host = self
+	actions.dialogue = bar.box
+	canvas.add_child(actions)
+	action_status.hide()
 	if has_method("summon_ally"):
 		bar.ally_requested.connect(Callable(self,"summon_ally"))
 	refresh_bar()
@@ -1289,8 +1321,6 @@ func refresh_resources() -> void:
 		return
 	mana_bar.value = mana
 	mana_text.text = Game.T("mana_stat", [roundi(mana), roundi(MAX_MANA)])
-	if expanded_story:
-		mana_text.text += "     " + Game.T("bandages", [dressings])
 	action_status.text = "%s   ·   %s   ·   %s" % [
 		Game.T("hud_roll", [_cooldown(roll_cd, 0.0)]),
 		Game.T("hud_heavy", [_cooldown(heavy_cd, HEAVY_COST)]),

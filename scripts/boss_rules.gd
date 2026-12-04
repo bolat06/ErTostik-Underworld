@@ -313,7 +313,8 @@ func _enrage() -> void:
 	embers.position.y = 1.0
 	rage_glow.add_child(embers)
 	var route = host.get("approach")
-	if route and route.get("pack"):
+	# Дүлей жын already summons his own servants in phase two
+	if id != "duley_zhyn" and route and route.get("pack"):
 		route.pack.call_adds()
 
 func movement_factor(at: Vector3) -> float:
