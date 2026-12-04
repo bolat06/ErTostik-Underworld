@@ -25,3 +25,11 @@ All short sound effects are synthesized in code (`scripts/sfx.gd`); no recorded 
 ## Other assets
 
 See `docs/ui/auction_ASSET_CREDITS.md` and `docs/ui/icons_ASSET_CREDITS.md`, and the 3D asset list in `docs/ertostik/asset-inventory.json`.
+
+## From the team's Expeditions V4 build
+
+Taken from the team's own parallel build "Er Tostik Expeditions V4" (same project, made for this jam):
+
+- `scripts/wayfinding.gd` — floor arrows, objective ring and the top objective card.
+- `scripts/peaceful_npcs.gd` and `art/characters/peaceful_npcs/` — five peaceful NPC models (Жырау Айбар, Ұста Кәрім, Кенші Саян, Саудагер Меруерт, Қақпа сақшысы). Their lines were rewritten for this build's levels.
+- `scripts/common_monster.gd` and `art/characters/common_monsters/` — Common Monsters Pack (Тас жын, Улы өрмекші, Жез сақшы, Су рухы, Көлеңке бөрі, От жын).

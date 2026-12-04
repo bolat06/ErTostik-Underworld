@@ -1,0 +1,167 @@
+{
+  "zhyrau": {
+    "model": "models/zhyrau.glb",
+    "height_m": 1.846,
+    "bones": 18,
+    "ambient": "Play_Dombra",
+    "clips": {
+      "Idle": {
+        "frames": 87,
+        "loop": true,
+        "duration_s": 2.9
+      },
+      "Walk": {
+        "frames": 33,
+        "loop": true,
+        "duration_s": 1.1
+      },
+      "Talk": {
+        "frames": 60,
+        "loop": true,
+        "duration_s": 2.0
+      },
+      "Gesture": {
+        "frames": 35,
+        "loop": false,
+        "duration_s": 1.166667
+      },
+      "Play_Dombra": {
+        "frames": 100,
+        "loop": true,
+        "duration_s": 3.333333
+      }
+    }
+  },
+  "smith": {
+    "model": "models/smith.glb",
+    "height_m": 1.839,
+    "bones": 16,
+    "ambient": "Inspect_Hammer",
+    "clips": {
+      "Idle": {
+        "frames": 87,
+        "loop": true,
+        "duration_s": 2.9
+      },
+      "Walk": {
+        "frames": 33,
+        "loop": true,
+        "duration_s": 1.1
+      },
+      "Talk": {
+        "frames": 60,
+        "loop": true,
+        "duration_s": 2.0
+      },
+      "Gesture": {
+        "frames": 35,
+        "loop": false,
+        "duration_s": 1.166667
+      },
+      "Inspect_Hammer": {
+        "frames": 74,
+        "loop": false,
+        "duration_s": 2.466667
+      }
+    }
+  },
+  "miner": {
+    "model": "models/miner.glb",
+    "height_m": 1.685,
+    "bones": 16,
+    "ambient": "Check_Lamp",
+    "clips": {
+      "Idle": {
+        "frames": 87,
+        "loop": true,
+        "duration_s": 2.9
+      },
+      "Walk": {
+        "frames": 33,
+        "loop": true,
+        "duration_s": 1.1
+      },
+      "Talk": {
+        "frames": 60,
+        "loop": true,
+        "duration_s": 2.0
+      },
+      "Gesture": {
+        "frames": 35,
+        "loop": false,
+        "duration_s": 1.166667
+      },
+      "Check_Lamp": {
+        "frames": 74,
+        "loop": false,
+        "duration_s": 2.466667
+      }
+    }
+  },
+  "trader": {
+    "model": "models/trader.glb",
+    "height_m": 1.838,
+    "bones": 18,
+    "ambient": "Count_Coins",
+    "clips": {
+      "Idle": {
+        "frames": 87,
+        "loop": true,
+        "duration_s": 2.9
+      },
+      "Walk": {
+        "frames": 33,
+        "loop": true,
+        "duration_s": 1.1
+      },
+      "Talk": {
+        "frames": 60,
+        "loop": true,
+        "duration_s": 2.0
+      },
+      "Gesture": {
+        "frames": 35,
+        "loop": false,
+        "duration_s": 1.166667
+      },
+      "Count_Coins": {
+        "frames": 74,
+        "loop": false,
+        "duration_s": 2.466667
+      }
+    }
+  },
+  "gatekeeper": {
+    "model": "models/gatekeeper.glb",
+    "height_m": 1.958,
+    "bones": 18,
+    "ambient": "Raise_Lantern",
+    "clips": {
+      "Idle": {
+        "frames": 87,
+        "loop": true,
+        "duration_s": 2.9
+      },
+      "Walk": {
+        "frames": 33,
+        "loop": true,
+        "duration_s": 1.1
+      },
+      "Talk": {
+        "frames": 60,
+        "loop": true,
+        "duration_s": 2.0
+      },
+      "Gesture": {
+        "frames": 35,
+        "loop": false,
+        "duration_s": 1.166667
+      },
+      "Raise_Lantern": {
+        "frames": 74,
+        "loop": false,
+        "duration_s": 2.466667
+      }
+    }
+  }
+}

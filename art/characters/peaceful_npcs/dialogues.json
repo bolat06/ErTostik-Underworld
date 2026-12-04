@@ -1,0 +1,62 @@
+{
+  "gatekeeper": {
+    "zone": "prologue",
+    "name": ["Қақпа сақшысы", "Хранитель врат", "Gatekeeper"],
+    "position": [9.4, 0.0, 9.2],
+    "yaw": 200,
+    "tint": "#f0d79a",
+    "lines": [
+      ["Әр порталдың арғы жағында жаңа әлем, жаңа жұмбақ күтіп тұр, батыр.", "За каждым порталом тебя ждёт новый мир и новая загадка, батыр.", "Beyond every portal waits a new world and a new riddle, batyr."],
+      ["Адасып кетсең, жоғарыдағы жазуға және еденде жанған жебелерге қара — олар келесі мақсатқа апарады.", "Если заблудишься, смотри на надпись сверху и светящиеся стрелки на полу: они ведут к следующей цели.", "If you get lost, look at the card above and the glowing arrows on the floor: they lead to the next goal."],
+      ["Жаудың соққысы ағарып жарқ етсе — Space басып секір. Сосын бар күшіңмен қайтар.", "Когда удар врага вспыхивает белым, жми Space и уходи. Потом бей в ответ.", "When a foe's strike flashes white, press Space to roll away. Then strike back."]
+    ]
+  },
+  "zhyrau": {
+    "zone": "cave",
+    "name": ["Жырау Айбар", "Жырау Айбар", "Aibar the Zhyrau"],
+    "position": [-6.2, 6.4, 44.2],
+    "yaw": 30,
+    "tint": "#f5c590",
+    "lines": [
+      ["Жолың болсын, Ер Төстік! Бұл үңгірдің жырын мен ғана білемін.", "Доброго пути, Ер Төстік! Песню этой пещеры знаю только я.", "Safe travels, Er Tostik! Only I still know the song of this cave."],
+      ["Жол екіге айырылады. Әр қанатта күзет пен мөр-тетік бар. Күзетті жеңіп, тетікті бұрасаң, төменгі қақпа ашылады.", "Путь расходится надвое. В каждом крыле стража и печать-рычаг. Победи стражу, поверни рычаг — и нижние врата откроются.", "The path splits in two. Each wing holds guards and a seal lever. Beat the guards, pull the lever, and the lower gate opens."],
+      ["Екі мөрді де оятсаң, шығыстағы қойма ашылады. Ал Көнаяқпен кездескенде — құйрығынан сақ бол.", "Разбудишь обе печати — откроется кладовая на востоке. А при встрече с Көнаяқом берегись его хвоста.", "Wake both seals and the eastern vault opens. And when you meet Konayak, beware of its tail."]
+    ]
+  },
+  "smith": {
+    "zone": "mine",
+    "name": ["Ұста Кәрім", "Кузнец Карим", "Karim the Smith"],
+    "position": [-4.4, 6.4, 43.4],
+    "yaw": 35,
+    "tint": "#f0a55e",
+    "lines": [
+      ["Мына балғаны көрдің бе? Көк бұқаның мүйізіне тиіп майысып қалды.", "Видишь этот молот? Он погнулся о рога Көк бұқа.", "See this hammer? It bent on the horns of Kok Buka."],
+      ["Бұқа басын төмен иіп, тұяғымен жер тарпыса — шабуылға дайындалып жатыр. Space басып бүйірге секір.", "Если бык опускает голову и роет землю — сейчас бросится. Жми Space и уходи вбок.", "When the bull lowers its head and paws the ground, it is about to charge. Press Space and roll aside."],
+      ["Вагонетканың алдына тұр да, соңғы сәтте секір — бұқа вагонеткаға соғылып, сауыты сынады. Сол кезде C-мен ауыр соққы жаса.", "Встань перед вагонеткой и отпрыгни в последний миг: бык врежется в неё и расколет броню. Тогда бей тяжёлым ударом на C.", "Stand in front of a mine cart and roll away at the last moment: the bull crashes into it and cracks its armour. Then land a heavy blow with C."]
+    ]
+  },
+  "miner": {
+    "zone": "mine",
+    "name": ["Кенші Саян", "Шахтёр Саян", "Sayan the Miner"],
+    "position": [4.3, 6.4, 51.6],
+    "yaw": 220,
+    "tint": "#ffd36e",
+    "lines": [
+      ["Шамым әлі жанып тұр, демек ауа таза. Бірақ шахтаның төменгі жағын Жезтырнақтар басып алды.", "Лампа горит — значит, воздух чистый. Но нижнюю шахту заняли Жезтырнаки.", "My lamp still burns, so the air is clean. But the lower mine is taken by the Zheztyrnaks."],
+      ["Вагонетканың жанындағы күзетшілерді қуып шық. Сосын тетікті E-мен бас — вагонетка жолды ашады.", "Прогони стражу у вагонетки. Потом нажми E у рычага — вагонетка откроет путь.", "Drive off the guards near the cart. Then press E at its lever and the cart will clear the way."],
+      ["Жезтырнақ үш рет қатарынан тырнайды. Үшінші соққыдан кейін ғана шабуылға шық.", "Жезтырнак бьёт трижды подряд. Атакуй только после третьего удара.", "A Zheztyrnak claws three times in a row. Strike back only after the third swipe."]
+    ]
+  },
+  "trader": {
+    "zone": "lake",
+    "name": ["Саудагер Меруерт", "Торговка Меруерт", "Meruert the Trader"],
+    "position": [-5.6, 6.4, 50.8],
+    "yaw": 140,
+    "tint": "#8fe0e8",
+    "lines": [
+      ["Теңгелерім түгел ме екен... Иә, түгел. Көлтаусардың мекеніне қош келдің!", "Монеты все на месте... да, все. Добро пожаловать в обитель Көлтаусара!", "Are all my coins here... yes, all of them. Welcome to the home of Koltausar!"],
+      ["Аралдардағы екі тетікті бұрасаң, су тартылып, көпір шығады. Бірақ әр аралды күзет қорғайды.", "Поверни два рычага на островах — вода уйдёт и появится мост. Но каждый остров охраняет стража.", "Turn the two levers on the islands and the water drains to raise a bridge. But guards watch each island."],
+      ["Үббе толқын жібергенде су шетінен алыс тұр. Ал жолда Алдар Көсенің дүкенін көрсең — таңғыш алып ал.", "Когда Үббе пускает волну, держись подальше от воды. А увидишь лавку Алдара Көсе — купи перевязку.", "When Ubbe sends a wave, keep away from the water's edge. And if you see Aldar Kose's stall, buy a bandage."]
+    ]
+  }
+}

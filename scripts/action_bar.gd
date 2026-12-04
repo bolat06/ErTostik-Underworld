@@ -13,6 +13,7 @@ const SLOTS := [
 	["C", "strike", "bar_strike", "heavy_cd", "HEAVY_COST"],
 	["R", "magic", "bar_magic", "magic_cd", "MAGIC_COST"],
 	["Space", "roll", "bar_roll", "roll_cd", ""],
+	["X", "bow", "bar_bow", "bow_cd", "BOW_COST"],
 	["Q", "ally", "bar_ally", "", ""],
 	["V", "bandage", "bar_bandage", "", ""],
 	["E", "hand", "bar_use", "", ""],
@@ -31,8 +32,8 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	var width := SLOTS.size() * SLOT.x + (SLOTS.size() - 1) * GAP
 	# nudged right so it never touches the health panel in the bottom-left corner
-	offset_left = -width * .5 + 24
-	offset_right = width * .5 + 24
+	offset_left = -width * .5 + 44
+	offset_right = width * .5 + 44
 	offset_top = -SLOT.y - 44
 	offset_bottom = -18
 
@@ -57,7 +58,10 @@ func _process(delta: float) -> void:
 func _cooldown(field: String) -> float:
 	if field.is_empty():
 		return 0.0
-	var value: float = float(host.get(field))
+	var raw = host.get(field)
+	if raw == null:
+		return 0.0
+	var value: float = float(raw)
 	# remember the longest value seen so the sweep shows the fraction left
 	if value > float(peak.get(field, 0.0)) + .01:
 		peak[field] = value
@@ -92,6 +96,8 @@ func _draw() -> void:
 			usable = int(host.get("dressings")) > 0 and bool(host.get("expanded_story"))
 		elif info[1] == "ally":
 			usable = not ally.is_empty() and cd <= 0.0
+		elif info[1] == "bow":
+			usable = usable and host.get("bow_cd") != null and bool(host.get("expanded_story"))
 		var tint := READY if usable else Color("#7c8790")
 		draw_rect(box, DARK)
 		draw_rect(box, FRAME if usable else Color("#56606a"), false, 2.0)
@@ -169,6 +175,11 @@ func _icon(kind: String, c: Vector2, tint: Color) -> void:
 			draw_line(c + Vector2(0, 0), c + Vector2(11, -11), tint, 3.0)
 			draw_line(c + Vector2(0, 10), c + Vector2(-7, 18), tint, 3.0)
 			draw_line(c + Vector2(0, 10), c + Vector2(7, 18), tint, 3.0)
+		"bow":
+			draw_arc(c + Vector2(6, 0), 16.0, PI * .55, PI * 1.45, 18, tint, 3.0, true)
+			draw_line(c + Vector2(-0.5, -15), c + Vector2(-0.5, 15), Color(tint, .7), 1.5)
+			draw_line(c + Vector2(-14, 0), c + Vector2(15, 0), tint, 2.5)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(17, 0), c + Vector2(10, -5), c + Vector2(10, 5)]), tint)
 		"hand":
 			draw_circle(c + Vector2(0, 4), 9.0, tint)
 			for k in 4:

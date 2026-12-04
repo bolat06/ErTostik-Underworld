@@ -79,6 +79,7 @@ func starting_position() -> Vector3:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
+	bow_cd = maxf(0.0, bow_cd - delta)
 	if expanded_story:
 		wind_time = maxf(0, wind_time-delta)
 		echo_guard = maxf(0, echo_guard-delta)
@@ -239,12 +240,61 @@ func _unhandled_input(event: InputEvent) -> void:
 					tolagay_strike()
 				get_viewport().set_input_as_handled()
 				return
+			KEY_X:
+				if expanded_story:
+					shoot_bow(facing_aim())
+					get_viewport().set_input_as_handled()
+					return
 			KEY_R:
 				if not expanded_story or hp <= 0:
 					retry_fight()
 					get_viewport().set_input_as_handled()
 					return
 	super._unhandled_input(event)
+
+
+const BOW = preload("res://scripts/bow.gd")
+const BOW_COST := BOW.COST
+var bow: Node3D
+var bow_cd := 0.0
+
+
+## X: loose an arrow along the aim. Short draw time and a little mana, so the sword stays primary.
+func shoot_bow(direction: Vector3) -> bool:
+	if reading or hp <= 0 or finished or bow_cd > 0.0 or mana < BOW.COST or not action.is_empty():
+		Sfx.play("click", -10.0, .7)
+		return false
+	if not is_instance_valid(bow):
+		bow = BOW.new()
+		bow.name = "Bow"
+		bow.chapter = self
+		effects.add_child(bow)
+	mana -= BOW.COST
+	mana_pause = .8
+	bow_cd = BOW.DRAW
+	face(hero, direction)
+	bow.shoot(hero.global_position, direction)
+	refresh_resources()
+	return true
+
+
+func bow_hit(target: Foe, at: Vector3) -> void:
+	var damage := filtered_foe_damage(target, hero_damage(BOW.DAMAGE))
+	if is_instance_valid(target.common) and target.common.blocks(hero.position):
+		damage = 0
+	if damage <= 0:
+		CombatFeedback.show_damage(effects, target.body.position, Game.T("blocked"), Color("#adcae4"))
+		return
+	target.hp = maxi(0, target.hp - damage)
+	impact(at)
+	Juice.flash(target.body, 1.0)
+	if target.hp > 0 and is_instance_valid(target.common):
+		target.common.hurt()
+	CombatFeedback.show_damage(effects, target.body.position, str(damage), Color("#ffe3a0"))
+	if target.hp == 0 and not side_enemy_defeated(target):
+		remove_foe(target)
+	else:
+		update_hud()
 
 
 func select_enemy(index: int) -> void:

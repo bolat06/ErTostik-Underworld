@@ -175,7 +175,7 @@ func speed_bonus() -> float:
 func wayfinding_goal() -> Dictionary:
 	if approach and not approach.boss_ready:
 		return approach.next_goal()
-	if gate_open or bool(get("victory")):
+	if gate_open or get("victory") == true:
 		return {"id": "exit", "at": EXIT_MARK, "label": Game.T("way_portal"), "key": "E"}
 	return {}
 

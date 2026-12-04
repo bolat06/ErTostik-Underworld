@@ -68,6 +68,7 @@ enum Lesson { TALK_TO_MARMOT, RUN, HIT_DUMMY, DODGE, FIGHT, OPEN_CHEST, EXIT_CAV
 class Foe:
 	extends RefCounted
 	var body: Node3D
+	var common: Node3D  # Common Monsters Pack brain, when the foe has one
 	var player: AnimationPlayer
 	var clips: Dictionary
 	var home: Vector3
@@ -415,6 +416,7 @@ func _physics_process(delta: float) -> void:
 	highlight_prompts(delta)
 	update_danger(delta)
 	update_wayfinding()
+	update_villagers()
 	refresh_bar()
 	if tile(hero.position) != last_tile:
 		refresh_route()
@@ -451,6 +453,48 @@ func update_wayfinding() -> void:
 	wayfinder.update_goal(camera, hero.position, target, walkable, ground_height, "")
 	for crumb in crumbs:
 		crumb.visible = false
+
+
+const VILLAGERS = preload("res://scripts/peaceful_npcs.gd")
+var villagers: Node3D
+
+
+## which peaceful-NPC zone this chapter shows (see art/characters/peaceful_npcs/dialogues.json)
+func villager_zone() -> String:
+	if not expanded_story:
+		return ""
+	var route = get("approach")
+	if route:
+		return str(route.get("style_name"))
+	return "prologue" if get_script().resource_path.ends_with("tutorial_cave.gd") else ""
+
+
+func update_villagers() -> void:
+	if not is_instance_valid(villagers):
+		var zone := villager_zone()
+		if zone.is_empty():
+			return
+		villagers = VILLAGERS.new()
+		villagers.name = "Villagers"
+		add_child(villagers)
+		villagers.populate(zone, int(Game.data.get("lang", 0)), "E")
+		villagers.conversation_closed.connect(func(): reading = false)
+	villagers.update_markers(hero.position)
+
+
+## E next to a villager opens / pages their talk; returns false when nobody is near
+func talk_to_villager() -> bool:
+	if not is_instance_valid(villagers) or hp <= 0:
+		return false
+	if not villagers.active() and reading:
+		return false
+	if villagers.interact(hero.position, true):
+		reading = villagers.active()
+		if reading:
+			motion_velocity = Vector3.ZERO
+			Sfx.play("blip")
+		return true
+	return false
 
 
 var step_clock := 0.0
@@ -537,6 +581,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.physical_keycode if event.physical_keycode != 0 else event.keycode:
 			KEY_ESCAPE:
+				if is_instance_valid(villagers) and villagers.dismiss():
+					reading = false
+					get_viewport().set_input_as_handled()
+					return
 				# story chapters pause; the old developer scenes still leave at once
 				if expanded_story:
 					var pause := preload("res://scripts/pause_menu.gd").new()
@@ -544,7 +592,9 @@ func _unhandled_input(event: InputEvent) -> void:
 					add_child(pause)
 				else:
 					exit(false)
-			KEY_E, KEY_F: interact()
+			KEY_E, KEY_F:
+				if not talk_to_villager():
+					interact()
 			KEY_SPACE:
 				if not reading:
 					var direction := movement_input()
@@ -827,6 +877,9 @@ func hit_foe(foe: Foe) -> void:
 	if damage > 0 and hit_targets.is_empty():
 		crit_charge = 0 if critical_swing else mini(100, crit_charge + 25)
 	hit_targets.append(foe.body)
+	# the copper guard raises its shield: quick swings bounce off, a heavy blow breaks through
+	if is_instance_valid(foe.common) and action.begins_with("Attack") and foe.common.blocks(hero.position):
+		damage = 0
 	if damage <= 0:
 		CombatFeedback.show_damage(effects, foe.body.position, Game.T("blocked"), Color("#adcae4"))
 		return
@@ -843,7 +896,9 @@ func hit_foe(foe: Foe) -> void:
 		push.y = 0
 		if push.length_squared() > .001:
 			move_body(foe.body, push.normalized() * (1.1 if heavy else .55), .3)
-		if foe.hp > 0 and foe.player and foe.player.has_animation("Hit"):
+		if foe.hp > 0 and is_instance_valid(foe.common):
+			foe.common.hurt()
+		elif foe.hp > 0 and foe.player and foe.player.has_animation("Hit"):
 			foe.player.play("Hit", .05)
 	if critical_swing or action == "Heavy_Attack" or action == "Special_Ability":
 		Juice.kick(camera, .16 if critical_swing else .1)

@@ -26,8 +26,27 @@ const STATS := {
 	"spider": [58, 3.3, 10, .55],
 	"frog": [92, 0.0, 11, .6],
 	"mystan": [52, 2.3, 8, .4],
+	# common pack: only hp and body radius are used here; damage comes from the pack's tuning
+	"tas_zhyn": [70, 0.0, 0, .4],
+	"uly_ormekshi": [72, 0.0, 0, .45],
+	"zhez_sakshy": [96, 0.0, 0, .45],
+	"su_ruhy": [74, 0.0, 0, .4],
+	"kolenke_bori": [84, 0.0, 0, .42],
+	"ot_zhyn": [90, 0.0, 0, .42],
 }
 const POISON := Color("#9fe04a")
+## Common Monsters Pack (from Expeditions V4): animated rigs with their own brain (common_monster.gd).
+## Difficulty climbs with the chapter: stone golem -> poison spider -> copper guard -> water spirit
+## -> shadow wolf -> fire imp. They hold the extra rooms so each floor takes real fighting.
+const COMMON = preload("res://scripts/common_monster.gd")
+const COMMON_KINDS := ["tas_zhyn", "uly_ormekshi", "zhez_sakshy", "su_ruhy", "kolenke_bori", "ot_zhyn"]
+const EXTRA := {
+	"mine": ["tas_zhyn", "zhez_sakshy", "tas_zhyn"],
+	"lake": ["uly_ormekshi", "su_ruhy", "uly_ormekshi"],
+	"shadow": ["uly_ormekshi", "kolenke_bori", "su_ruhy"],
+	"prison": ["zhez_sakshy", "kolenke_bori", "kolenke_bori"],
+	"surface": ["kolenke_bori", "ot_zhyn", "ot_zhyn"],
+}
 
 
 class Beast:
@@ -54,6 +73,7 @@ class Beast:
 	var combo := 0
 	var fled := false
 	var strafe := 1.0
+	var brain: Node3D
 
 
 var host: Node3D
@@ -83,6 +103,8 @@ func _init(chapter: Node3D, owner: RefCounted, style_name: String) -> void:
 
 func reset() -> void:
 	for beast in beasts:
+		if is_instance_valid(beast.brain):
+			beast.brain.dispose()
 		if is_instance_valid(beast.actor.body) and not beast.actor.body.is_queued_for_deletion():
 			beast.actor.body.queue_free()
 		host.foes.erase(beast.actor)
@@ -109,6 +131,10 @@ func reset() -> void:
 	pair = MIX[style][1]
 	for i in mini(2, lair.size()):
 		_place("lair%d" % i, pair[i], lair[i], false)
+	var extra: Array = EXTRA.get(style, [])
+	var spots := _lair_points(2 + extra.size(), 5.0)
+	for i in range(2, spots.size()):
+		_place("extra%d" % (i - 2), extra[i - 2], spots[i], false)
 
 
 func _place(key: String, kind: String, at: Vector3, buried: bool, power := 1.0) -> Beast:
@@ -134,6 +160,8 @@ func _place(key: String, kind: String, at: Vector3, buried: bool, power := 1.0) 
 			_build_frog(beast)
 		"mystan":
 			_build_mystan(beast)
+		_:
+			_build_common(beast)
 	host.face(beast.actor.body, Vector3.BACK)
 	if buried:
 		beast.asleep = true
@@ -145,7 +173,7 @@ func _place(key: String, kind: String, at: Vector3, buried: bool, power := 1.0) 
 	return beast
 
 
-func _lair_points() -> Array[Vector3]:
+func _lair_points(count := 2, spacing := 7.0) -> Array[Vector3]:
 	var picks: Array[Vector3] = []
 	var rooms: Array = route.data.rooms.duplicate()
 	rooms.sort_custom(func(a: Array, b: Array): return a[2] * a[3] > b[2] * b[3])
@@ -164,13 +192,13 @@ func _lair_points() -> Array[Vector3]:
 			if Vector2(control[0], control[1]).distance_to(c) < 2.6:
 				clash = true
 		for other in picks:
-			if Vector2(other.x, other.z).distance_to(c) < 7.0:
+			if Vector2(other.x, other.z).distance_to(c) < spacing:
 				clash = true
 		var at := Vector3(c.x, 3.2, c.y)
 		if clash or not host.walkable(at, .62):
 			continue
 		picks.append(at)
-		if picks.size() == 2:
+		if picks.size() == count:
 			break
 	return picks
 
@@ -205,7 +233,9 @@ func defeat(target: RefCounted) -> bool:
 		JUICE.death(host.effects, body, tint, beast.kind in ["skeleton", "mystan"])
 		JUICE.kick(host.camera, .18)
 		Sfx.play("down")
-		if beast.player:
+		if is_instance_valid(beast.brain):
+			beast.brain.die()
+		elif beast.player:
 			host.play(beast.player, "Death_A" if beast.kind == "skeleton" else "Death")
 		elif is_instance_valid(beast.rig):
 			var flip := beast.rig.create_tween()
@@ -277,6 +307,15 @@ func tick(delta: float) -> void:
 		var to_hero: Vector3 = hero.position - body.position
 		var same_floor := absf(to_hero.y) < 1.2
 		to_hero.y = 0
+		if is_instance_valid(beast.brain):
+			# the pack's own brain: chase, telegraph, strike, leash home
+			if not beast.awake and same_floor and to_hero.length() < 7.6 and not host.reading:
+				_wake(beast)
+			if beast.awake and same_floor and not host.reading:
+				beast.brain.tick(delta)
+			else:
+				beast.brain.animation.advance(delta)
+			continue
 		if not beast.awake:
 			if same_floor and to_hero.length() < 7.6 and not host.reading:
 				_wake(beast)
@@ -691,6 +730,26 @@ func _walk(beast: Beast, dir: Vector3, speed: float, delta: float, turn := true)
 	if beast.player:
 		host.play(beast.player, "Walking_D_Skeletons" if beast.kind == "skeleton" else "Walk")
 	return moved
+
+
+func _build_common(beast: Beast) -> void:
+	var body: Node3D = beast.actor.body
+	var brain := COMMON.new()
+	brain.name = "Brain"
+	body.add_child(brain)
+	brain.setup(beast.kind, host.hero, host.effects,
+		func(offset: Vector3, radius: float) -> bool: return host.move_body(body, offset, radius),
+		func(a: Vector3, b: Vector3) -> bool: return _open_line(a, b, .15),
+		func(amount: int) -> bool:
+			if not _can_hurt():
+				return false
+			host.take_arena_damage(amount + tier)
+			return true,
+		12.5, 1.6)
+	beast.brain = brain
+	# the pack is modelled small; enlarge so it reads at the iso camera distance
+	body.scale = Vector3.ONE * {"uly_ormekshi": 1.6, "kolenke_bori": 1.45, "su_ruhy": 1.3}.get(beast.kind, 1.2)
+	beast.actor.common = brain
 
 
 func _idle_anim(beast: Beast, delta: float) -> void:
