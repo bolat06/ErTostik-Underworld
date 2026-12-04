@@ -36,6 +36,8 @@ func show_menu() -> void:
 	background.color = Color("#10191b")
 	menu.add_child(background)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.material = _menu_backdrop()
+	_menu_embers(menu)
 	var margin := MarginContainer.new()
 	menu.add_child(margin)
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -53,9 +55,20 @@ func show_menu() -> void:
 	column.add_theme_constant_override("separation", 12)
 	row.add_child(column)
 	var completed := int(Game.data.chapter) >= LEVELS.size()
-	var title := _label(column, "Ер Төстік", 66, Color("#f0dca9"))
+	var jam := _label(column, "DUNGEON GAMEJAM SU 2026", 13, Color("#c9a35e"))
+	jam.add_theme_constant_override("outline_size", 0)
+	var title := _label(column, "Ер Төстік", 84, Color("#f6dfa4"))
 	title.add_theme_font_override("font", Game.font)
-	_label(column, Game.T("campaign_subtitle"), 31, Color("#a9cfba"))
+	title.add_theme_color_override("font_shadow_color", Color(1, .62, .2, .45))
+	title.add_theme_constant_override("shadow_outline_size", 22)
+	title.add_theme_constant_override("shadow_offset_y", 0)
+	title.add_theme_color_override("font_outline_color", Color("#3a2410"))
+	title.add_theme_constant_override("outline_size", 6)
+	title.pivot_offset = Vector2(220, 50)
+	var breathe := title.create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+	breathe.tween_property(title, "modulate", Color(1.12, 1.06, .95), 2.2)
+	breathe.tween_property(title, "modulate", Color.WHITE, 2.2)
+	_label(column, Game.T("campaign_subtitle"), 33, Color("#a9e0cf"))
 	var rule := HSeparator.new()
 	column.add_child(rule)
 	if completed:
@@ -106,7 +119,86 @@ func show_menu() -> void:
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	art.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	art.modulate = Color("#e8d7b8")
+	art.material = _soft_edges()
 	row.add_child(art)
+	menu.modulate.a = 0.0
+	menu.create_tween().tween_property(menu, "modulate:a", 1.0, .7)
+
+## Animated backdrop: deep cave gradient, slow fog and the swirling black gate (Қара қақпа) behind the hero.
+func _menu_backdrop() -> ShaderMaterial:
+	var shader := Shader.new()
+	shader.code = """
+shader_type canvas_item;
+float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float noise(vec2 p) {
+	vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash(i), hash(i + vec2(1, 0)), f.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), f.x), f.y);
+}
+float fbm(vec2 p) { float v = 0.0; float a = 0.5; for (int i = 0; i < 5; i++) { v += a * noise(p); p *= 2.03; a *= 0.5; } return v; }
+void fragment() {
+	vec2 uv = UV;
+	vec2 aspect = vec2(SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x, 1.0);
+	vec3 col = mix(vec3(0.035, 0.05, 0.06), vec3(0.08, 0.04, 0.09), uv.y);
+	float fog = fbm(uv * 3.0 + vec2(TIME * 0.02, -TIME * 0.015));
+	col += vec3(0.05, 0.11, 0.10) * fog * 0.9;
+	vec2 c = (uv - vec2(0.73, 0.5)) * aspect;
+	float r = length(c);
+	float a = atan(c.y, c.x);
+	float swirl = fbm(vec2(a * 2.0 + r * 6.0 - TIME * 0.35, r * 4.0 - TIME * 0.2));
+	float ring = smoothstep(0.42, 0.30, r) * smoothstep(0.12, 0.30, r);
+	vec3 gate = mix(vec3(0.45, 0.12, 0.65), vec3(0.15, 0.75, 0.7), swirl);
+	col += gate * ring * (0.35 + swirl * 0.55);
+	col += vec3(1.0, 0.55, 0.2) * smoothstep(0.45, 0.33, r) * smoothstep(0.30, 0.34, r) * 0.35;
+	col *= 1.0 - smoothstep(0.12, 0.0, r) * 0.85;
+	float vig = smoothstep(1.1, 0.35, length((uv - 0.5) * vec2(1.25, 1.0)));
+	COLOR = vec4(col * vig, 1.0);
+}
+"""
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	return material
+
+
+## The portrait melts into the backdrop instead of ending in a hard rectangle.
+func _soft_edges() -> ShaderMaterial:
+	var shader := Shader.new()
+	shader.code = """
+shader_type canvas_item;
+void fragment() {
+	vec4 t = texture(TEXTURE, UV);
+	vec2 d = abs(UV - 0.5) * 2.0;
+	float edge = (1.0 - smoothstep(0.62, 1.0, d.x)) * (1.0 - smoothstep(0.62, 1.0, d.y));
+	COLOR = vec4(t.rgb * COLOR.rgb, t.a * edge);
+}
+"""
+	var material := ShaderMaterial.new()
+	material.shader = shader
+	return material
+
+
+func _menu_embers(parent: Control) -> void:
+	var embers := CPUParticles2D.new()
+	embers.amount = 70
+	embers.lifetime = 7.0
+	embers.preprocess = 7.0
+	embers.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	embers.emission_rect_extents = Vector2(700, 20)
+	embers.position = Vector2(640, 760)
+	embers.direction = Vector2.UP
+	embers.spread = 18.0
+	embers.gravity = Vector2.ZERO
+	embers.initial_velocity_min = 30.0
+	embers.initial_velocity_max = 90.0
+	embers.scale_amount_min = 1.5
+	embers.scale_amount_max = 4.0
+	embers.color = Color("#ffb45a")
+	var fade := Gradient.new()
+	fade.set_color(0, Color(1, .8, .5, 0))
+	fade.set_color(1, Color(1, .4, .2, 0))
+	fade.add_point(.2, Color(1, .75, .4, .9))
+	embers.color_ramp = fade
+	parent.add_child(embers)
+
 
 func _label(parent: Control, caption: String, pts: int, color: Color) -> Label:
 	var label := Label.new()

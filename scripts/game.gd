@@ -12,7 +12,7 @@ const Heroes = preload("res://scripts/heroes.gd")
 
 var save_path := "user://save.json"
 var data := {}
-var font: FontFile
+var font: Font
 var test_role := ""
 
 func _ready() -> void:
@@ -21,7 +21,11 @@ func _ready() -> void:
 		if a.begins_with("--test-"):
 			test_role = a.substr(7)
 			save_path = "user://save_test_%s.json" % test_role
-	font = load("res://fonts/arialbd.ttf")  # imported resource: works in editor and in exported .pck
+	# Godot's bundled Open Sans (OFL), emboldened. Arial was removed: it may not be redistributed.
+	var bold := FontVariation.new()
+	bold.base_font = ThemeDB.fallback_font
+	bold.variation_embolden = .9
+	font = bold
 	migrate_story_save()
 	load_save()
 
