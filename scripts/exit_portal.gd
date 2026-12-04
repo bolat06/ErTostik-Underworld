@@ -23,6 +23,8 @@ void fragment() {
 """
 
 var chapter: Node
+## optional override: returns true when the way out is open (chapter 2 uses its portal prop)
+var open_check: Callable
 var grille: Node3D
 var light: OmniLight3D
 var glow: MeshInstance3D
@@ -158,11 +160,13 @@ func _process(delta: float) -> void:
 	light.light_energy = .3 + amount * 2.4 + sin(clock * 1.3) * .1 * amount
 	dust.emitting = amount > .5
 	crown.rotation.y = sin(clock * .8) * .08
-	label.text = Game.T("portal_exit") if open else Game.T("portal_locked")
+	label.text = Game.T("portal_exit") if open else Game.T("portal_lever" if chapter and chapter.get("rescued") == true else "portal_locked")
 	label.modulate = Color("#fff3da") if open else Color("#c9b9a4")
 
 
 func _is_open() -> bool:
+	if open_check.is_valid():
+		return bool(open_check.call())
 	if not chapter:
 		return true
 	var rescued = chapter.get("rescued")

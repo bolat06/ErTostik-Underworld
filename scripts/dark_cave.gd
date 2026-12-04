@@ -149,6 +149,20 @@ func build_floor() -> void:
 	grille = place_prop(PORTCULLIS, GRILLE_POS, .83)
 	spikes = place_prop(SPIKE_TRAP, hazard_site(), .78)
 	portal = place_prop(PORTAL, portal_site(), .78)
+	# keep the prop for its logic and colliders, show the stone-arch portal of chapters 3-7 instead
+	for part in ["Frame/Model", "Aperture", "Glow"]:
+		var node := portal.get_node_or_null(part)
+		if node is Node3D:
+			for child in node.get_children():
+				if child is Node3D:
+					child.visible = false
+			if node is VisualInstance3D or part == "Frame/Model":
+				node.visible = false
+	var arch := preload("res://scripts/exit_portal.gd").new()
+	arch.chapter = self
+	arch.open_check = func(): return portal.is_active()
+	arch.position = portal_site()
+	geometry.add_child(arch)
 	captive = Node3D.new()
 	captive.position = Vector3(0, .24, -.19)
 	cage.add_child(captive)
