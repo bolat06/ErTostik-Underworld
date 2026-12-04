@@ -12,14 +12,15 @@ const ROOMS := {
 	"prison": [Rect2i(-14,-3,28,3), Rect2i(-12,3,25,3), Rect2i(-14,-3,3,9), Rect2i(11,-3,3,9), Rect2i(-3,-3,6,11), Rect2i(-11,-3,22,3), Rect2i(-8,-2,3,8), Rect2i(5,0,4,7), Rect2i(-8,3,17,3), Rect2i(-14,-6,6,6), Rect2i(9,-6,5,6), Rect2i(8,4,5,3)],
 	"surface": [Rect2i(-13,-3,26,4), Rect2i(-10,3,20,3), Rect2i(-13,-3,3,9), Rect2i(10,-3,3,9), Rect2i(-3,-3,6,11), Rect2i(-10,-3,20,4), Rect2i(-8,0,4,4), Rect2i(4,0,4,6), Rect2i(-6,3,14,3), Rect2i(-13,-6,6,5), Rect2i(8,-6,6,5), Rect2i(-2,6,4,2)]
 }
-# Bigger boss halls: one wide open core per hall (x -15..15, z -6..7) on top of the original shapes.
+# Bigger boss halls: one wide open core per hall (x -15..15, z -3..7) on top of the original shapes.
+# It stops at z -3 so the cage gate (z -4) still seals the rescue chamber behind it.
 # The final steppe arena keeps its chasm (line of sight matters there), so it only grows at the edges.
 const HALL_GROWTH := {
-	"mine": [Rect2i(-15,-6,30,13)],
-	"lake": [Rect2i(-15,-6,30,13)],
-	"shadow": [Rect2i(-15,-6,30,13)],
-	"prison": [Rect2i(-15,-6,30,13)],
-	"surface": [Rect2i(-15,-6,30,3), Rect2i(-15,-3,2,9), Rect2i(13,-3,2,9), Rect2i(-12,6,24,1)],
+	"mine": [Rect2i(-15,-3,30,10)],
+	"lake": [Rect2i(-15,-3,30,10)],
+	"shadow": [Rect2i(-15,-3,30,10)],
+	"prison": [Rect2i(-15,-3,30,10)],
+	"surface": [Rect2i(-15,-3,2,9), Rect2i(13,-3,2,9), Rect2i(-12,6,24,1)],
 }
 
 

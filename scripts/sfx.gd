@@ -32,6 +32,7 @@ var director_clock := 0.0
 var battle_hold := 0.0
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS  # music keeps playing under the pause menu
 	for bus in ["Music", "SFX"]:
 		if AudioServer.get_bus_index(bus) < 0:
 			AudioServer.add_bus()
@@ -72,6 +73,7 @@ func _ready() -> void:
 	streams.reveal = arp([392, 523, 659, 784, 1046], .07, .3)
 	streams.click = tone(1000, 800, .04, "sine", .2, 0.0, .001, 2.0)
 	streams.ping = tone(1500, 1500, .15, "sine", .12, 0.0, .002, 2.0)
+	streams.step = footstep()
 	streams.blip = tone(520, 470, .05, "tri", .16, 0.0, .004, 2.2)
 	streams.heal = arp([660, 880, 1100], .08, .22)
 	call_deferred("_make_music")
@@ -266,6 +268,20 @@ func whoosh(dur: float, vol: float) -> AudioStreamWAV:
 		low2 += (low - low2) * cutoff
 		var env := pow(sin(t * PI), 1.6)
 		buf[i] = low2 * env * vol * 3.2
+	return to_wav(buf)
+
+
+## footstep: a short soft scuff of filtered noise with a tiny low thud
+func footstep() -> AudioStreamWAV:
+	var n := int(.09 * RATE)
+	var buf := PackedFloat32Array()
+	buf.resize(n)
+	var low := 0.0
+	for i in n:
+		var sec := float(i) / RATE
+		low += (randf() * 2.0 - 1.0 - low) * .09
+		var env := minf(1.0, sec / .004) * exp(-sec * 45.0)
+		buf[i] = (low * 2.2 + sin(TAU * 95.0 * sec) * .5) * env * .32
 	return to_wav(buf)
 
 

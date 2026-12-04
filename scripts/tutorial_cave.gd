@@ -413,9 +413,48 @@ func _physics_process(delta: float) -> void:
 			step_fight(delta)
 	update_camera(minf(1.0, delta * 8.0))
 	highlight_prompts(delta)
+	update_danger(delta)
 	refresh_bar()
 	if tile(hero.position) != last_tile:
 		refresh_route()
+
+
+var step_clock := 0.0
+var danger: ColorRect
+const DANGER_SHADER := """
+shader_type canvas_item;
+uniform float amount = 0.0;
+void fragment() {
+	vec2 p = UV - 0.5;
+	float edge = smoothstep(0.32, 0.75, length(p * vec2(1.2, 1.0)));
+	COLOR = vec4(0.7, 0.04, 0.02, edge * amount);
+}
+"""
+
+
+## red edges that pulse like a heartbeat when health drops low
+func update_danger(delta: float) -> void:
+	if not expanded_story:
+		return
+	if not is_instance_valid(danger):
+		var layer := CanvasLayer.new()
+		layer.layer = 4
+		add_child(layer)
+		danger = ColorRect.new()
+		danger.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		danger.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		var shader := Shader.new()
+		shader.code = DANGER_SHADER
+		var mat := ShaderMaterial.new()
+		mat.shader = shader
+		danger.material = mat
+		layer.add_child(danger)
+	var low := clampf(1.0 - float(hp) / (MAX_HP * .35), 0.0, 1.0) if hp > 0 else 0.0
+	var beat := .55 + .45 * absf(sin(Time.get_ticks_msec() * .0045))
+	var mat := danger.material as ShaderMaterial
+	var raw = mat.get_shader_parameter("amount")
+	var now: float = float(raw) if raw != null else 0.0
+	mat.set_shader_parameter("amount", move_toward(now, low * beat * .8, delta * 3.0))
 
 
 ## "Name · E" signs light up and grow when Er Tostik is close enough to use them
@@ -463,7 +502,14 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.physical_keycode if event.physical_keycode != 0 else event.keycode:
-			KEY_ESCAPE: exit(false)
+			KEY_ESCAPE:
+				# story chapters pause; the old developer scenes still leave at once
+				if expanded_story:
+					var pause := preload("res://scripts/pause_menu.gd").new()
+					pause.chapter = self
+					add_child(pause)
+				else:
+					exit(false)
 			KEY_E, KEY_F: interact()
 			KEY_SPACE:
 				if not reading:
@@ -626,6 +672,10 @@ func step_player(delta: float, movement: Vector3, sprinting: bool, aim := Vector
 	motion_velocity = motion_velocity.move_toward(target, response * delta)
 	if motion_velocity.length_squared() > .025:
 		var moved := move_body(hero, motion_velocity * delta, .32)
+		step_clock -= delta
+		if moved and step_clock <= 0.0:
+			step_clock = .26 if sprinting else .36
+			Sfx.play("step", -10.0, 1.15 if sprinting else 1.0)
 		play(hero_player, "Run" if sprinting else "Walk")
 		if moved and sprinting and lesson == Lesson.RUN and near(RUN_MARK, 1.8):
 			set_lesson(Lesson.HIT_DUMMY)
