@@ -65,6 +65,7 @@ var boss_down := false
 var freed_count := 0
 var last_text := ""
 var scan_clock := 0.0
+var label_clock := 0
 
 
 func _ready() -> void:
@@ -97,11 +98,12 @@ func _build() -> void:
 		var bar := ColorRect.new()
 		bar.color = Color.BLACK
 		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		bar.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE if top else Control.PRESET_BOTTOM_WIDE)
-		bar.custom_minimum_size.y = 0
-		bar.size.y = 0
-		if not top:
-			bar.grow_vertical = Control.GROW_DIRECTION_BEGIN
+		bar.anchor_left = 0.0
+		bar.anchor_right = 1.0
+		bar.anchor_top = 0.0 if top else 1.0
+		bar.anchor_bottom = 0.0 if top else 1.0
+		bar.offset_top = 0.0
+		bar.offset_bottom = 0.0
 		layer.add_child(bar)
 		bars.append(bar)
 	flash = _rect(Color(1, 1, 1, 0))
@@ -137,11 +139,9 @@ func _label(text: String, size: int, colour: Color, spacing := 0) -> Label:
 	l.add_theme_constant_override("shadow_outline_size", 10)
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, .6))
 	l.add_theme_constant_override("outline_size", 4)
-	if Game.get("font"):
-		l.add_theme_font_override("font", Game.font)
 	if spacing:
 		var f := FontVariation.new()
-		f.base_font = Game.font if Game.get("font") else ThemeDB.fallback_font
+		f.base_font = ThemeDB.fallback_font
 		f.spacing_glyph = spacing
 		l.add_theme_font_override("font", f)
 	return l
@@ -166,11 +166,9 @@ func _clear_card() -> void:
 
 func _letterbox(on: bool, seconds := .45) -> void:
 	var height := 74.0 if on else 0.0
-	for bar in bars:
-		var t := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		t.tween_property(bar, "size:y", height, seconds)
-		if bar == bars[1]:
-			t.parallel().tween_property(bar, "position:y", get_viewport().get_visible_rect().size.y - height, seconds)
+	var t := create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	t.tween_property(bars[0], "offset_bottom", height, seconds)
+	t.tween_property(bars[1], "offset_top", -height, seconds)
 
 
 func _show_card(lines: Array, hold: float, cinematic := true) -> void:
@@ -182,8 +180,8 @@ func _show_card(lines: Array, hold: float, cinematic := true) -> void:
 	if cinematic:
 		_letterbox(true)
 	var t := create_tween()
-	t.tween_property(card, "modulate:a", 1.0, .55)
-	t.parallel().tween_property(card, "scale", Vector2.ONE, 2.4).set_trans(Tween.TRANS_SINE)
+	t.tween_property(card, "modulate:a", 1.0, .45)
+	t.parallel().tween_property(card, "scale", Vector2.ONE, .9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	t.tween_interval(hold)
 	t.tween_property(card, "modulate:a", 0.0, .6)
 	if cinematic:
@@ -222,7 +220,7 @@ func _opening() -> void:
 	lines.append(_ornament(Color(GOLD, .7)))
 	lines.append(_label(main, 54, PALE))
 	lines.append(_ornament(Color(GOLD, .7), 220))
-	_show_card(lines, 1.5)
+	_show_card(lines, 1.1)
 	_scan_text(title)
 
 
@@ -246,16 +244,18 @@ func _boss_entrance(id: String) -> void:
 		lines.append(_label(_t(EPITHETS[id]), 22, Color("#e8c9a8")))
 	_flash(Color("#ff5a2a"), .35)
 	_show_card(lines, 1.3)
-	Sfx.play("quake") if Sfx.has_method("play") else null
+	Sfx.play("roar")
 
 
 func _victory() -> void:
+	Sfx.play("levelup")
 	_flash(Color.WHITE, .85)
 	_slowmo(.25, .7)
 	_show_card([_label(_t(TEXT.victory), 72, GOLD, 10), _ornament(Color(GOLD, .8), 280)], .9)
 
 
 func _rescued(id: String) -> void:
+	Sfx.play("portal")
 	_flash(Color("#ffe2a0"), .8)
 	_slowmo(.35, .6)
 	var name: String = _t(ALLY_NAMES[id]) if ALLY_NAMES.has(id) else id.to_upper()
@@ -317,7 +317,7 @@ func _next_plaque() -> void:
 	var screen := get_viewport().get_visible_rect().size
 	plaque.position = Vector2((screen.x - plaque.size.x) * .5, -plaque.size.y - 10)
 	plaque.pivot_offset = plaque.size * .5
-	Sfx.play("coin") if Sfx.has_method("play") else null
+	Sfx.play("reveal")
 	var t := create_tween()
 	t.tween_property(plaque, "position:y", 96.0, .5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	t.tween_interval(2.3)
@@ -364,6 +364,16 @@ func _process(delta: float) -> void:
 		var hint = chapter.get("hint")
 		if hint is Label and hint.is_visible_in_tree():
 			text += hint.text
+		label_clock -= 1
+		if label_clock <= 0:
+			label_clock = 3
+			var hero = chapter.get("hero")
+			if hero is Node3D:
+				for node in chapter.find_children("*", "Label3D", true, false):
+					var sign := node as Label3D
+					if sign.is_visible_in_tree() and sign.global_position.distance_to(hero.global_position) < 7.0:
+						text += "
+" + sign.text
 		if text != last_text:
 			last_text = text
 			_scan_text(text)

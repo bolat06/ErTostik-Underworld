@@ -22,7 +22,9 @@ func _run() -> void:
 	_save(out, "00-menu")
 	for i in app.LEVELS.size():
 		app.open_chapter(i, false)
-		await create_timer(wait).timeout
+		await create_timer(1.6).timeout
+		_save(out, "%02d-title" % (i + 1))
+		await create_timer(maxf(.1, wait - 1.6)).timeout
 		_save(out, "%02d-chapter" % (i + 1))
 		app.stage.closed.emit(false)
 		await create_timer(.4).timeout

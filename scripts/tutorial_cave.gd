@@ -36,6 +36,7 @@ const LANDING := Vector3(15, 0, 63)
 const LANDING_GUIDE := Vector3(16.4, 0, 61.9)
 const SPACE = preload("res://scripts/dungeon_space.gd")
 const NATURAL := "res://art/environment/ertostik/tutorial/natural/"
+const COMMON_ART := "res://art/environment/ertostik/common/"
 const SPAWN := Vector3(11, 0, 49)
 const MARMOT := Vector3(12.4, 0, 47.7)
 const RUN_MARK := Vector3(11, 0, 34)
@@ -222,21 +223,123 @@ func guide_position() -> Vector3:
 
 
 func build_landing() -> void:
-	SPACE.slabs(geometry, Vector3(16, -.025, 62), Vector2(12, 8), "cave")
-	SPACE.slabs(geometry, Vector3(15, -.025, 56), Vector2(2, 4), "cave")
-	for side in [-1.0, 1.0]:
-		for z in [61.0, 63.0, 65.0, 67.0]:
-			var rock := load_model(geometry, NATURAL + "rock_wall_2m.glb", Vector3(16 + side * 6.8, -.25, z))
-			if rock:
-				rock.rotation.y = side * PI * .5
-		var marker_at := Vector3(16 + side * 4.35, 0, 65)
-		load_model(geometry, NATURAL + "natural_stalagmites.glb", marker_at)
-		var light := OmniLight3D.new()
-		light.position = marker_at + Vector3.UP * 3.7
-		light.light_color = Color("#92cdc4") if side < 0 else Color("#f4b470")
-		light.light_energy = 2.5
-		light.omni_range = 11.0
-		geometry.add_child(light)
+	# The hole Er Tostik and the marmot fall through: a natural grotto lit by a shaft of daylight.
+	SPACE.slabs(geometry, Vector3(16, -.06, 62), Vector2(12, 8), "cave")
+	SPACE.slabs(geometry, Vector3(15, -.06, 56), Vector2(2, 4), "cave")
+	for x in range(9, 24, 2):
+		for z in range(57, 68, 2):
+			var inside := x >= 11 and x <= 21 and z >= 59 and z <= 65
+			var corridor := x == 15 and z < 59
+			if inside or corridor or (absf(x - 16) < 9 and z == 67):
+				load_model(geometry, NATURAL + "earth_floor_2m.glb", Vector3(x, -.02, z))
+	var walls: Array = []
+	for x in [11, 13, 17, 19, 21]:
+		walls.append([Vector3(x, -.3, 58.05), 0.0])
+	for z in [59, 61, 63, 65, 67]:
+		walls.append([Vector3(9.95, -.3, z), PI * .5])
+		walls.append([Vector3(22.05, -.3, z), -PI * .5])
+	for wall: Array in walls:
+		var rock := load_model(geometry, NATURAL + "rock_wall_2m.glb", wall[0])
+		if rock:
+			rock.rotation.y = wall[1]
+			rock.scale = Vector3(1.04, 1.35 + .25 * sin(wall[0].x * 1.7 + wall[0].z), 1.0)
+	# Silhouettes outside the walls so the grotto never ends in a black edge.
+	var outer := [Vector3(8.2, -.2, 58.4), Vector3(7.6, -.2, 62.5), Vector3(8.0, -.2, 66.2), Vector3(23.9, -.2, 58.8),
+		Vector3(24.4, -.2, 62.9), Vector3(23.8, -.2, 66.4), Vector3(12.5, -.2, 56.4), Vector3(19.5, -.2, 56.2)]
+	for i in outer.size():
+		var boulder := load_model(geometry, NATURAL + "rock_boulder.glb", outer[i])
+		if boulder:
+			boulder.rotation.y = i * 1.37
+			boulder.scale = Vector3.ONE * (1.6 + (i % 3) * .35)
+	for at: Vector3 in [Vector3(11.1, 0, 59.2), Vector3(20.8, 0, 59.4), Vector3(10.9, 0, 64.9)]:
+		var spike := load_model(geometry, COMMON_ART + "01_caves/stalagmite_cluster.glb", at)
+		if spike:
+			spike.scale *= .8
+	# Rubble from the collapse around the landing spot, low scree along the open south edge.
+	for at: Vector3 in [Vector3(13.3, 0, 63.9), Vector3(16.9, 0, 64.4), Vector3(14.2, 0, 61.2), Vector3(12.2, 0, 66.6),
+			Vector3(15.8, 0, 66.9), Vector3(19.9, 0, 66.5)]:
+		var scree := load_model(geometry, NATURAL + "rock_scree.glb", at)
+		if scree:
+			scree.rotation.y = at.x * 2.3
+	# Glowing crystals: cold light at the walls, warm light from the hole above.
+	for at: Vector3 in [Vector3(20.9, 0, 61.0), Vector3(11.2, 0, 61.8), Vector3(20.5, 0, 65.0)]:
+		var quartz := load_model(geometry, COMMON_ART + "00_common/crystal_cluster.glb", at)
+		if quartz:
+			quartz.scale *= .72
+			quartz.rotation.y = at.z
+		var glow := OmniLight3D.new()
+		glow.position = at + Vector3.UP * 1.1
+		glow.light_color = Color("#7fe6e0")
+		glow.light_energy = 1.6
+		glow.omni_range = 4.2
+		geometry.add_child(glow)
+	build_light_shaft(LANDING + Vector3(.4, 0, -.4))
+	var hall := OmniLight3D.new()
+	hall.position = Vector3(15, 3.2, 56.5)
+	hall.light_color = Color("#f4b470")
+	hall.light_energy = 2.2
+	hall.omni_range = 7.0
+	geometry.add_child(hall)
+
+
+## Daylight falling through the hole: a spotlight, two soft beams and slow dust.
+func build_light_shaft(at: Vector3) -> void:
+	var sun := SpotLight3D.new()
+	sun.position = at + Vector3.UP * 10.0
+	sun.rotation_degrees = Vector3(-90, 0, 0)
+	sun.light_color = Color("#ffe9c4")
+	sun.light_energy = 6.0
+	sun.spot_range = 14.0
+	sun.spot_angle = 15.0
+	sun.spot_attenuation = .6
+	sun.shadow_enabled = true
+	geometry.add_child(sun)
+	for beam_size: Vector2 in [Vector2(.55, 1.55), Vector2(1.0, 2.5)]:
+		var cone := CylinderMesh.new()
+		cone.top_radius = beam_size.x
+		cone.bottom_radius = beam_size.y
+		cone.height = 11.0
+		cone.cap_top = false
+		cone.cap_bottom = false
+		cone.radial_segments = 20
+		var beam := MeshInstance3D.new()
+		beam.mesh = cone
+		beam.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var glow := StandardMaterial3D.new()
+		glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		glow.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		glow.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+		glow.cull_mode = BaseMaterial3D.CULL_DISABLED
+		glow.albedo_color = Color(1, .88, .62, .045 if beam_size.x < .8 else .018)
+		beam.material_override = glow
+		beam.position = at + Vector3.UP * 5.4
+		geometry.add_child(beam)
+	var dust := CPUParticles3D.new()
+	dust.position = at + Vector3.UP * 4.0
+	dust.amount = 46
+	dust.lifetime = 7.0
+	dust.preprocess = 7.0
+	dust.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	dust.emission_box_extents = Vector3(1.1, 3.6, 1.1)
+	dust.direction = Vector3.DOWN
+	dust.spread = 25.0
+	dust.initial_velocity_min = .05
+	dust.initial_velocity_max = .25
+	dust.gravity = Vector3.ZERO
+	var mote := SphereMesh.new()
+	mote.radius = .025
+	mote.height = .05
+	mote.radial_segments = 5
+	mote.rings = 2
+	dust.mesh = mote
+	var shine := StandardMaterial3D.new()
+	shine.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	shine.albedo_color = Color("#fff1d2")
+	shine.emission_enabled = true
+	shine.emission = Color("#fff1d2")
+	shine.emission_energy_multiplier = 2.5
+	dust.material_override = shine
+	geometry.add_child(dust)
 
 
 func begin_descent() -> void:
