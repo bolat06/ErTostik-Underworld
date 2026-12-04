@@ -163,7 +163,7 @@ func _build_landmarks() -> void:
 	var visual: Node3D = host.load_model(guide, "res://art/characters/npc/%s_animated.glb" % theme[0], Vector3.ZERO)
 	host.face(guide, Vector3.BACK)
 	host.play(host.animation_player(visual), "Idle")
-	_label(GUIDE_AT + Vector3.UP * (2.5 if theme[0] == "tolagay" else 1.58), Game.T(theme[1]) + " · F")
+	_label(GUIDE_AT + Vector3.UP * (2.5 if theme[0] == "tolagay" else 1.58), Game.T(theme[1]) + " · E")
 	_build_camp()
 	cache = host.place_prop(CHEST, _point(data.cache), .79)
 	_label(cache.position + Vector3.UP * 1.1, Game.T("route_chest_cipher"))
@@ -193,7 +193,7 @@ func _build_camp() -> void:
 		camp_shift.tween_interval(3.3)
 	_set_piece(Vector3(4.85,6.4,45.2),"08_auction/auction_table.glb",.68)
 	_set_piece(Vector3(4.88,6.93,45.2),"08_auction/auction_relics.glb",.60)
-	_label(Vector3(4.8,8.3,45.2),Game.T("camp_title")+" · F")
+	_label(Vector3(4.8,8.3,45.2),Game.T("camp_title")+" · E")
 	if style_name == "surface":
 		for i in 3:
 			var escort: Node3D = host.actor_at(Vector3(-4.6+i*1.6,6.4,43))

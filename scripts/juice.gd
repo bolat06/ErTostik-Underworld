@@ -33,7 +33,7 @@ static func flash(body: Node3D, strength := 1.0) -> void:
 
 
 static func kick(camera: Camera3D, power := .12) -> void:
-	if not is_instance_valid(camera):
+	if not is_instance_valid(camera) or not Game.data.get("shake", true):
 		return
 	var t := camera.create_tween()
 	for i in 5:

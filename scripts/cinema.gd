@@ -266,7 +266,9 @@ func _rescued(id: String) -> void:
 	if ALLY_GIFTS.has(id):
 		lines.append(_label(_t(ALLY_GIFTS[id]), 22, Color("#bfe6d4")))
 	lines.append(_label(_t(TEXT.unity), 16, Color("#a9cfba")))
-	_show_card(lines, 1.8)
+	if chapter.get("expanded_story") == true and chapter.has_method("summon_ally"):
+		lines.append(_label(Game.T("ally_tutorial"), 16, Color("#f2dfb4")))
+	_show_card(lines, 3.4 if lines.size() > 4 else 1.8)
 
 
 # ------------------------------------------------------------------ secret words

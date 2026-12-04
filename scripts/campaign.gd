@@ -123,6 +123,13 @@ func show_menu() -> void:
 		Game.save()
 		show_menu())
 	_button(options, Game.T("campaign_exit"), func(): get_tree().quit())
+	_settings_row(column)
+	var secrets := 0
+	for style in ["mine", "lake", "shadow", "prison", "surface"]:
+		if Game.data.route_loot.has(style + ":chapter"):
+			secrets += 1
+	var story := roundi(100.0 * clampi(int(Game.data.chapter), 0, LEVELS.size()) / LEVELS.size())
+	_label(column, Game.T("menu_progress", [story, secrets, 5, Game.data.freed.size()]), 13, Color("#8fa89d"))
 
 	var art := TextureRect.new()
 	art.texture = PORTRAIT
@@ -219,6 +226,37 @@ func _label(parent: Control, caption: String, pts: int, color: Color) -> Label:
 	parent.add_child(label)
 	return label
 
+## music / sound sliders and the camera-shake switch, saved straight away
+func _settings_row(parent: Control) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	parent.add_child(row)
+	for entry in [["set_music", "music_vol"], ["set_sfx", "sfx_vol"]]:
+		var caption := Label.new()
+		caption.text = Game.T(entry[0])
+		caption.add_theme_font_size_override("font_size", 14)
+		caption.add_theme_color_override("font_color", Color("#b9cdc3"))
+		row.add_child(caption)
+		var slider := HSlider.new()
+		slider.min_value = 0.0
+		slider.max_value = 1.0
+		slider.step = .05
+		slider.value = float(Game.data.get(entry[1], .8))
+		slider.custom_minimum_size = Vector2(110, 26)
+		slider.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		var field: String = entry[1]
+		slider.value_changed.connect(func(v: float):
+			Game.data[field] = v
+			Sfx.apply_volumes())
+		slider.drag_ended.connect(func(_changed: bool): Game.save())
+		row.add_child(slider)
+	var shake: bool = Game.data.get("shake", true)
+	_button(row, Game.T("set_shake") + ": " + Game.T("set_on" if shake else "set_off"), func():
+		Game.data.shake = not bool(Game.data.get("shake", true))
+		Game.save()
+		show_menu())
+
+
 func _button(parent: Control, caption: String, action: Callable, accent := false) -> Button:
 	var button := Button.new()
 	button.text = caption
@@ -267,6 +305,12 @@ func _open_auction_replay() -> void:
 	add_child(stage)
 
 func _stage_closed(completed: bool) -> void:
+	if not is_instance_valid(stage) or stage.is_queued_for_deletion():
+		return
+	if completed and not auction_replay:
+		await _fade_out()
+		if not is_instance_valid(stage):
+			return
 	stage.hide()
 	stage.queue_free()
 	stage = null
@@ -282,3 +326,22 @@ func _stage_closed(completed: bool) -> void:
 		open_chapter.call_deferred(selection + 1, true)
 	else:
 		show_menu()
+
+
+## short fade to black between chapters (the next chapter fades itself in with its title card)
+func _fade_out() -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 90
+	add_child(layer)
+	var black := ColorRect.new()
+	black.color = Color(0, 0, 0, 0)
+	black.mouse_filter = Control.MOUSE_FILTER_STOP
+	black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(black)
+	var t := create_tween()
+	t.tween_property(black, "color:a", 1.0, .55)
+	await t.finished
+	var gone := create_tween()
+	gone.tween_interval(.35)
+	gone.tween_property(black, "color:a", 0.0, .6)
+	gone.tween_callback(layer.queue_free)

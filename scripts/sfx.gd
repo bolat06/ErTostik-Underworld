@@ -32,16 +32,25 @@ var director_clock := 0.0
 var battle_hold := 0.0
 
 func _ready() -> void:
+	for bus in ["Music", "SFX"]:
+		if AudioServer.get_bus_index(bus) < 0:
+			AudioServer.add_bus()
+			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
+	apply_volumes()
 	for i in 14:
 		var p := AudioStreamPlayer.new()
+		p.bus = "SFX"
 		add_child(p)
 		players.append(p)
 	music = AudioStreamPlayer.new()
 	music.volume_db = -11
 	add_child(music)
+	music.bus = "Music"
 	fade_out = AudioStreamPlayer.new()
+	fade_out.bus = "Music"
 	add_child(fade_out)
 	stinger = AudioStreamPlayer.new()
+	stinger.bus = "Music"
 	add_child(stinger)
 	# sword: a soft airy whoosh, and a short bright "ting" with a warm body when it connects
 	streams.slash = whoosh(.2, .3)
@@ -96,6 +105,15 @@ func play(name: String, vol_db := 0.0, pitch := 1.0) -> void:
 	p.volume_db = vol_db
 	p.pitch_scale = pitch * randf_range(.95, 1.05)
 	p.play()
+
+## settings menu: 0..1 for music and for effects, stored in the save
+func apply_volumes() -> void:
+	for bus in [["Music", "music_vol"], ["SFX", "sfx_vol"]]:
+		var level: float = clampf(float(Game.data.get(bus[1], .8)), 0.0, 1.0)
+		var index := AudioServer.get_bus_index(bus[0])
+		AudioServer.set_bus_volume_db(index, linear_to_db(maxf(level, .0001)))
+		AudioServer.set_bus_mute(index, level <= .01)
+
 
 func play_music(name: String, pitch := 1.0) -> void:
 	# chapters ask for "dungeon"/"boss"; from then on the director picks explore / fight / boss by itself

@@ -2,8 +2,8 @@ extends Control
 ## Bottom action bar: one slot per control with its key cap, an icon, a short name and a cooldown sweep.
 ## Replaces the old "Space · Roll ready · Q · Strike ..." text line. Reads the chapter's state every frame.
 
-const SLOT := Vector2(66, 66)
-const GAP := 8.0
+const SLOT := Vector2(58, 58)
+const GAP := 7.0
 const FRAME := Color("#c9a25a")
 const DARK := Color("#141b22e6")
 const READY := Color("#f2dfb4")
@@ -30,8 +30,9 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	var width := SLOTS.size() * SLOT.x + (SLOTS.size() - 1) * GAP
-	offset_left = -width * .5
-	offset_right = width * .5
+	# nudged right so it never touches the health panel in the bottom-left corner
+	offset_left = -width * .5 + 24
+	offset_right = width * .5 + 24
 	offset_top = -SLOT.y - 44
 	offset_bottom = -18
 
@@ -104,10 +105,10 @@ func _draw() -> void:
 			var steps := 24
 			for s in steps + 1:
 				var a := -PI * .5 + TAU * (1.0 - left) + TAU * left * float(s) / steps
-				points.append(box.get_center() + Vector2(cos(a), sin(a)) * 46.0)
+				points.append(box.get_center() + Vector2(cos(a), sin(a)) * 42.0)
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 			_clip_poly(points, box)
-			draw_string(font, box.position + Vector2(0, 44), "%.1f" % cd, HORIZONTAL_ALIGNMENT_CENTER, SLOT.x, 18, Color.WHITE)
+			draw_string(font, box.position + Vector2(0, 38), "%.1f" % cd, HORIZONTAL_ALIGNMENT_CENTER, SLOT.x, 18, Color.WHITE)
 		elif mana < cost:
 			draw_rect(box.grow(-2), Color("#1a3a6a66"))
 		if float(flash.get(info[3], 0.0)) > 0.0:
@@ -127,7 +128,7 @@ func _draw() -> void:
 		var caption := Game.T(info[2])
 		if info[1] == "ally" and not ally.is_empty():
 			caption = Game.T("ally_short_" + ally)
-		draw_string(font, at + Vector2(-6, SLOT.y + 17), caption, HORIZONTAL_ALIGNMENT_CENTER, SLOT.x + 12, 13, tint)
+		draw_string(font, at + Vector2(-3, SLOT.y + 16), caption, HORIZONTAL_ALIGNMENT_CENTER, SLOT.x + 6, 11, tint)
 
 
 func _clip_poly(points: PackedVector2Array, box: Rect2) -> void:

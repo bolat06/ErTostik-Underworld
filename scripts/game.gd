@@ -49,7 +49,7 @@ func migrate_story_save() -> void:
 # ------------------------------------------------------------ save
 func defaults() -> Dictionary:
 	return {"nick": "", "lang": 0, "lvl": 1, "xp": 0, "pts": 0, "str": 5, "agi": 5, "vit": 5, "int": 5,
-		"unl": 0, "chapter": 0, "freed": [], "items": [], "route_loot": [], "pot": 3, "kills": 0, "hero": "kael", "owned": {"kael": 1}, "chests": [1], "pity": 0, "gold": 0, "sound": true, "qdate": "", "qkills": 0, "qdone": false}
+		"unl": 0, "chapter": 0, "freed": [], "items": [], "route_loot": [], "pot": 3, "kills": 0, "hero": "kael", "owned": {"kael": 1}, "chests": [1], "pity": 0, "gold": 0, "sound": true, "music_vol": .8, "sfx_vol": .8, "shake": true, "hitstop": true, "qdate": "", "qkills": 0, "qdone": false}
 
 func load_save() -> void:
 	data = defaults()
@@ -234,6 +234,13 @@ const STR := {
 	"bar_roll": ["Жалтару","Перекат","Roll"],
 	"bar_bandage": ["Таңғыш","Перевязка","Bandage"],
 	"bar_use": ["Әрекет","Действие","Use"],
+	"set_music": ["Музыка","Музыка","Music"],
+	"set_sfx": ["Дыбыс","Звуки","Sounds"],
+	"set_shake": ["Экран сілкінісі","Тряска камеры","Camera shake"],
+	"set_on": ["қосулы","вкл","on"],
+	"set_off": ["өшірулі","выкл","off"],
+	"menu_progress": ["Негізгі оқиға: %d%%   ·   Құпия сандықтар: %d / %d   ·   Құтқарылған батырлар: %d / 4","Основная история: %d%%   ·   Тайные сундуки: %d / %d   ·   Спасённые батыры: %d / 4","Main story: %d%%   ·   Secret chests: %d / %d   ·   Batyrs freed: %d / 4"],
+	"ally_tutorial": ["Жаңа одақтас! 1–4 — одақтасты таңда, Q — шақыр. Дайын болса, белгісі жанып тұрады.","Новый союзник! 1–4 — выбрать союзника, Q — призвать. Значок горит, когда призыв готов.","New ally! 1–4 picks an ally, Q calls them. The icon lights up when the call is ready."],
 	"bar_ally": ["Одақтас","Союзник","Ally"],
 	"ally_short_zhelayak": ["Желаяқ","Желаяқ","Zhelayak"],
 	"ally_short_koltausar": ["Көлтаусар","Көлтаусар","Koltausar"],

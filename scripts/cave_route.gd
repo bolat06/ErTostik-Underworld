@@ -226,7 +226,7 @@ func _build_guide() -> void:
 		model = host.load_model(guide, NPC + "marmot_animated.glb", Vector3.ZERO)
 	host.face(guide, Vector3.BACK)
 	host.play(host.animation_player(model), "Idle" if model else "")
-	_label(NPC_AT + Vector3.UP * (2.5 if theme[0] == "tolagay" else 1.56), Game.T(theme[1]) + " · F")
+	_label(NPC_AT + Vector3.UP * (2.5 if theme[0] == "tolagay" else 1.56), Game.T(theme[1]) + " · E")
 	_light(NPC_AT + Vector3.UP * 1.5, Color("#94dbc1"), 5.2)
 	_decor(Vector3(-5.3, 6.4, 49.61), "00_common/altar_tumar.glb", .69, .42)
 
