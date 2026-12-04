@@ -412,9 +412,36 @@ func _physics_process(delta: float) -> void:
 		elif lesson == Lesson.FIGHT:
 			step_fight(delta)
 	update_camera(minf(1.0, delta * 8.0))
+	highlight_prompts(delta)
 	refresh_bar()
 	if tile(hero.position) != last_tile:
 		refresh_route()
+
+
+## "Name · E" signs light up and grow when Er Tostik is close enough to use them
+var prompt_signs: Array[Label3D] = []
+var prompt_clock := 0.0
+
+
+func highlight_prompts(delta: float) -> void:
+	prompt_clock -= delta
+	if prompt_clock <= 0.0:
+		prompt_clock = 2.0
+		prompt_signs.clear()
+		for node in find_children("*", "Label3D", true, false):
+			if (node as Label3D).text.ends_with(" · E"):
+				prompt_signs.append(node)
+	for sign in prompt_signs:
+		if not is_instance_valid(sign):
+			continue
+		var close := sign.is_visible_in_tree() and Vector2(sign.global_position.x - hero.global_position.x, sign.global_position.z - hero.global_position.z).length() < 2.8
+		if not sign.has_meta("base_scale"):
+			sign.set_meta("base_scale", sign.scale)
+			sign.set_meta("base_tint", sign.modulate)
+		var base: Vector3 = sign.get_meta("base_scale")
+		sign.scale = sign.scale.lerp(base * (1.35 if close else 1.0), minf(1.0, delta * 10.0))
+		sign.modulate = sign.modulate.lerp(Color("#ffd77a") if close else sign.get_meta("base_tint"), minf(1.0, delta * 10.0))
+		sign.outline_modulate = Color("#5a3510") if close else Color.BLACK
 
 
 func _input(event: InputEvent) -> void:

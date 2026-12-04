@@ -166,6 +166,13 @@ func say(text: String, name := "") -> void:
 		line.visible_ratio = 0.0
 		var reveal := line.create_tween()
 		reveal.tween_property(line, "visible_ratio", 1.0, clampf(text.length() * .018, .25, 1.4))
+		# typing voice: soft blips while letters appear, pitched per speaker
+		var voice := 0.8 + float(abs(hash(name)) % 9) * .07
+		var blips := mini(12, int(text.length() / 4.0))
+		var talk := line.create_tween()
+		for b in blips:
+			talk.tween_callback(Sfx.play.bind("blip", -14.0, voice))
+			talk.tween_interval(clampf(text.length() * .018, .25, 1.4) / maxf(1.0, blips))
 		if portrait.texture and not box.visible:
 			portrait.pivot_offset = portrait.size * .5
 			portrait.scale = Vector2(.82, .82)

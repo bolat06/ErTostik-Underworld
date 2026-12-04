@@ -228,6 +228,7 @@ const STR := {
 	"cipher_riddle_prison": ["Жұмбақ: тұтқын кім болуды армандайды?","Загадка: о чём мечтает каждый пленник?","Riddle: what does every prisoner long to be?"],
 	"cipher_riddle_surface": ["Жұмбақ: батыр шайқастан не алып қайтады?","Загадка: что батыр приносит из битвы?","Riddle: what does a batyr bring back from battle?"],
 	"portal_exit": ["Шығу · E","Выход · E","Exit · E"],
+	"portal_locked": ["Жабық · алдымен батырды босат","Закрыто · сначала освободи батыра","Shut · free the batyr first"],
 	"bar_attack": ["Шабуыл","Атака","Attack"],
 	"bar_strike": ["Соққы","Удар","Strike"],
 	"bar_magic": ["Сиқыр","Магия","Magic"],

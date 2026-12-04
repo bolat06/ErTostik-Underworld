@@ -72,6 +72,7 @@ func _ready() -> void:
 	streams.reveal = arp([392, 523, 659, 784, 1046], .07, .3)
 	streams.click = tone(1000, 800, .04, "sine", .2, 0.0, .001, 2.0)
 	streams.ping = tone(1500, 1500, .15, "sine", .12, 0.0, .002, 2.0)
+	streams.blip = tone(520, 470, .05, "tri", .16, 0.0, .004, 2.2)
 	streams.heal = arp([660, 880, 1100], .08, .22)
 	call_deferred("_make_music")
 

@@ -64,6 +64,18 @@ func _run() -> void:
 	move.pressed=false
 	Input.parse_input_event(move)
 	check(stage.hero.position.z<p.z-.10 and -stage.hero.basis.z.x>.92,"W moves north while the sword faces the mouse to the east")
+	stage.clear_player_action()
+	var arrow := InputEventKey.new()
+	arrow.physical_keycode=KEY_LEFT
+	arrow.keycode=KEY_LEFT
+	arrow.pressed=true
+	Input.parse_input_event(arrow)
+	for i in 3:
+		await physics_frame
+	arrow.pressed=false
+	Input.parse_input_event(arrow)
+	check(stage.action.begins_with("Attack") and -stage.hero.basis.z.x < -.5,"Left arrow swings the sword to the west")
+	stage.clear_player_action()
 	var button: Button=stage.bar.slots["zhelayak"].trigger
 	for down in [true,false]:
 		var click:=InputEventMouseButton.new()
