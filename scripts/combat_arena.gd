@@ -304,6 +304,16 @@ func rest_for_arena() -> void:
 const SIDE_GUARD_HP := 55
 
 
+## Route monsters (scripts/route_monsters.gd) build their own bodies; this only registers the target.
+func spawn_beast(at: Vector3, total: int) -> Foe:
+	var beast := Foe.new()
+	beast.body = actor_at(at)
+	beast.hp = total
+	foes.append(beast)
+	return beast
+
+
+
 func spawn_side_guard(id: String, at: Vector3) -> Foe:
 	var guard := Foe.new()
 	guard.body = actor_at(at)

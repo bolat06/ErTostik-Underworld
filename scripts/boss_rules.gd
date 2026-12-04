@@ -29,6 +29,9 @@ const SLUICE_SPOTS := [Vector3(-5.65, 0, 3.65), Vector3(5.65, 0, 3.65)]
 const ANCHOR_SPOTS := [Vector3(-5.6, 0, -1.45), Vector3(5.6, 0, 4.65)]
 const LAMP_SPOTS := [Vector3(-5.6, 0, 3.65), Vector3(5.65, 0, 1.7)]
 const FIRE_SPOTS := [Vector3(-5.9, 0, -1.1), Vector3(5.9, 0, -1.1), Vector3(4.8, 0, 4.4)]
+const JUICE = preload("res://scripts/juice.gd")
+const FEEDBACK = preload("res://scripts/combat_feedback.gd")
+const RAGE_AT := .4
 const ECHO_MODEL := "res://art/characters/enemies/kuldirgish_animated.glb"
 
 var host: Node3D
@@ -57,6 +60,8 @@ var panel: PanelContainer
 var title: Label
 var detail: Label
 var health: ProgressBar
+var enraged := false
+var rage_glow: Node3D
 
 func _init(chapter: Node3D, enemy: String) -> void:
 	host = chapter
@@ -134,6 +139,10 @@ func reset() -> void:
 			node.rotation.z = 0.0
 	_clear_decoys()
 	panel.hide()
+	enraged = false
+	if is_instance_valid(rage_glow):
+		rage_glow.queue_free()
+	rage_glow = null
 
 func clip(index: int) -> String:
 	var attacks: Array = ROTATIONS[id]
@@ -222,10 +231,10 @@ func half_health() -> int:
 	return health_total() >> 1
 
 func recovery_time() -> float:
-	return .72 if id == "duley_zhyn" and host.phase_two else RECOVERY[id]
+	return (.72 if id == "duley_zhyn" and host.phase_two else RECOVERY[id]) * (.8 if enraged else 1.0)
 
 func playback_rate() -> float:
-	return .94 if id == "duley_zhyn" and host.phase_two else .86
+	return (.94 if id == "duley_zhyn" and host.phase_two else .86) + (.07 if enraged else 0.0)
 
 func damage_for(attack: String) -> int:
 	var rank := ["konayak","kok_buka","su_perisi","kuldirgish","albasty","duley_zhyn"].find(id)
@@ -240,6 +249,8 @@ func tick(delta: float) -> void:
 		return
 	opened = maxf(0, opened - delta)
 	flash_delay = maxf(0, flash_delay - delta)
+	if not enraged and host.foe.hp <= int(health_total() * RAGE_AT):
+		_enrage()
 	if id == "albasty":
 		for i in cables.size():
 			_update_cable(i)
@@ -262,6 +273,48 @@ func tick(delta: float) -> void:
 		Vfx.spawn(host.effects, "npc_wave", host.foe.body.global_transform, {"radius": 4.8})
 		Sfx.play("magic")
 	refresh_hud()
+
+## Phase two: below 40% the boss gets faster, glows with fury and calls two route monsters.
+func _enrage() -> void:
+	enraged = true
+	var body: Node3D = host.foe.body
+	Sfx.play("roar")
+	JUICE.kick(host.camera, .3)
+	Vfx.spawn(host.effects, "heavy_shock", body.global_transform, {"radius": 3.2})
+	FEEDBACK.show_damage(host.effects, body.position + Vector3.UP * 1.4, Game.T("boss_enraged"), Color("#ff5a3a"), true)
+	rage_glow = Node3D.new()
+	body.add_child(rage_glow)
+	var light := OmniLight3D.new()
+	light.light_color = Color("#ff3a1a")
+	light.light_energy = 2.6
+	light.omni_range = 4.2
+	light.position.y = 1.4
+	rage_glow.add_child(light)
+	var embers := CPUParticles3D.new()
+	embers.amount = 36
+	embers.lifetime = 1.1
+	embers.emission_shape = CPUParticles3D.EMISSION_SHAPE_SPHERE
+	embers.emission_sphere_radius = .8
+	embers.direction = Vector3.UP
+	embers.initial_velocity_min = .8
+	embers.initial_velocity_max = 2.0
+	embers.gravity = Vector3(0, .6, 0)
+	var mote := SphereMesh.new()
+	mote.radius = .05
+	mote.height = .1
+	embers.mesh = mote
+	var glow := StandardMaterial3D.new()
+	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	glow.albedo_color = Color("#ff6a2a")
+	glow.emission_enabled = true
+	glow.emission = Color("#ff6a2a")
+	glow.emission_energy_multiplier = 4.0
+	embers.material_override = glow
+	embers.position.y = 1.0
+	rage_glow.add_child(embers)
+	var route = host.get("approach")
+	if route and route.get("pack"):
+		route.pack.call_adds()
 
 func movement_factor(at: Vector3) -> float:
 	if id == "su_perisi" and available() and absf(at.x) >= 3.0 and at.z >= 1.8 and at.z <= 5.8:

@@ -188,8 +188,13 @@ func _different_path(index: int) -> void:
 		await _wait(.1)
 		await _shot("atlas")
 		_key(KEY_TAB)
+	await _go(Vector3(0, 0, 45.0), .3)
+	await _wait(1.0)
+	await _shot("ambush-%d" % index)
+	await _beasts(6.4)
 	await _go(Vector3(0, 0, 41.4), .25)
 	await _go(Vector3(0, 0, 37.0), .25)
+	await _beasts(3.2)
 	match index:
 		2:
 			await _patrol(0)
@@ -233,6 +238,44 @@ func _gate(at: Vector3) -> void:
 	await _site(at, 1.14)
 	await _wait(.93)
 	await _go(Vector3(0, 0, 2.20), .28)
+
+func _beasts(level: float) -> void:
+	var route = stage.approach
+	if not route or route.get("pack") == null:
+		return
+	var stop := age + 60.0
+	var count := 0
+	var started := age
+	var snapped := false
+	while age < stop and stage.hp > 0 and not fail:
+		var targets: Array = []
+		for beast in route.pack.beasts:
+			if not beast.asleep and beast.actor.hp > 0 and absf(beast.home.y - level) < .5:
+				targets.append(beast.actor)
+		var enemy = _nearest(targets)
+		if enemy == null:
+			break
+		var threat = null
+		for beast in route.pack.beasts:
+			if beast.state == "wind" and (beast.mark.distance_to(stage.hero.position) < 2.1 or beast.actor.body.position.distance_to(stage.hero.position) < 2.4):
+				threat = beast
+		if threat and stage.roll_cd <= .0 and stage.action.is_empty():
+			var away: Vector3 = (stage.hero.position - threat.actor.body.position).cross(Vector3.UP).normalized() * 2.2
+			var roll_at: Vector3 = stage.hero.position + away if stage.walkable(stage.hero.position + away, .34) else stage.hero.position - away
+			_aim(roll_at)
+			_key(KEY_SPACE)
+			await _wait(.5)
+			continue
+		if not snapped and age - started > 3.5 and stage.hero.position.distance_to(enemy.body.position) < 5.0:
+			snapped = true
+			await _shot("monsters-%d-%d" % [app.selection, roundi(level)])
+		if stage.hero.position.distance_to(enemy.body.position) > 3.0:
+			await _go(enemy.body.position, 2.6, false)
+		else:
+			await _attack(enemy)
+		count = route.pack.slain.size()
+	print("MONSTERS | slain %d | %.1fs | hp %d" % [count, age - started, stage.hp])
+	_require(stage.hp > 0, "route monsters defeated")
 
 func _patrol(group: int) -> void:
 	var route = stage.approach
@@ -336,6 +379,14 @@ func _boss(index: int) -> void:
 				await _go(at, .45)
 			else:
 				await _wait(.12)
+			continue
+		var adds: Array = stage.approach.pack.alive_near(stage.hero.position, 3.2) if stage.approach and stage.approach.get("pack") else []
+		if rules and rules.enraged and not shown.has("rage"):
+			shown.append("rage")
+			await _wait(1.2)
+			await _shot("rage-%d" % index)
+		if not adds.is_empty():
+			await _attack(_nearest(adds))
 			continue
 		await _attack(stage.foe, true)
 	in_boss = false
@@ -459,7 +510,7 @@ func _site(at: Vector3, reach: float) -> void:
 		_key(KEY_F)
 		await _wait(.10)
 
-func _go(at: Vector3, reach: float) -> void:
+func _go(at: Vector3, reach: float, strict := true) -> void:
 	if fail or not is_instance_valid(stage):
 		return
 	var goal := Vector2(at.x, at.z)
@@ -481,6 +532,8 @@ func _go(at: Vector3, reach: float) -> void:
 			break
 	_drive(Vector3.ZERO)
 	var reached: bool = is_instance_valid(stage) and Vector2(stage.hero.position.x, stage.hero.position.z).distance_to(goal) <= reach + .13
+	if not strict and stage.hp > 0:
+		return
 	_require((found or reached) and stage.hp > 0, "walk %s from %s (range %.2f)" % [at, stage.hero.position, reach])
 
 func _path(start_at: Vector2, goal: Vector2, reach: float) -> Array[Vector2]:

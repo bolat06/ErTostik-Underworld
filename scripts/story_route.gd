@@ -7,6 +7,7 @@ const SPACE = preload("res://scripts/dungeon_space.gd")
 const MODELS = preload("res://scripts/models.gd")
 const Vfx = preload("res://art/vfx/pack.gd")
 const CHART = preload("res://scripts/chapter_chart.gd")
+const MONSTERS = preload("res://scripts/route_monsters.gd")
 const ART := "res://art/environment/ertostik/common/"
 const PROPS := "res://art/environment/ertostik/interactives/"
 const GRILLE = preload(PROPS + "portcullis.tscn")
@@ -80,6 +81,7 @@ var echo_count := 0
 var echo_error_time := 0.0
 var wave_index := -1
 var wave_pending := false
+var pack: RefCounted
 
 func _init(chapter: Node3D, style: String) -> void:
 	host = chapter
@@ -101,6 +103,7 @@ func _init(chapter: Node3D, style: String) -> void:
 		lit.append(false)
 	_build_space()
 	_build_landmarks()
+	pack = MONSTERS.new(chapter, self, style)
 
 static func height(z: float) -> float:
 	return clampf((z - 10.0) / 6.0, 0.0, 1.0) * 3.2 + clampf((z - 34.0) / 6.0, 0.0, 1.0) * 3.2
@@ -363,9 +366,10 @@ func walkable(at: Vector3, radius: float) -> bool:
 	return not host.blocked_by_prop(at, radius)
 
 func speed_factor(at: Vector3) -> float:
+	var factor: float = pack.speed_factor(at) if pack else 1.0
 	if style_name == "lake" and not objective_complete and _rect(data.water).has_point(Vector2(at.x, at.z)):
-		return .63
-	return 1.0
+		return .63 * factor
+	return factor
 
 func interact(actor: Node3D) -> bool:
 	if speaking:
@@ -549,6 +553,8 @@ func reset_guard() -> void:
 			_spawn_patrol(g, data.groups[g].points, 0)
 	if style_name == "surface" and wave_index >= 0 and not objective_complete:
 		_spawn_wave()
+	if pack:
+		pack.reset()
 
 func _spawn_patrol(group: int, coords: Array, round_number: int) -> void:
 	for i in coords.size():
@@ -575,6 +581,8 @@ func _spawn_wave() -> void:
 	Sfx.play("roar")
 
 func defeat_guard(target: RefCounted) -> bool:
+	if pack and pack.defeat(target):
+		return true
 	for group in groups.size():
 		for patrol: Patrol in groups[group]:
 			if patrol.actor != target:
@@ -611,6 +619,8 @@ func _next_wave() -> void:
 				_spawn_wave())
 
 func tick(delta: float) -> void:
+	if pack:
+		pack.tick(delta)
 	if host.hp <= 0 or host.finished:
 		return
 	patrol_clock += delta
@@ -655,10 +665,22 @@ func _tick_patrol(patrol: Patrol, delta: float) -> void:
 	patrol.cooldown = maxf(0, patrol.cooldown - delta)
 	host.face(guard.body, toward)
 	if toward.length() > 2.18 and toward.length_squared() < 120.0:
-		host.move_body(guard.body, toward.normalized() * 2.38 * delta, .31)
+		# keep spacing from the rest of the patrol so they come from different sides
+		var step := toward.normalized()
+		for group in groups:
+			for other: Patrol in group:
+				if other != patrol and is_instance_valid(other.actor.body):
+					var gap: Vector3 = guard.body.position - other.actor.body.position
+					gap.y = 0
+					if gap.length() < 1.5 and gap.length() > .01:
+						step += gap.normalized() * (1.5 - gap.length())
+		host.move_body(guard.body, step.normalized() * 2.38 * delta, .31)
 		host.play(guard.player, "Walk")
 	elif toward.length() <= 2.18 and patrol.cooldown <= 0.0:
-		patrol.mark = host.hero.position
+		# aim slightly ahead of a moving hero
+		var ahead: Vector3 = host.hero.position + (pack.lead(.28) if pack else Vector3.ZERO)
+		patrol.mark = guard.body.position + (ahead - guard.body.position).limit_length(2.4)
+		patrol.mark.y = host.hero.position.y
 		patrol.elapsed = 0.0
 		host.play(guard.player, patrol.clip)
 		Vfx.spawn(host.effects, "warn_disk", Transform3D(Basis.IDENTITY, patrol.mark), {"radius": 1.52, "duration": .6})
