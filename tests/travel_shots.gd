@@ -24,6 +24,16 @@ func _initialize() -> void:
 	stage.hero.position = Vector3(0, 0, 4)
 	await create_timer(1.0).timeout
 	await _save(out, "boss-hall")
+	stage.hp = 22
+	var esc := InputEventKey.new()
+	esc.physical_keycode = KEY_ESCAPE
+	esc.pressed = true
+	root.push_input(esc, true)
+	await create_timer(.4).timeout
+	await _save(out, "pause")
+	esc = esc.duplicate()
+	root.push_input(esc, true)
+	await create_timer(.3).timeout
 	stage.closed.emit(true)
 	await create_timer(1.6).timeout
 	await _save(out, "travel-a")

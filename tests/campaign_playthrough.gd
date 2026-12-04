@@ -104,6 +104,10 @@ func _run() -> void:
 		if fail:
 			return
 	await _wait(.2)
+	for _w in 40:  # the finale fades to black before the victory menu
+		if is_instance_valid(app.menu) and app.menu.visible:
+			break
+		await _wait(.1)
 	if not _require(game.data.chapter == 7 and app.menu.visible, "victory menu and saved chapter 7"):
 		return
 	await _shot("victory")
