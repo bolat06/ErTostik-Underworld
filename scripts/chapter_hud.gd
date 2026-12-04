@@ -149,7 +149,17 @@ func say(text: String, name := "") -> void:
 		name = text.get_slice(": ", 0)
 		text = text.substr(name.length() + 2)
 	speaker.text = name
+	var fresh := line.text != text or not box.visible
 	line.text = text
+	if fresh:
+		# Typewriter reveal; purely visual (the full text is set at once).
+		line.visible_ratio = 0.0
+		var reveal := line.create_tween()
+		reveal.tween_property(line, "visible_ratio", 1.0, clampf(text.length() * .018, .25, 1.4))
+		if portrait.texture and not box.visible:
+			portrait.pivot_offset = portrait.size * .5
+			portrait.scale = Vector2(.82, .82)
+			portrait.create_tween().tween_property(portrait, "scale", Vector2.ONE, .28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	var path := "res://art/ui/portraits/portrait_%s.png" % SPEAKERS.get(name, "tostik")
 	portrait.texture = load(path) if ResourceLoader.exists(path) else null
 	box.show()
