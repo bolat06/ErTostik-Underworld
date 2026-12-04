@@ -9,6 +9,7 @@ func expect(ok: bool, title: String) -> void:
 		print("FAIL ", title)
 
 func _initialize() -> void:
+	root.get_node("Game").expeditions_enabled = false  # these checks cover the lower routes
 	call_deferred("_run")
 
 func _run() -> void:

@@ -2,6 +2,7 @@ extends SceneTree
 ## Screenshots of the wayfinding arrows (needs a GPU): tutorial, chapter 2 fork, chapter 4 lake.
 
 func _initialize() -> void:
+	root.get_node("Game").expeditions_enabled = false  # these checks cover the lower routes
 	call_deferred("_run")
 
 func _run() -> void:

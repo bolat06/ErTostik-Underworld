@@ -442,15 +442,24 @@ func wayfinding_goal() -> Dictionary:
 
 
 ## arrow trail on the floor + top card pointing at the current objective (ported from Expeditions V4)
-func update_wayfinding() -> void:
+func ensure_wayfinder() -> Node3D:
 	if not is_instance_valid(wayfinder):
 		wayfinder = WAYFINDING.new()
 		wayfinder.name = "Wayfinding"
 		add_child(wayfinder)
-	var target: Dictionary = {} if reading or hp <= 0 else wayfinding_goal()
+	return wayfinder
+
+
+func update_wayfinding() -> void:
+	ensure_wayfinder()
+	var trip = get("expedition")
+	var upper: bool = is_instance_valid(trip) and trip.active()
+	var target: Dictionary = {}
+	if not reading and hp > 0:
+		target = trip.upper_goal() if upper else wayfinding_goal()
 	if not target.is_empty() and not target.has("reach"):
 		target.reach = 1.2
-	wayfinder.update_goal(camera, hero.position, target, walkable, ground_height, "")
+	wayfinder.update_goal(camera, hero.position, target, walkable, ground_height, trip.topology() if is_instance_valid(trip) else "")
 	for crumb in crumbs:
 		crumb.visible = false
 
@@ -480,6 +489,12 @@ func update_villagers() -> void:
 		villagers.populate(zone, int(Game.data.get("lang", 0)), "E")
 		villagers.conversation_closed.connect(func(): reading = false)
 	villagers.update_markers(hero.position)
+
+
+## E inside an expedition zone: its controls, camps and caches
+func expedition_interact() -> bool:
+	var trip = get("expedition")
+	return is_instance_valid(trip) and trip.interact()
 
 
 ## E next to a villager opens / pages their talk; returns false when nobody is near
@@ -593,7 +608,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				else:
 					exit(false)
 			KEY_E, KEY_F:
-				if not talk_to_villager():
+				if not talk_to_villager() and not expedition_interact():
 					interact()
 			KEY_SPACE:
 				if not reading:

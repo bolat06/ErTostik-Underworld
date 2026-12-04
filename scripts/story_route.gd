@@ -759,6 +759,11 @@ static func _closest(at: Vector3, goals: Array) -> Dictionary:
 	return pick
 
 
+## Expeditions V4 calls this when its descent gate opens. Here the lower route keeps its own puzzle.
+func unlock_from_expedition() -> void:
+	pass
+
+
 func update_prompt() -> void:
 	if speaking or host.hp <= 0 or host.finished:
 		return

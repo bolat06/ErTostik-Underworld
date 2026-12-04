@@ -2,6 +2,7 @@ extends SceneTree
 ## Peaceful NPCs (needs a GPU): stands next to each villager, talks with E, saves a frame.
 
 func _initialize() -> void:
+	root.get_node("Game").expeditions_enabled = false  # these checks cover the lower routes
 	call_deferred("_run")
 
 func _key(code: Key) -> void:

@@ -1,0 +1,1340 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Shader" path="res://art/chapter_maps_v2/region_v3.gdshader" id="1"]
+[ext_resource type="Shader" path="res://art/chapter_maps_v2/chapter_rock.gdshader" id="2"]
+[ext_resource type="Script" path="res://scripts/chapter_v2_mesh.gd" id="3"]
+[ext_resource type="PackedScene" path="res://expeditions/meshes/mine_trail.glb" id="4"]
+[ext_resource type="PackedScene" path="res://expeditions/meshes/mine_ledges.glb" id="5"]
+[ext_resource type="PackedScene" path="res://art/environment/ertostik/tutorial/natural/rock_boulder.glb" id="6"]
+[ext_resource type="PackedScene" path="res://art/environment/ertostik/tutorial/natural/rock_scree.glb" id="7"]
+[ext_resource type="PackedScene" path="res://art/environment/ertostik/common/03_copper_mines/copper_ore.glb" id="8"]
+[ext_resource type="PackedScene" path="res://art/environment/ertostik/common/03_copper_mines/mine_track_2m.glb" id="9"]
+[ext_resource type="PackedScene" path="res://art/environment/ertostik/common/03_copper_mines/claw_obelisk.glb" id="10"]
+[ext_resource type="PackedScene" path="res://art/environment/ertostik/common/00_common/torch_stand.glb" id="11"]
+[ext_resource type="PackedScene" path="res://art/environment/ertostik/common/07_steppe_arena/fire_brazier.glb" id="12"]
+[ext_resource type="PackedScene" path="res://art/environment/ertostik/common/07_steppe_arena/steppe_menhir.glb" id="13"]
+[ext_resource type="PackedScene" path="res://art/environment/ertostik/common/03_copper_mines/mine_cart.glb" id="14"]
+[ext_resource type="PackedScene" path="res://art/environment/ertostik/common/00_common/altar_tumar.glb" id="15"]
+
+[sub_resource type="ShaderMaterial" id="Trail"]
+shader = ExtResource("1")
+shader_parameter/region = 1
+shader_parameter/ground_color = Color(0.4039, 0.2941, 0.2196, 1)
+shader_parameter/detail_color = Color(0.8941, 0.6314, 0.4275, 1)
+
+[sub_resource type="ShaderMaterial" id="Ledges"]
+shader = ExtResource("2")
+shader_parameter/trace_tint = Color(0.8941, 0.6314, 0.4275, 1)
+
+[node name="ExpeditionArt" type="Node3D"]
+
+
+[node name="Geometry" type="Node3D" parent="."]
+
+
+[node name="Nature" type="Node3D" parent="."]
+
+
+[node name="Decor" type="Node3D" parent="."]
+
+
+[node name="Lighting" type="Node3D" parent="."]
+
+
+[node name="Camps" type="Node3D" parent="."]
+
+
+[node name="Actions" type="Node3D" parent="."]
+
+
+[node name="EncounterMarkers" type="Node3D" parent="."]
+
+
+[node name="Connections" type="Node3D" parent="."]
+
+
+[node name="Trail" instance=ExtResource("4") parent="Geometry"]
+script = ExtResource("3")
+rock_material = SubResource("Trail")
+
+[node name="Ledges" instance=ExtResource("5") parent="Geometry"]
+script = ExtResource("3")
+rock_material = SubResource("Ledges")
+
+[node name="Edge_camp_0" instance=ExtResource("6") parent="Nature"]
+position = Vector3(-33.1600, 6.3100, 144.1000)
+rotation_degrees = Vector3(0.0000, 33.0000, 0.0000)
+scale = Vector3(1.2064, 1.2064, 1.2064)
+
+[node name="Edge_camp_1" instance=ExtResource("7") parent="Nature"]
+position = Vector3(-22.8400, 6.3100, 139.1000)
+rotation_degrees = Vector3(0.0000, 130.0000, 0.0000)
+scale = Vector3(1.2503, 1.2503, 1.2503)
+
+[node name="Landmark_camp" instance=ExtResource("8") parent="Decor"]
+position = Vector3(-32.0800, 6.4000, 138.5000)
+rotation_degrees = Vector3(0.0000, 13.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="Regional_camp" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-30.8800, 8.2000, 139.7000)
+light_color = Color(0.8941, 0.6314, 0.4275, 1)
+light_energy = 1.88
+omni_range = 7.2
+omni_attenuation = 1.5
+
+[node name="Warm_camp" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-24.5200, 8.2000, 144.7000)
+light_color = Color(1.0000, 0.7765, 0.5333, 1)
+light_energy = 1.55
+omni_range = 6.4
+omni_attenuation = 1.5
+
+[node name="Edge_tool_0" instance=ExtResource("6") parent="Nature"]
+position = Vector3(-33.5900, 6.3100, 129.5200)
+rotation_degrees = Vector3(0.0000, 67.0000, 0.0000)
+scale = Vector3(1.1929, 1.1929, 1.1929)
+
+[node name="Edge_tool_1" instance=ExtResource("7") parent="Nature"]
+position = Vector3(-22.4100, 6.3100, 123.5200)
+rotation_degrees = Vector3(0.0000, 258.0000, 0.0000)
+scale = Vector3(1.0914, 1.0914, 1.0914)
+
+[node name="Landmark_tool" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-32.4200, 6.4000, 122.8000)
+rotation_degrees = Vector3(0.0000, 149.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="Regional_tool" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-31.1200, 8.2000, 124.2400)
+light_color = Color(0.8941, 0.6314, 0.4275, 1)
+light_energy = 1.88
+omni_range = 7.2
+omni_attenuation = 1.5
+
+[node name="Warm_tool" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-24.2300, 8.2000, 130.2400)
+light_color = Color(1.0000, 0.7765, 0.5333, 1)
+light_energy = 1.55
+omni_range = 6.4
+omni_attenuation = 1.5
+
+[node name="Edge_depot_0" instance=ExtResource("6") parent="Nature"]
+position = Vector3(-12.7400, 6.3100, 131.3100)
+rotation_degrees = Vector3(0.0000, 138.0000, 0.0000)
+scale = Vector3(0.8427, 0.8427, 0.8427)
+
+[node name="Edge_depot_1" instance=ExtResource("7") parent="Nature"]
+position = Vector3(2.7400, 6.3100, 125.8100)
+rotation_degrees = Vector3(0.0000, 94.0000, 0.0000)
+scale = Vector3(1.2219, 1.2219, 1.2219)
+
+[node name="Landmark_depot" instance=ExtResource("10") parent="Decor"]
+position = Vector3(-11.1200, 6.4000, 125.1500)
+rotation_degrees = Vector3(0.0000, 216.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="Regional_depot" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-9.3200, 8.2000, 126.4700)
+light_color = Color(0.8941, 0.6314, 0.4275, 1)
+light_energy = 1.88
+omni_range = 7.2
+omni_attenuation = 1.5
+
+[node name="Warm_depot" type="OmniLight3D" parent="Lighting"]
+position = Vector3(0.2200, 8.2000, 131.9700)
+light_color = Color(1.0000, 0.7765, 0.5333, 1)
+light_energy = 1.55
+omni_range = 6.4
+omni_attenuation = 1.5
+
+[node name="Edge_switch_0" instance=ExtResource("6") parent="Nature"]
+position = Vector3(6.8400, 6.3100, 132.3100)
+rotation_degrees = Vector3(0.0000, 139.0000, 0.0000)
+scale = Vector3(1.0683, 1.0683, 1.0683)
+
+[node name="Edge_switch_1" instance=ExtResource("7") parent="Nature"]
+position = Vector3(17.1600, 6.3100, 126.8100)
+rotation_degrees = Vector3(0.0000, 199.0000, 0.0000)
+scale = Vector3(1.2960, 1.2960, 1.2960)
+
+[node name="Landmark_switch" instance=ExtResource("8") parent="Decor"]
+position = Vector3(7.9200, 6.4000, 126.1500)
+rotation_degrees = Vector3(0.0000, 255.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="Regional_switch" type="OmniLight3D" parent="Lighting"]
+position = Vector3(9.1200, 8.2000, 127.4700)
+light_color = Color(0.8941, 0.6314, 0.4275, 1)
+light_energy = 1.88
+omni_range = 7.2
+omni_attenuation = 1.5
+
+[node name="Warm_switch" type="OmniLight3D" parent="Lighting"]
+position = Vector3(15.4800, 8.2000, 132.9700)
+light_color = Color(1.0000, 0.7765, 0.5333, 1)
+light_energy = 1.55
+omni_range = 6.4
+omni_attenuation = 1.5
+
+[node name="Edge_ore_a_0" instance=ExtResource("6") parent="Nature"]
+position = Vector3(26.4100, 6.3100, 141.5200)
+rotation_degrees = Vector3(0.0000, 26.0000, 0.0000)
+scale = Vector3(1.2581, 1.2581, 1.2581)
+
+[node name="Edge_ore_a_1" instance=ExtResource("7") parent="Nature"]
+position = Vector3(37.5900, 6.3100, 135.5200)
+rotation_degrees = Vector3(0.0000, 267.0000, 0.0000)
+scale = Vector3(1.1405, 1.1405, 1.1405)
+
+[node name="Landmark_ore_a" instance=ExtResource("9") parent="Decor"]
+position = Vector3(27.5800, 6.4000, 134.8000)
+rotation_degrees = Vector3(0.0000, 242.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="Regional_ore_a" type="OmniLight3D" parent="Lighting"]
+position = Vector3(28.8800, 8.2000, 136.2400)
+light_color = Color(0.8941, 0.6314, 0.4275, 1)
+light_energy = 1.88
+omni_range = 7.2
+omni_attenuation = 1.5
+
+[node name="Warm_ore_a" type="OmniLight3D" parent="Lighting"]
+position = Vector3(35.7700, 8.2000, 142.2400)
+light_color = Color(1.0000, 0.7765, 0.5333, 1)
+light_energy = 1.55
+omni_range = 6.4
+omni_attenuation = 1.5
+
+[node name="Edge_works_0" instance=ExtResource("6") parent="Nature"]
+position = Vector3(28.4100, 6.3100, 124.5200)
+rotation_degrees = Vector3(0.0000, 216.0000, 0.0000)
+scale = Vector3(1.0571, 1.0571, 1.0571)
+
+[node name="Edge_works_1" instance=ExtResource("7") parent="Nature"]
+position = Vector3(39.5900, 6.3100, 118.5200)
+rotation_degrees = Vector3(0.0000, 136.0000, 0.0000)
+scale = Vector3(0.8654, 0.8654, 0.8654)
+
+[node name="Landmark_works" instance=ExtResource("10") parent="Decor"]
+position = Vector3(29.5800, 6.4000, 117.8000)
+rotation_degrees = Vector3(0.0000, 189.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="Regional_works" type="OmniLight3D" parent="Lighting"]
+position = Vector3(30.8800, 8.2000, 119.2400)
+light_color = Color(0.8941, 0.6314, 0.4275, 1)
+light_energy = 1.88
+omni_range = 7.2
+omni_attenuation = 1.5
+
+[node name="Warm_works" type="OmniLight3D" parent="Lighting"]
+position = Vector3(37.7700, 8.2000, 125.2400)
+light_color = Color(1.0000, 0.7765, 0.5333, 1)
+light_energy = 1.55
+omni_range = 6.4
+omni_attenuation = 1.5
+
+[node name="Edge_shaft_0" instance=ExtResource("6") parent="Nature"]
+position = Vector3(25.5500, 6.3100, 106.3100)
+rotation_degrees = Vector3(0.0000, 264.0000, 0.0000)
+scale = Vector3(0.8509, 0.8509, 0.8509)
+
+[node name="Edge_shaft_1" instance=ExtResource("7") parent="Nature"]
+position = Vector3(38.4500, 6.3100, 100.8100)
+rotation_degrees = Vector3(0.0000, 310.0000, 0.0000)
+scale = Vector3(1.1351, 1.1351, 1.1351)
+
+[node name="Landmark_shaft" instance=ExtResource("8") parent="Decor"]
+position = Vector3(26.9000, 6.4000, 100.1500)
+rotation_degrees = Vector3(0.0000, 238.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="Regional_shaft" type="OmniLight3D" parent="Lighting"]
+position = Vector3(28.4000, 8.2000, 101.4700)
+light_color = Color(0.8941, 0.6314, 0.4275, 1)
+light_energy = 1.88
+omni_range = 7.2
+omni_attenuation = 1.5
+
+[node name="Warm_shaft" type="OmniLight3D" parent="Lighting"]
+position = Vector3(36.3500, 8.2000, 106.9700)
+light_color = Color(1.0000, 0.7765, 0.5333, 1)
+light_energy = 1.55
+omni_range = 6.4
+omni_attenuation = 1.5
+
+[node name="Edge_slag_0" instance=ExtResource("6") parent="Nature"]
+position = Vector3(9.4100, 6.3100, 107.5200)
+rotation_degrees = Vector3(0.0000, 226.0000, 0.0000)
+scale = Vector3(0.8471, 0.8471, 0.8471)
+
+[node name="Edge_slag_1" instance=ExtResource("7") parent="Nature"]
+position = Vector3(20.5900, 6.3100, 101.5200)
+rotation_degrees = Vector3(0.0000, 166.0000, 0.0000)
+scale = Vector3(0.9417, 0.9417, 0.9417)
+
+[node name="Landmark_slag" instance=ExtResource("9") parent="Decor"]
+position = Vector3(10.5800, 6.4000, 100.8000)
+rotation_degrees = Vector3(0.0000, 64.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="Regional_slag" type="OmniLight3D" parent="Lighting"]
+position = Vector3(11.8800, 8.2000, 102.2400)
+light_color = Color(0.8941, 0.6314, 0.4275, 1)
+light_energy = 1.88
+omni_range = 7.2
+omni_attenuation = 1.5
+
+[node name="Warm_slag" type="OmniLight3D" parent="Lighting"]
+position = Vector3(18.7700, 8.2000, 108.2400)
+light_color = Color(1.0000, 0.7765, 0.5333, 1)
+light_energy = 1.55
+omni_range = 6.4
+omni_attenuation = 1.5
+
+[node name="Edge_ore_b_0" instance=ExtResource("6") parent="Nature"]
+position = Vector3(-30.0200, 6.3100, 111.3100)
+rotation_degrees = Vector3(0.0000, 251.0000, 0.0000)
+scale = Vector3(1.0053, 1.0053, 1.0053)
+
+[node name="Edge_ore_b_1" instance=ExtResource("7") parent="Nature"]
+position = Vector3(-17.9800, 6.3100, 105.8100)
+rotation_degrees = Vector3(0.0000, 234.0000, 0.0000)
+scale = Vector3(0.8352, 0.8352, 0.8352)
+
+[node name="Landmark_ore_b" instance=ExtResource("10") parent="Decor"]
+position = Vector3(-28.7600, 6.4000, 105.1500)
+rotation_degrees = Vector3(0.0000, 275.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="Regional_ore_b" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-27.3600, 8.2000, 106.4700)
+light_color = Color(0.8941, 0.6314, 0.4275, 1)
+light_energy = 1.88
+omni_range = 7.2
+omni_attenuation = 1.5
+
+[node name="Warm_ore_b" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-19.9400, 8.2000, 111.9700)
+light_color = Color(1.0000, 0.7765, 0.5333, 1)
+light_energy = 1.55
+omni_range = 6.4
+omni_attenuation = 1.5
+
+[node name="Edge_timber_0" instance=ExtResource("6") parent="Nature"]
+position = Vector3(-34.4500, 6.3100, 94.3100)
+rotation_degrees = Vector3(0.0000, 228.0000, 0.0000)
+scale = Vector3(0.9090, 0.9090, 0.9090)
+
+[node name="Edge_timber_1" instance=ExtResource("7") parent="Nature"]
+position = Vector3(-21.5500, 6.3100, 88.8100)
+rotation_degrees = Vector3(0.0000, 138.0000, 0.0000)
+scale = Vector3(0.9405, 0.9405, 0.9405)
+
+[node name="Landmark_timber" instance=ExtResource("8") parent="Decor"]
+position = Vector3(-33.1000, 6.4000, 88.1500)
+rotation_degrees = Vector3(0.0000, 241.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="Regional_timber" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-31.6000, 8.2000, 89.4700)
+light_color = Color(0.8941, 0.6314, 0.4275, 1)
+light_energy = 1.88
+omni_range = 7.2
+omni_attenuation = 1.5
+
+[node name="Warm_timber" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-23.6500, 8.2000, 94.9700)
+light_color = Color(1.0000, 0.7765, 0.5333, 1)
+light_energy = 1.55
+omni_range = 6.4
+omni_attenuation = 1.5
+
+[node name="Edge_engine_0" instance=ExtResource("6") parent="Nature"]
+position = Vector3(-12.4500, 6.3100, 93.5200)
+rotation_degrees = Vector3(0.0000, 204.0000, 0.0000)
+scale = Vector3(0.8699, 0.8699, 0.8699)
+
+[node name="Edge_engine_1" instance=ExtResource("7") parent="Nature"]
+position = Vector3(0.4500, 6.3100, 87.5200)
+rotation_degrees = Vector3(0.0000, 219.0000, 0.0000)
+scale = Vector3(0.9034, 0.9034, 0.9034)
+
+[node name="Landmark_engine" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-11.1000, 6.4000, 86.8000)
+rotation_degrees = Vector3(0.0000, 192.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="Regional_engine" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-9.6000, 8.2000, 88.2400)
+light_color = Color(0.8941, 0.6314, 0.4275, 1)
+light_energy = 1.88
+omni_range = 7.2
+omni_attenuation = 1.5
+
+[node name="Warm_engine" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-1.6500, 8.2000, 94.2400)
+light_color = Color(1.0000, 0.7765, 0.5333, 1)
+light_energy = 1.55
+omni_range = 6.4
+omni_attenuation = 1.5
+
+[node name="Edge_switchback_0" instance=ExtResource("6") parent="Nature"]
+position = Vector3(12.4100, 6.3100, 88.3100)
+rotation_degrees = Vector3(0.0000, 278.0000, 0.0000)
+scale = Vector3(1.0141, 1.0141, 1.0141)
+
+[node name="Edge_switchback_1" instance=ExtResource("7") parent="Nature"]
+position = Vector3(23.5900, 6.3100, 82.8100)
+rotation_degrees = Vector3(0.0000, 27.0000, 0.0000)
+scale = Vector3(0.9132, 0.9132, 0.9132)
+
+[node name="Landmark_switchback" instance=ExtResource("10") parent="Decor"]
+position = Vector3(13.5800, 6.4000, 82.1500)
+rotation_degrees = Vector3(0.0000, 162.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="Regional_switchback" type="OmniLight3D" parent="Lighting"]
+position = Vector3(14.8800, 8.2000, 83.4700)
+light_color = Color(0.8941, 0.6314, 0.4275, 1)
+light_energy = 1.88
+omni_range = 7.2
+omni_attenuation = 1.5
+
+[node name="Warm_switchback" type="OmniLight3D" parent="Lighting"]
+position = Vector3(21.7700, 8.2000, 88.9700)
+light_color = Color(1.0000, 0.7765, 0.5333, 1)
+light_energy = 1.55
+omni_range = 6.4
+omni_attenuation = 1.5
+
+[node name="Edge_yard_0" instance=ExtResource("6") parent="Nature"]
+position = Vector3(17.5500, 6.3100, 70.5200)
+rotation_degrees = Vector3(0.0000, 102.0000, 0.0000)
+scale = Vector3(1.1955, 1.1955, 1.1955)
+
+[node name="Edge_yard_1" instance=ExtResource("7") parent="Nature"]
+position = Vector3(30.4500, 6.3100, 64.5200)
+rotation_degrees = Vector3(0.0000, 57.0000, 0.0000)
+scale = Vector3(0.8437, 0.8437, 0.8437)
+
+[node name="Landmark_yard" instance=ExtResource("8") parent="Decor"]
+position = Vector3(18.9000, 6.4000, 63.8000)
+rotation_degrees = Vector3(0.0000, 326.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="Regional_yard" type="OmniLight3D" parent="Lighting"]
+position = Vector3(20.4000, 8.2000, 65.2400)
+light_color = Color(0.8941, 0.6314, 0.4275, 1)
+light_energy = 1.88
+omni_range = 7.2
+omni_attenuation = 1.5
+
+[node name="Warm_yard" type="OmniLight3D" parent="Lighting"]
+position = Vector3(28.3500, 8.2000, 71.2400)
+light_color = Color(1.0000, 0.7765, 0.5333, 1)
+light_energy = 1.55
+omni_range = 6.4
+omni_attenuation = 1.5
+
+[node name="Edge_cache_0" instance=ExtResource("6") parent="Nature"]
+position = Vector3(35.7000, 6.3100, 86.8900)
+rotation_degrees = Vector3(0.0000, 269.0000, 0.0000)
+scale = Vector3(0.9706, 0.9706, 0.9706)
+
+[node name="Edge_cache_1" instance=ExtResource("7") parent="Nature"]
+position = Vector3(44.3000, 6.3100, 82.3900)
+rotation_degrees = Vector3(0.0000, 326.0000, 0.0000)
+scale = Vector3(0.9591, 0.9591, 0.9591)
+
+[node name="Landmark_cache" instance=ExtResource("9") parent="Decor"]
+position = Vector3(36.6000, 6.4000, 81.8500)
+rotation_degrees = Vector3(0.0000, 102.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="Regional_cache" type="OmniLight3D" parent="Lighting"]
+position = Vector3(37.6000, 8.2000, 82.9300)
+light_color = Color(0.8941, 0.6314, 0.4275, 1)
+light_energy = 1.88
+omni_range = 7.2
+omni_attenuation = 1.5
+
+[node name="Warm_cache" type="OmniLight3D" parent="Lighting"]
+position = Vector3(42.9000, 8.2000, 87.4300)
+light_color = Color(1.0000, 0.7765, 0.5333, 1)
+light_energy = 1.55
+omni_range = 6.4
+omni_attenuation = 1.5
+
+[node name="Edge_seal_0" instance=ExtResource("6") parent="Nature"]
+position = Vector3(-5.1600, 6.3100, 65.1000)
+rotation_degrees = Vector3(0.0000, 196.0000, 0.0000)
+scale = Vector3(0.8311, 0.8311, 0.8311)
+
+[node name="Edge_seal_1" instance=ExtResource("7") parent="Nature"]
+position = Vector3(5.1600, 6.3100, 60.1000)
+rotation_degrees = Vector3(0.0000, 123.0000, 0.0000)
+scale = Vector3(0.8539, 0.8539, 0.8539)
+
+[node name="Landmark_seal" instance=ExtResource("10") parent="Decor"]
+position = Vector3(-4.0800, 6.4000, 59.5000)
+rotation_degrees = Vector3(0.0000, 203.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="Regional_seal" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-2.8800, 8.2000, 60.7000)
+light_color = Color(0.8941, 0.6314, 0.4275, 1)
+light_energy = 1.88
+omni_range = 7.2
+omni_attenuation = 1.5
+
+[node name="Warm_seal" type="OmniLight3D" parent="Lighting"]
+position = Vector3(3.4800, 8.2000, 65.7000)
+light_color = Color(1.0000, 0.7765, 0.5333, 1)
+light_energy = 1.55
+omni_range = 6.4
+omni_attenuation = 1.5
+
+[node name="GuideTorch_0_0" instance=ExtResource("11") parent="Decor"]
+position = Vector3(-26.5700, 6.4000, 134.5000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_0_0" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-26.5700, 7.7700, 134.5000)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_1_1" instance=ExtResource("11") parent="Decor"]
+position = Vector3(-16.5000, 6.4000, 126.5700)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_1_1" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-16.5000, 7.7700, 126.5700)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_2_0" instance=ExtResource("11") parent="Decor"]
+position = Vector3(-0.7500, 6.4000, 127.5700)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_2_0" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-0.7500, 7.7700, 127.5700)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_2_2" instance=ExtResource("11") parent="Decor"]
+position = Vector3(7.7500, 6.4000, 128.5700)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_2_2" type="OmniLight3D" parent="Lighting"]
+position = Vector3(7.7500, 7.7700, 128.5700)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_3_1" instance=ExtResource("11") parent="Decor"]
+position = Vector3(22.0000, 6.4000, 133.0700)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_3_1" type="OmniLight3D" parent="Lighting"]
+position = Vector3(22.0000, 7.7700, 133.0700)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_4_1" instance=ExtResource("11") parent="Decor"]
+position = Vector3(34.4300, 6.4000, 130.5000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_4_1" type="OmniLight3D" parent="Lighting"]
+position = Vector3(34.4300, 7.7700, 130.5000)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_5_0" instance=ExtResource("11") parent="Decor"]
+position = Vector3(35.4300, 6.4000, 117.5000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_5_0" type="OmniLight3D" parent="Lighting"]
+position = Vector3(35.4300, 7.7700, 117.5000)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_5_2" instance=ExtResource("11") parent="Decor"]
+position = Vector3(33.4300, 6.4000, 108.5000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_5_2" type="OmniLight3D" parent="Lighting"]
+position = Vector3(33.4300, 7.7700, 108.5000)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_6_0" instance=ExtResource("11") parent="Decor"]
+position = Vector3(27.7500, 6.4000, 102.5700)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_6_0" type="OmniLight3D" parent="Lighting"]
+position = Vector3(27.7500, 7.7700, 102.5700)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_6_2" instance=ExtResource("11") parent="Decor"]
+position = Vector3(19.2500, 6.4000, 103.5700)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_6_2" type="OmniLight3D" parent="Lighting"]
+position = Vector3(19.2500, 7.7700, 103.5700)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_7_0" instance=ExtResource("11") parent="Decor"]
+position = Vector3(16.4300, 6.4000, 111.2500)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_7_0" type="OmniLight3D" parent="Lighting"]
+position = Vector3(16.4300, 7.7700, 111.2500)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_7_2" instance=ExtResource("11") parent="Decor"]
+position = Vector3(13.4300, 6.4000, 123.7500)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_7_2" type="OmniLight3D" parent="Lighting"]
+position = Vector3(13.4300, 7.7700, 123.7500)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_8_0" instance=ExtResource("11") parent="Decor"]
+position = Vector3(-9.7500, 6.4000, 127.5700)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_8_0" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-9.7500, 7.7700, 127.5700)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_8_1" instance=ExtResource("11") parent="Decor"]
+position = Vector3(-13.0700, 6.4000, 119.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_8_1" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-13.0700, 7.7700, 119.0000)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_8_2" instance=ExtResource("11") parent="Decor"]
+position = Vector3(-19.2500, 6.4000, 107.5700)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_8_2" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-19.2500, 7.7700, 107.5700)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_9_0" instance=ExtResource("11") parent="Decor"]
+position = Vector3(-22.5700, 6.4000, 104.7500)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_9_0" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-22.5700, 7.7700, 104.7500)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_9_2" instance=ExtResource("11") parent="Decor"]
+position = Vector3(-26.5700, 6.4000, 96.2500)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_9_2" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-26.5700, 7.7700, 96.2500)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_10_0" instance=ExtResource("11") parent="Decor"]
+position = Vector3(-22.5000, 6.4000, 90.5700)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_10_0" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-22.5000, 7.7700, 90.5700)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_10_2" instance=ExtResource("11") parent="Decor"]
+position = Vector3(-11.5000, 6.4000, 89.5700)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_10_2" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-11.5000, 7.7700, 89.5700)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_11_0" instance=ExtResource("11") parent="Decor"]
+position = Vector3(16.4300, 6.4000, 100.2500)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_11_0" type="OmniLight3D" parent="Lighting"]
+position = Vector3(16.4300, 7.7700, 100.2500)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_11_2" instance=ExtResource("11") parent="Decor"]
+position = Vector3(19.4300, 6.4000, 90.7500)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_11_2" type="OmniLight3D" parent="Lighting"]
+position = Vector3(19.4300, 7.7700, 90.7500)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_12_0" instance=ExtResource("11") parent="Decor"]
+position = Vector3(0.0000, 6.4000, 89.5700)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_12_0" type="OmniLight3D" parent="Lighting"]
+position = Vector3(0.0000, 7.7700, 89.5700)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_12_2" instance=ExtResource("11") parent="Decor"]
+position = Vector3(12.0000, 6.4000, 84.5700)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_12_2" type="OmniLight3D" parent="Lighting"]
+position = Vector3(12.0000, 7.7700, 84.5700)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_13_0" instance=ExtResource("11") parent="Decor"]
+position = Vector3(-4.5700, 6.4000, 84.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_13_0" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-4.5700, 7.7700, 84.0000)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_13_2" instance=ExtResource("11") parent="Decor"]
+position = Vector3(1.4300, 6.4000, 70.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_13_2" type="OmniLight3D" parent="Lighting"]
+position = Vector3(1.4300, 7.7700, 70.0000)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_14_1" instance=ExtResource("11") parent="Decor"]
+position = Vector3(22.4300, 6.4000, 77.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_14_1" type="OmniLight3D" parent="Lighting"]
+position = Vector3(22.4300, 7.7700, 77.0000)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_15_1" instance=ExtResource("11") parent="Decor"]
+position = Vector3(12.0000, 6.4000, 64.0700)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_15_1" type="OmniLight3D" parent="Lighting"]
+position = Vector3(12.0000, 7.7700, 64.0700)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_16_0" instance=ExtResource("11") parent="Decor"]
+position = Vector3(23.5000, 6.4000, 84.5700)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_16_0" type="OmniLight3D" parent="Lighting"]
+position = Vector3(23.5000, 7.7700, 84.5700)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="GuideTorch_16_2" instance=ExtResource("11") parent="Decor"]
+position = Vector3(34.5000, 6.4000, 83.5700)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.6100, 0.6100, 0.6100)
+
+[node name="Trail_16_2" type="OmniLight3D" parent="Lighting"]
+position = Vector3(34.5000, 7.7700, 83.5700)
+light_color = Color(0.9255, 0.6980, 0.4706, 1)
+light_energy = 1.41
+omni_range = 5.25
+omni_attenuation = 1.5
+
+[node name="camp" type="Marker3D" parent="Camps"]
+position = Vector3(-29.2700, 6.4000, 142.8000)
+
+[node name="Fire_camp" instance=ExtResource("12") parent="Decor"]
+position = Vector3(-29.2700, 6.4000, 142.8000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.7100, 0.7100, 0.7100)
+
+[node name="depot" type="Marker3D" parent="Camps"]
+position = Vector3(-6.2700, 6.4000, 129.8000)
+
+[node name="Fire_depot" instance=ExtResource("12") parent="Decor"]
+position = Vector3(-6.2700, 6.4000, 129.8000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.7100, 0.7100, 0.7100)
+
+[node name="seal" type="Marker3D" parent="Camps"]
+position = Vector3(-1.2700, 6.4000, 63.8000)
+
+[node name="Fire_seal" instance=ExtResource("12") parent="Decor"]
+position = Vector3(-1.2700, 6.4000, 63.8000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.7100, 0.7100, 0.7100)
+
+[node name="Switch" type="Marker3D" parent="Actions"]
+position = Vector3(12.0000, 6.4000, 130.0000)
+
+[node name="Prop_Switch" instance=ExtResource("13") parent="Decor"]
+position = Vector3(12.0000, 6.4000, 130.0000)
+rotation_degrees = Vector3(0.0000, 180.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="LoadA" type="Marker3D" parent="Actions"]
+position = Vector3(32.0000, 6.4000, 139.0000)
+
+[node name="Prop_LoadA" instance=ExtResource("8") parent="Decor"]
+position = Vector3(32.0000, 6.4000, 139.0000)
+rotation_degrees = Vector3(0.0000, 180.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="LoadB" type="Marker3D" parent="Actions"]
+position = Vector3(-24.0000, 6.4000, 109.0000)
+
+[node name="Prop_LoadB" instance=ExtResource("10") parent="Decor"]
+position = Vector3(-24.0000, 6.4000, 109.0000)
+rotation_degrees = Vector3(0.0000, 180.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="Cart" type="Marker3D" parent="Actions"]
+position = Vector3(-2.8000, 6.4000, 129.0000)
+
+[node name="Prop_Cart" instance=ExtResource("14") parent="Decor"]
+position = Vector3(-2.8000, 6.4000, 129.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(1.0000, 1.0000, 1.0000)
+
+[node name="Engine" type="Marker3D" parent="Actions"]
+position = Vector3(-6.0000, 6.4000, 91.0000)
+
+[node name="Prop_Engine" instance=ExtResource("13") parent="Decor"]
+position = Vector3(-6.0000, 6.4000, 91.0000)
+rotation_degrees = Vector3(0.0000, 180.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="Cache" type="Marker3D" parent="Actions"]
+position = Vector3(40.0000, 6.4000, 85.0000)
+
+[node name="Prop_Cache" instance=ExtResource("15") parent="Decor"]
+position = Vector3(40.0000, 6.4000, 85.0000)
+rotation_degrees = Vector3(0.0000, 180.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="Exit" type="Marker3D" parent="Actions"]
+position = Vector3(0.0000, 6.4000, 63.3000)
+
+[node name="Prop_Exit" instance=ExtResource("15") parent="Decor"]
+position = Vector3(0.0000, 6.4000, 63.3000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8400, 0.8400, 0.8400)
+
+[node name="works_0" type="Marker3D" parent="EncounterMarkers"]
+position = Vector3(32.0000, 6.4000, 119.8000)
+
+[node name="works_1" type="Marker3D" parent="EncounterMarkers"]
+position = Vector3(36.4000, 6.4000, 123.5000)
+
+[node name="works_2" type="Marker3D" parent="EncounterMarkers"]
+position = Vector3(34.0000, 6.4000, 118.8500)
+
+[node name="shaft_0" type="Marker3D" parent="EncounterMarkers"]
+position = Vector3(30.0000, 6.4000, 101.8000)
+
+[node name="shaft_1" type="Marker3D" parent="EncounterMarkers"]
+position = Vector3(34.4000, 6.4000, 105.5000)
+
+[node name="shaft_2" type="Marker3D" parent="EncounterMarkers"]
+position = Vector3(32.0000, 6.4000, 100.8500)
+
+[node name="slag_0" type="Marker3D" parent="EncounterMarkers"]
+position = Vector3(13.0000, 6.4000, 102.8000)
+
+[node name="slag_1" type="Marker3D" parent="EncounterMarkers"]
+position = Vector3(17.4000, 6.4000, 106.5000)
+
+[node name="slag_2" type="Marker3D" parent="EncounterMarkers"]
+position = Vector3(15.0000, 6.4000, 101.8500)
+
+[node name="timber_0" type="Marker3D" parent="EncounterMarkers"]
+position = Vector3(-30.0000, 6.4000, 89.8000)
+
+[node name="timber_1" type="Marker3D" parent="EncounterMarkers"]
+position = Vector3(-25.6000, 6.4000, 93.5000)
+
+[node name="timber_2" type="Marker3D" parent="EncounterMarkers"]
+position = Vector3(-28.0000, 6.4000, 88.8500)
+
+[node name="yard_0" type="Marker3D" parent="EncounterMarkers"]
+position = Vector3(22.0000, 6.4000, 65.8000)
+
+[node name="yard_1" type="Marker3D" parent="EncounterMarkers"]
+position = Vector3(26.4000, 6.4000, 69.5000)
+
+[node name="yard_2" type="Marker3D" parent="EncounterMarkers"]
+position = Vector3(24.0000, 6.4000, 64.8500)
+
+[node name="Rail0" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-26.0000, 6.4230, 128.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail1" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-24.0000, 6.4230, 128.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail2" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-22.0000, 6.4230, 128.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail3" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-20.0000, 6.4230, 128.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail4" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-18.0000, 6.4230, 128.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail5" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-16.0000, 6.4230, 128.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail6" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-14.0000, 6.4230, 128.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail7" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-12.0000, 6.4230, 128.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail8" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-10.0000, 6.4230, 128.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail9" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-8.0000, 6.4230, 128.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail10" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-3.0000, 6.4230, 129.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail11" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-1.0000, 6.4230, 129.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail12" instance=ExtResource("9") parent="Decor"]
+position = Vector3(1.0000, 6.4230, 129.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail13" instance=ExtResource("9") parent="Decor"]
+position = Vector3(5.5000, 6.4230, 130.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail14" instance=ExtResource("9") parent="Decor"]
+position = Vector3(7.5000, 6.4230, 130.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail15" instance=ExtResource("9") parent="Decor"]
+position = Vector3(9.5000, 6.4230, 130.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail16" instance=ExtResource("9") parent="Decor"]
+position = Vector3(12.0000, 6.4230, 132.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail17" instance=ExtResource("9") parent="Decor"]
+position = Vector3(14.0000, 6.4230, 134.5000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail18" instance=ExtResource("9") parent="Decor"]
+position = Vector3(16.0000, 6.4230, 134.5000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail19" instance=ExtResource("9") parent="Decor"]
+position = Vector3(18.0000, 6.4230, 134.5000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail20" instance=ExtResource("9") parent="Decor"]
+position = Vector3(20.0000, 6.4230, 134.5000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail21" instance=ExtResource("9") parent="Decor"]
+position = Vector3(22.0000, 6.4230, 134.5000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail22" instance=ExtResource("9") parent="Decor"]
+position = Vector3(24.0000, 6.4230, 134.5000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail23" instance=ExtResource("9") parent="Decor"]
+position = Vector3(26.0000, 6.4230, 134.5000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail24" instance=ExtResource("9") parent="Decor"]
+position = Vector3(28.0000, 6.4230, 134.5000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail25" instance=ExtResource("9") parent="Decor"]
+position = Vector3(30.0000, 6.4230, 134.5000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail26" instance=ExtResource("9") parent="Decor"]
+position = Vector3(32.0000, 6.4230, 136.5000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail27" instance=ExtResource("9") parent="Decor"]
+position = Vector3(33.0000, 6.4230, 137.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail28" instance=ExtResource("9") parent="Decor"]
+position = Vector3(33.0000, 6.4230, 135.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail29" instance=ExtResource("9") parent="Decor"]
+position = Vector3(33.0000, 6.4230, 133.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail30" instance=ExtResource("9") parent="Decor"]
+position = Vector3(33.0000, 6.4230, 131.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail31" instance=ExtResource("9") parent="Decor"]
+position = Vector3(33.0000, 6.4230, 129.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail32" instance=ExtResource("9") parent="Decor"]
+position = Vector3(33.0000, 6.4230, 127.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail33" instance=ExtResource("9") parent="Decor"]
+position = Vector3(33.0000, 6.4230, 125.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail34" instance=ExtResource("9") parent="Decor"]
+position = Vector3(15.0000, 6.4230, 107.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail35" instance=ExtResource("9") parent="Decor"]
+position = Vector3(15.0000, 6.4230, 109.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail36" instance=ExtResource("9") parent="Decor"]
+position = Vector3(15.0000, 6.4230, 111.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail37" instance=ExtResource("9") parent="Decor"]
+position = Vector3(15.0000, 6.4230, 113.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail38" instance=ExtResource("9") parent="Decor"]
+position = Vector3(15.0000, 6.4230, 115.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail39" instance=ExtResource("9") parent="Decor"]
+position = Vector3(12.0000, 6.4230, 119.5000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail40" instance=ExtResource("9") parent="Decor"]
+position = Vector3(12.0000, 6.4230, 121.5000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail41" instance=ExtResource("9") parent="Decor"]
+position = Vector3(12.0000, 6.4230, 123.5000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail42" instance=ExtResource("9") parent="Decor"]
+position = Vector3(12.0000, 6.4230, 125.5000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail43" instance=ExtResource("9") parent="Decor"]
+position = Vector3(12.0000, 6.4230, 127.5000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail44" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-7.0000, 6.4230, 129.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail45" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-9.0000, 6.4230, 129.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail46" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-11.0000, 6.4230, 129.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail47" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-14.5000, 6.4230, 127.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail48" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-14.5000, 6.4230, 125.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail49" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-14.5000, 6.4230, 123.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail50" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-14.5000, 6.4230, 121.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail51" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-14.5000, 6.4230, 119.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail52" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-14.5000, 6.4230, 117.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail53" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-14.5000, 6.4230, 115.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail54" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-14.5000, 6.4230, 113.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail55" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-14.5000, 6.4230, 111.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail56" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-16.5000, 6.4230, 109.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail57" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-18.5000, 6.4230, 109.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail58" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-20.5000, 6.4230, 109.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail59" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-24.0000, 6.4230, 107.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail60" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-24.0000, 6.4230, 105.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail61" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-24.0000, 6.4230, 103.0000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail62" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-26.0000, 6.4230, 100.5000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail63" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-28.0000, 6.4230, 98.5000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail64" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-28.0000, 6.4230, 96.5000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail65" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-28.0000, 6.4230, 94.5000)
+rotation_degrees = Vector3(0.0000, 0.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail66" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-26.0000, 6.4230, 92.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail67" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-24.0000, 6.4230, 92.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail68" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-22.0000, 6.4230, 92.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail69" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-20.0000, 6.4230, 92.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail70" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-15.0000, 6.4230, 91.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail71" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-13.0000, 6.4230, 91.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail72" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-11.0000, 6.4230, 91.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)
+
+[node name="Rail73" instance=ExtResource("9") parent="Decor"]
+position = Vector3(-9.0000, 6.4230, 91.0000)
+rotation_degrees = Vector3(0.0000, 90.0000, 0.0000)
+scale = Vector3(0.8800, 0.8800, 0.8800)

@@ -11,6 +11,7 @@ func check(ok: bool, what: String) -> void:
 		print("ok: ", what)
 
 func _initialize() -> void:
+	root.get_node("Game").expeditions_enabled = false  # these checks cover the lower routes
 	await process_frame
 	await process_frame
 	var sfx = root.get_node("Sfx")

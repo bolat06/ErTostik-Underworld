@@ -297,6 +297,80 @@ func bow_hit(target: Foe, at: Vector3) -> void:
 		update_hud()
 
 
+## ---------------------------------------------------------------- expeditions (from V4)
+const EXPEDITION = preload("res://expeditions/expedition_route.gd")
+const COMMON_MONSTER = preload("res://scripts/common_monster.gd")
+var expedition: Node3D
+
+
+func start_expedition(style: String) -> void:
+	if not expanded_story or not Game.expeditions_enabled:
+		return
+	expedition = EXPEDITION.new(self, style)
+	expedition.name = "ExpeditionRoute"
+	add_child(expedition)
+
+
+## true while the hero walks the upper expedition (the chapter route below waits)
+func in_expedition() -> bool:
+	return is_instance_valid(expedition) and expedition.active()
+
+
+## walkable() helper: 1 = yes, 0 = no, -1 = not the expedition's business
+func expedition_floor(at: Vector3, radius: float) -> int:
+	if not is_instance_valid(expedition):
+		return -1
+	if at.z > expedition.SEAM:
+		return int(expedition.contains(at, radius))
+	# the connector overlaps the plaza; keep it walkable while crossing the seam after unlocking
+	if expedition.finished and at.z >= expedition.SEAM - 1.0 and expedition.contains(at, radius):
+		return 1
+	return -1
+
+
+func spawn_common_guard(id: String, at: Vector3, clear: Callable) -> Foe:
+	var guard := Foe.new()
+	var actor := CharacterBody3D.new()
+	actor.name = id
+	actor.collision_layer = 4
+	actor.collision_mask = 0
+	actors.add_child(actor, true)
+	actor.position = at
+	guard.body = actor
+	guard.common = COMMON_MONSTER.new()
+	actor.add_child(guard.common)
+	guard.common.setup(id, hero, effects,
+		func(offset: Vector3, radius: float) -> bool: return move_common_guard(guard, offset, radius),
+		clear, try_common_damage, 12.5, 1.6)
+	guard.player = guard.common.animation
+	actor.scale = Vector3.ONE * {"uly_ormekshi": 1.6, "kolenke_bori": 1.45, "su_ruhy": 1.3}.get(id, 1.2)
+	foes.append(guard)
+	return guard
+
+
+func move_common_guard(guard: Foe, offset: Vector3, radius: float) -> bool:
+	var from := guard.body.position
+	var to := from + offset
+	if COMMON_MONSTER.flat(to - hero.position).length() < radius + COMMON_MONSTER.HERO_HIT_RADIUS \
+			and COMMON_MONSTER.flat(to - hero.position).length_squared() < COMMON_MONSTER.flat(from - hero.position).length_squared():
+		return false
+	for other in foes:
+		if other == guard or not is_instance_valid(other.common):
+			continue
+		var other_at := other.body.position
+		if COMMON_MONSTER.flat(to - other_at).length() < radius + other.common.move_radius \
+				and COMMON_MONSTER.flat(to - other_at).length_squared() < COMMON_MONSTER.flat(from - other_at).length_squared():
+			return false
+	return move_body(guard.body, offset, radius)
+
+
+func try_common_damage(amount: int) -> bool:
+	if hp <= 0 or evading() or inv > 0:
+		return false
+	take_arena_damage(amount)
+	return true
+
+
 func select_enemy(index: int) -> void:
 	enemy_picker.select(index)
 	enemy_id = ENEMY_IDS[index]

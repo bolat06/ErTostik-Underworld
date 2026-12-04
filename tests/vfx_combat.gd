@@ -6,6 +6,7 @@ var world: Node3D
 
 
 func _initialize() -> void:
+	root.get_node("Game").expeditions_enabled = false  # these checks cover the lower routes
 	run.call_deferred()
 
 

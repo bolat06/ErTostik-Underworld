@@ -3,6 +3,7 @@ extends SceneTree
 ## Usage: godot --path . --script res://tests/visual_shots.gd -- <out_dir> [wait_seconds]
 
 func _initialize() -> void:
+	root.get_node("Game").expeditions_enabled = false  # these checks cover the lower routes
 	call_deferred("_run")
 
 func _run() -> void:

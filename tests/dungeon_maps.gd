@@ -3,6 +3,7 @@ extends SceneTree
 const Models = preload("res://scripts/models.gd")
 
 func _initialize() -> void:
+	root.get_node("Game").expeditions_enabled = false  # these checks cover the lower routes
 	call_deferred("_run")
 
 func _run() -> void:

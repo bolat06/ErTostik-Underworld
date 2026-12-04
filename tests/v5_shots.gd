@@ -2,6 +2,7 @@ extends SceneTree
 ## Screenshots for the gameplay-polish pass: menu settings row and the new action bar.
 
 func _initialize() -> void:
+	root.get_node("Game").expeditions_enabled = false  # these checks cover the lower routes
 	var out: String = OS.get_cmdline_user_args()[0] if OS.get_cmdline_user_args().size() > 0 else "res://test_shots"
 	root.size = Vector2i(1280, 720)
 	var game := root.get_node("Game")

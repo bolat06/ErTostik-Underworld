@@ -2,6 +2,7 @@ extends SceneTree
 ## Renders the tutorial cave from several spots (needs a GPU). Usage: -- <out_dir>
 
 func _initialize() -> void:
+	root.get_node("Game").expeditions_enabled = false  # these checks cover the lower routes
 	call_deferred("_run")
 
 func _run() -> void:

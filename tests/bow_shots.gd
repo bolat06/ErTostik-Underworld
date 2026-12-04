@@ -3,6 +3,7 @@ extends SceneTree
 ## Pass = the arrow lowers the monster's hp, mana is spent, the action bar shows the bow slot.
 
 func _initialize() -> void:
+	root.get_node("Game").expeditions_enabled = false  # these checks cover the lower routes
 	call_deferred("_run")
 
 func _key(code: Key) -> void:

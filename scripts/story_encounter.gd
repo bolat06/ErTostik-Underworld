@@ -30,7 +30,9 @@ func _ready() -> void:
 
 
 func starting_position() -> Vector3:
-	return ROUTE.ENTRY if approach and not approach.reached_checkpoint else ENTRY
+	if approach and not approach.reached_checkpoint:
+		return expedition.starting_position(ROUTE.ENTRY) if is_instance_valid(expedition) else ROUTE.ENTRY
+	return ENTRY
 
 
 func retry_fight() -> void:
@@ -42,11 +44,19 @@ func retry_fight() -> void:
 	if approach:
 		approach.reset_guard()
 		foe.body.hide()
+	if is_instance_valid(expedition):
+		expedition.recovered()
 	update_camera(1.0)
 
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
+	if is_instance_valid(expedition):
+		expedition.tick(delta)
+		if expedition.active():
+			if approach and is_instance_valid(approach.chart):
+				approach.chart.hide()
+			return
 	if approach:
 		approach.tick(delta)
 
@@ -122,6 +132,7 @@ func build_floor() -> void:
 		update_hud())
 	if has_approach():
 		approach = ROUTE.new(self, approach_style())
+		start_expedition(approach_style())
 	var ring := TorusMesh.new()
 	ring.inner_radius = .41
 	ring.outer_radius = .49
@@ -185,10 +196,15 @@ func ground_height(at: Vector3) -> float:
 
 
 func side_enemy_defeated(target: Foe) -> bool:
+	if is_instance_valid(expedition) and expedition.defeat(target):
+		return true
 	return approach.defeat_guard(target) if approach else false
 
 
 func walkable(at: Vector3, radius: float) -> bool:
+	var upper := expedition_floor(at, radius)
+	if upper >= 0:
+		return upper == 1
 	if approach and at.z > 8.9:
 		return approach.walkable(at, radius)
 	# The gate is thinner than the hero. A corner-only check can miss it at the centre.

@@ -2,6 +2,7 @@ extends SceneTree
 ## Screenshots: arrival portal at chapter start, the travel screen, and a boss hall (needs a GPU).
 
 func _initialize() -> void:
+	root.get_node("Game").expeditions_enabled = false  # these checks cover the lower routes
 	var out: String = OS.get_cmdline_user_args()[0]
 	root.size = Vector2i(1280, 720)
 	var game := root.get_node("Game")

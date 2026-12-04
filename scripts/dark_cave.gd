@@ -62,7 +62,9 @@ func _ready() -> void:
 
 
 func starting_position() -> Vector3:
-	return ROUTE.ENTRY if approach and not approach.reached_checkpoint else ENTRY
+	if approach and not approach.reached_checkpoint:
+		return expedition.starting_position(ROUTE.ENTRY) if is_instance_valid(expedition) else ROUTE.ENTRY
+	return ENTRY
 
 
 func retry_fight() -> void:
@@ -76,6 +78,8 @@ func retry_fight() -> void:
 	if approach:
 		approach.reset_guard()
 		foe.body.hide()
+	if is_instance_valid(expedition):
+		expedition.recovered()
 	trap_phase = 0
 	trap_timer.start(1.2)
 	update_camera(1.0)
@@ -83,6 +87,12 @@ func retry_fight() -> void:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
+	if is_instance_valid(expedition):
+		expedition.tick(delta)
+		if expedition.active():
+			if approach and is_instance_valid(approach.map):
+				approach.map.hide()
+			return
 	if approach:
 		approach.tick(delta)
 
@@ -143,6 +153,7 @@ func build_floor() -> void:
 			Models.box(geometry, Vector3(x, .49, 0), Vector3(.28, 1.06, 1.86), Color("#465159"))
 	if expanded_story:
 		approach = ROUTE.new(self, "cave")
+		start_expedition("cave")
 	gate = place_prop(STONE_DOORS, GATE, .79)
 	cage = place_prop(CAGE, captive_site(), .82)
 	lever = place_prop(LEVER, winch_site(), .85)
@@ -270,10 +281,15 @@ func ground_height(at: Vector3) -> float:
 
 
 func side_enemy_defeated(target: Foe) -> bool:
+	if is_instance_valid(expedition) and expedition.defeat(target):
+		return true
 	return approach.defeat_guard(target) if approach else false
 
 
 func walkable(at: Vector3, radius: float) -> bool:
+	var upper := expedition_floor(at, radius)
+	if upper >= 0:
+		return upper == 1
 	if approach and at.z > 8.9:
 		return approach.walkable(at, radius)
 	# The gate is thinner than the hero. A corner-only check can miss it at the centre.

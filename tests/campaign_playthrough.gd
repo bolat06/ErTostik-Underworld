@@ -23,6 +23,7 @@ var capture_dir := ""
 var learning := false
 
 func _initialize() -> void:
+	root.get_node("Game").expeditions_enabled = false  # these checks cover the lower routes
 	physics_frame.connect(_record)
 	call_deferred("_run")
 

@@ -14,6 +14,8 @@ var save_path := "user://save.json"
 var data := {}
 var font: Font
 var test_role := ""
+## the upper expedition zones (ported from Expeditions V4); older tests switch them off
+var expeditions_enabled := true
 
 func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
