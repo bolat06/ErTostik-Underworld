@@ -250,6 +250,7 @@ func _boss_entrance(id: String) -> void:
 
 func _victory() -> void:
 	Sfx.play("levelup")
+	Sfx.play_stinger("fanfare")
 	_flash(Color.WHITE, .85)
 	_slowmo(.25, .7)
 	_show_card([_label(_t(TEXT.victory), 72, GOLD, 10), _ornament(Color(GOLD, .8), 280)], .9)
@@ -257,6 +258,7 @@ func _victory() -> void:
 
 func _rescued(id: String) -> void:
 	Sfx.play("portal")
+	Sfx.play_stinger("rescue")
 	_flash(Color("#ffe2a0"), .8)
 	_slowmo(.35, .6)
 	var name: String = _t(ALLY_NAMES[id]) if ALLY_NAMES.has(id) else id.to_upper()

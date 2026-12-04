@@ -38,6 +38,17 @@ func show_menu() -> void:
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.material = _menu_backdrop()
 	_menu_embers(menu)
+	# CC BY 4.0 asks for visible attribution; full list in CREDITS.md
+	var music_credit := Label.new()
+	music_credit.text = "Music: \"Exotic Battle\", \"Drums of the Deep\" Kevin MacLeod (incompetech.com), CC BY 4.0 · Paul Wortmann, cynicmusic (CC0) · vjgalaxy, Basker_Score (Pixabay)"
+	music_credit.add_theme_font_size_override("font_size", 11)
+	music_credit.add_theme_color_override("font_color", Color("#7f948c"))
+	music_credit.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	menu.add_child(music_credit)
+	music_credit.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
+	music_credit.offset_left = 16
+	music_credit.offset_top = -22
+	music_credit.offset_bottom = -6
 	var margin := MarginContainer.new()
 	menu.add_child(margin)
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

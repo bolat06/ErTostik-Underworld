@@ -8,6 +8,28 @@ var music: AudioStreamPlayer
 var tracks := {}
 var cur_track := ""
 var next_player := 0
+# recorded music (see CREDITS.md): files win over the synthesized fallbacks
+const MUSIC_FILES := {
+	"menu": ["res://audio/music/menu.mp3", -9.0],
+	"dungeon": ["res://audio/music/ambient.ogg", -4.0],
+	"battle": ["res://audio/music/battle.mp3", -12.0],
+	"boss": ["res://audio/music/boss.mp3", -8.0],
+}
+const STINGER_FILES := {
+	"rescue": ["res://audio/music/rescue.mp3", -7.0],
+	"fanfare": ["res://audio/music/fanfare.wav", -6.0],
+}
+const FADE := 1.4
+const BATTLE_RANGE := 12.0
+const BATTLE_HOLD := 4.0
+var fade_out: AudioStreamPlayer
+var stinger: AudioStreamPlayer
+var gains := {}
+var stingers := {}
+var duck := 0.0
+var auto_music := false
+var director_clock := 0.0
+var battle_hold := 0.0
 
 func _ready() -> void:
 	for i in 14:
@@ -17,6 +39,10 @@ func _ready() -> void:
 	music = AudioStreamPlayer.new()
 	music.volume_db = -11
 	add_child(music)
+	fade_out = AudioStreamPlayer.new()
+	add_child(fade_out)
+	stinger = AudioStreamPlayer.new()
+	add_child(stinger)
 	streams.slash = tone(700, 180, .13, "noise", .32, .55, .004, 2.0)
 	streams.shoot = tone(1300, 500, .12, "tri", .3, .1, .002, 1.5)
 	streams.magic = tone(300, 900, .35, "sine", .32, .15, .03, 1.2)
@@ -43,6 +69,19 @@ func _make_music() -> void:
 	tracks.menu = make_menu_music()
 	tracks.dungeon = make_dungeon_music()
 	tracks.boss = make_boss_music()
+	gains = {"menu": -11.0, "dungeon": -11.0, "boss": -11.0}
+	for key in MUSIC_FILES:
+		var stream := _load_track(MUSIC_FILES[key][0], true)
+		if stream:
+			tracks[key] = stream
+			gains[key] = MUSIC_FILES[key][1]
+	if not tracks.has("battle"):
+		tracks.battle = tracks.boss
+		gains.battle = -11.0
+	for key in STINGER_FILES:
+		var stream := _load_track(STINGER_FILES[key][0], false)
+		if stream:
+			stingers[key] = [stream, STINGER_FILES[key][1]]
 	if cur_track != "":
 		var c := cur_track
 		cur_track = ""
@@ -58,6 +97,13 @@ func play(name: String, vol_db := 0.0, pitch := 1.0) -> void:
 	p.play()
 
 func play_music(name: String, pitch := 1.0) -> void:
+	# chapters ask for "dungeon"/"boss"; from then on the director picks explore / fight / boss by itself
+	auto_music = name in ["dungeon", "battle", "boss"]
+	battle_hold = 0.0
+	_switch(name, pitch)
+
+
+func _switch(name: String, pitch := 1.0) -> void:
 	if not Game.data.get("sound", true):
 		music.stop()
 		cur_track = name
@@ -67,9 +113,111 @@ func play_music(name: String, pitch := 1.0) -> void:
 		return
 	cur_track = name
 	if not tracks.has(name): return
+	# crossfade: the old track slides out on the spare player while the new one rises
+	if music.playing:
+		fade_out.stream = music.stream
+		fade_out.volume_db = music.volume_db
+		fade_out.pitch_scale = music.pitch_scale
+		fade_out.play(music.get_playback_position())
+		var out := create_tween()
+		out.tween_property(fade_out, "volume_db", -60.0, FADE)
+		out.tween_callback(fade_out.stop)
+		music.volume_db = -50.0
+	else:
+		music.volume_db = _target_db()
 	music.stream = tracks[name]
 	music.pitch_scale = pitch
 	music.play()
+
+
+## short piece over the music (rescue / victory); the loop ducks underneath and comes back
+func play_stinger(name: String) -> void:
+	if not Game.data.get("sound", true) or not stingers.has(name): return
+	stinger.stream = stingers[name][0]
+	stinger.volume_db = stingers[name][1]
+	stinger.play()
+	duck = stinger.stream.get_length()
+
+
+func _target_db() -> float:
+	return float(gains.get(cur_track, -11.0)) - (16.0 if duck > 0.0 else 0.0)
+
+
+func _process(delta: float) -> void:
+	duck = maxf(0.0, duck - delta)
+	if music.playing:
+		music.volume_db = move_toward(music.volume_db, _target_db(), delta * 60.0 / FADE)
+	director_clock -= delta
+	if auto_music and director_clock <= 0.0:
+		director_clock = .3
+		_direct(.3)
+
+
+## looks at the running chapter: boss hall → boss, enemies close by → battle, otherwise the ambient loop
+func _direct(step: float) -> void:
+	var chapter: Node = get_tree().current_scene
+	if is_instance_valid(chapter) and chapter.get("stage") is Node:
+		chapter = chapter.get("stage")  # the campaign shell holds the running chapter as `stage`
+	if not is_instance_valid(chapter):
+		return
+	var hero = chapter.get("hero")
+	if not hero is Node3D:
+		return
+	var want := "dungeon"
+	var foe = chapter.get("foe")
+	var boss_alive: bool = foe != null and foe.get("hp") != null and int(foe.hp) > 0 and is_instance_valid(foe.body) and foe.body.visible
+	if chapter.get("encounter_started") == true and boss_alive and not String(chapter.get("enemy_id") if chapter.get("enemy_id") != null else "").is_empty():
+		want = "boss"
+	elif _enemy_near(chapter, (hero as Node3D).global_position):
+		battle_hold = BATTLE_HOLD
+	battle_hold = maxf(0.0, battle_hold - step)
+	if want != "boss" and battle_hold > 0.0:
+		want = "battle"
+	if int(chapter.get("hp") if chapter.get("hp") != null else 1) <= 0:
+		return
+	_switch(want)
+
+
+func _enemy_near(chapter: Node, at: Vector3) -> bool:
+	var bodies: Array = []
+	var foes = chapter.get("foes")
+	if foes is Array:
+		for f in foes:
+			if f and f.get("hp") != null and int(f.hp) > 0:
+				bodies.append(f.body)
+	var route = chapter.get("approach")
+	if route is Object:
+		var groups = route.get("groups")
+		if groups is Array:
+			for group in groups:
+				if group is Array:
+					for patrol in group:
+						var actor = patrol.get("actor") if patrol is Object else null
+						if actor and int(actor.hp) > 0:
+							bodies.append(actor.body)
+		var pack = route.get("pack")
+		if pack is Object:
+			for beast in pack.beasts:
+				if not beast.asleep and int(beast.actor.hp) > 0:
+					bodies.append(beast.actor.body)
+	var foe = chapter.get("foe")
+	if foe != null and foe.get("hp") != null and int(foe.hp) > 0:
+		bodies.append(foe.body)
+	for body in bodies:
+		if is_instance_valid(body) and (body as Node3D).visible and (body as Node3D).global_position.distance_to(at) < BATTLE_RANGE:
+			return true
+	return false
+
+
+static func _load_track(path: String, loop: bool) -> AudioStream:
+	if not ResourceLoader.exists(path):
+		return null
+	var stream := load(path) as AudioStream
+	if stream is AudioStreamMP3 or stream is AudioStreamOggVorbis:
+		stream.loop = loop
+	elif stream is AudioStreamWAV:
+		(stream as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD if loop else AudioStreamWAV.LOOP_DISABLED
+	return stream
 
 func set_enabled(on: bool) -> void:
 	Game.data.sound = on
@@ -77,9 +225,11 @@ func set_enabled(on: bool) -> void:
 	if on:
 		var c := cur_track
 		cur_track = ""
-		play_music(c)
+		_switch(c)
 	else:
 		music.stop()
+		fade_out.stop()
+		stinger.stop()
 
 # ------------------------------------------------------------ synthesis helpers
 func osc(wave: String, ph: float) -> float:
