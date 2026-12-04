@@ -264,6 +264,7 @@ func _boss(index: int) -> void:
 	boss_hp = start_hp
 	in_boss = true
 	await _wait(1.65 if learning else .90)
+	await _shot("boss-%d" % index)
 	if index == 1:
 		var at: Vector3 = stage.spikes.position + Vector3.RIGHT * 1.65
 		await _go(at, .34)

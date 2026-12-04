@@ -3,14 +3,14 @@ extends RefCounted
 const Stone = preload("res://scripts/dungeon_space.gd")
 const Models = preload("res://scripts/models.gd")
 const ART := "res://art/environment/ertostik/common/"
-# Connected footprints in metres. North galleries outside the main gate end in blind chambers.
+# Connected footprints in metres. The first rects widen each boss hall (more room to fight). North galleries outside the main gate end in blind chambers.
 const ROOMS := {
-	"cave": [Rect2i(-8,-3,17,8), Rect2i(-7,4,8,3), Rect2i(-2,4,7,4), Rect2i(-12,-5,6,5), Rect2i(6,-5,7,6), Rect2i(-15,-2,4,6)],
-	"mine": [Rect2i(-11,-3,23,6), Rect2i(-3,2,6,6), Rect2i(-12,1,5,5), Rect2i(7,0,6,6), Rect2i(-10,5,21,2), Rect2i(-14,-7,5,6), Rect2i(9,-6,6,4)],
-	"lake": [Rect2i(-3,-3,6,11), Rect2i(-10,2,20,4), Rect2i(-9,-3,3,6), Rect2i(6,-3,3,6), Rect2i(-10,-3,20,2), Rect2i(-14,-5,6,5), Rect2i(8,-6,5,6)],
-	"shadow": [Rect2i(-4,-3,8,11), Rect2i(-10,-2,20,3), Rect2i(-9,0,4,6), Rect2i(5,0,4,6), Rect2i(-9,4,18,2), Rect2i(-12,-6,6,6), Rect2i(8,-7,5,6)],
-	"prison": [Rect2i(-3,-3,6,11), Rect2i(-11,-3,22,3), Rect2i(-8,-2,3,8), Rect2i(5,0,4,7), Rect2i(-8,3,17,3), Rect2i(-14,-6,6,6), Rect2i(9,-6,5,6), Rect2i(8,4,5,3)],
-	"surface": [Rect2i(-3,-3,6,11), Rect2i(-10,-3,20,4), Rect2i(-8,0,4,4), Rect2i(4,0,4,6), Rect2i(-6,3,14,3), Rect2i(-13,-6,6,5), Rect2i(8,-6,6,5), Rect2i(-2,6,4,2)]
+	"cave": [Rect2i(-11,-3,23,8), Rect2i(-8,-3,17,8), Rect2i(-7,4,8,3), Rect2i(-2,4,7,4), Rect2i(-12,-5,6,5), Rect2i(6,-5,7,6), Rect2i(-15,-2,4,6)],
+	"mine": [Rect2i(-14,-3,29,6), Rect2i(-13,5,27,2), Rect2i(-11,-3,23,6), Rect2i(-3,2,6,6), Rect2i(-12,1,5,5), Rect2i(7,0,6,6), Rect2i(-10,5,21,2), Rect2i(-14,-7,5,6), Rect2i(9,-6,6,4)],
+	"lake": [Rect2i(-13,2,26,4), Rect2i(-13,-3,26,2), Rect2i(-13,-3,3,9), Rect2i(10,-3,3,9), Rect2i(-3,-3,6,11), Rect2i(-10,2,20,4), Rect2i(-9,-3,3,6), Rect2i(6,-3,3,6), Rect2i(-10,-3,20,2), Rect2i(-14,-5,6,5), Rect2i(8,-6,5,6)],
+	"shadow": [Rect2i(-13,-2,26,3), Rect2i(-13,4,26,2), Rect2i(-13,-2,3,8), Rect2i(10,-2,3,8), Rect2i(-4,-3,8,11), Rect2i(-10,-2,20,3), Rect2i(-9,0,4,6), Rect2i(5,0,4,6), Rect2i(-9,4,18,2), Rect2i(-12,-6,6,6), Rect2i(8,-7,5,6)],
+	"prison": [Rect2i(-14,-3,28,3), Rect2i(-12,3,25,3), Rect2i(-14,-3,3,9), Rect2i(11,-3,3,9), Rect2i(-3,-3,6,11), Rect2i(-11,-3,22,3), Rect2i(-8,-2,3,8), Rect2i(5,0,4,7), Rect2i(-8,3,17,3), Rect2i(-14,-6,6,6), Rect2i(9,-6,5,6), Rect2i(8,4,5,3)],
+	"surface": [Rect2i(-13,-3,26,4), Rect2i(-10,3,20,3), Rect2i(-13,-3,3,9), Rect2i(10,-3,3,9), Rect2i(-3,-3,6,11), Rect2i(-10,-3,20,4), Rect2i(-8,0,4,4), Rect2i(4,0,4,6), Rect2i(-6,3,14,3), Rect2i(-13,-6,6,5), Rect2i(8,-6,6,5), Rect2i(-2,6,4,2)]
 }
 const THEME := {
 	"cave": ["01_caves/serpent_totem", "01_caves/stalagmite_cluster", "#686654"],

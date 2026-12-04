@@ -206,7 +206,7 @@ func walkable(at: Vector3, radius: float) -> bool:
 
 func update_camera(weight: float) -> void:
 	if approach:
-		camera.size = lerpf(camera.size, 15.0 if hero.position.z >= 16 else 13.3, weight)
+		camera.size = lerpf(camera.size, 15.0 if hero.position.z >= 16 else 15.2, weight)
 	var offset := Vector3(0, 9.2, 10.4) if approach else Vector3(0, 8.4, 7.2)
 	camera.position = camera.position.lerp(hero.position + offset, weight)
 	camera.look_at(hero.position + Vector3(0, .58, -.75))
