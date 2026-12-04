@@ -8,6 +8,7 @@ const MODELS = preload("res://scripts/models.gd")
 const Vfx = preload("res://art/vfx/pack.gd")
 const CHART = preload("res://scripts/chapter_chart.gd")
 const MONSTERS = preload("res://scripts/route_monsters.gd")
+const CIPHER = preload("res://scripts/cipher.gd")
 const ART := "res://art/environment/ertostik/common/"
 const PROPS := "res://art/environment/ertostik/interactives/"
 const GRILLE = preload(PROPS + "portcullis.tscn")
@@ -82,6 +83,7 @@ var echo_error_time := 0.0
 var wave_index := -1
 var wave_pending := false
 var pack: RefCounted
+var cipher: Node
 
 func _init(chapter: Node3D, style: String) -> void:
 	host = chapter
@@ -104,6 +106,13 @@ func _init(chapter: Node3D, style: String) -> void:
 	_build_space()
 	_build_landmarks()
 	pack = MONSTERS.new(chapter, self, style)
+	cipher = CIPHER.new()
+	cipher.name = "Cipher"
+	host.add_child(cipher)
+	cipher.setup(self, host)
+	cipher.on_solved = func():
+		if not cache.is_active() and not cache.is_moving():
+			cache.interact(host.hero_contact)
 
 static func height(z: float) -> float:
 	return clampf((z - 10.0) / 6.0, 0.0, 1.0) * 3.2 + clampf((z - 34.0) / 6.0, 0.0, 1.0) * 3.2
@@ -157,7 +166,7 @@ func _build_landmarks() -> void:
 	_label(GUIDE_AT + Vector3.UP * (2.5 if theme[0] == "tolagay" else 1.58), Game.T(theme[1]) + " · F")
 	_build_camp()
 	cache = host.place_prop(CHEST, _point(data.cache), .79)
-	_label(cache.position + Vector3.UP * 1.1, Game.T("route_chest"))
+	_label(cache.position + Vector3.UP * 1.1, Game.T("route_chest_cipher"))
 	if Game.data.route_loot.has(style_name + ":chapter"):
 		cache.reset_state(true)
 	cache.first_opened.connect(_reward)
@@ -404,6 +413,9 @@ func interact(actor: Node3D) -> bool:
 			_use_site(i, actor)
 			return true
 	if cache.can_interact(actor) and absf(cache.position.y - actor.global_position.y) < .9:
+		if cipher and not cipher.solved and not cache.is_active():
+			cipher.open()
+			return true
 		if not cache.is_active() and not cache.is_moving():
 			cache.interact(actor)
 		return true
@@ -524,10 +536,11 @@ func _reward(_actor: Node3D) -> void:
 	if Game.data.route_loot.has(id):
 		return
 	Game.data.route_loot.append(id)
-	Game.data.gold += 20
+	# the decoded chest: gold, a fresh bandage and full strength
+	Game.data.gold += 35
 	Game.save()
-	host.dressings = mini(2, host.dressings + 1)
-	host.hp = mini(host.MAX_HP, host.hp + 26)
+	host.dressings = mini(3, host.dressings + 1)
+	host.hp = host.MAX_HP
 	Vfx.spawn(host.effects, "healing", host.hero.global_transform, {"radius": 1.15})
 	host.update_hud()
 	host.refresh_bar()
@@ -621,6 +634,8 @@ func _next_wave() -> void:
 func tick(delta: float) -> void:
 	if pack:
 		pack.tick(delta)
+	if cipher:
+		cipher.tick(delta)
 	if host.hp <= 0 or host.finished:
 		return
 	patrol_clock += delta

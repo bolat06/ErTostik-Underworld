@@ -240,7 +240,11 @@ func _chapter_route(stage: Node3D, index: int) -> void:
 	_check(not stage.reading, "Guide returns movement")
 	_go(stage, route.cache.position,1.4)
 	stage.interact()
-	await _settle(.95)
+	_check(route.cipher.is_open() and not route.cache.is_active(), "The cache is sealed by the rune cipher (Дешифровка)")
+	for i in route.cipher.answer.length():
+		route.cipher.selected = i
+		route.cipher.place(route.cipher.answer[i])
+	await _settle(2.2)
 	_check(route.cache.is_active() and game.data.route_loot.has(route.style_name+":chapter"),"The outer route leads to a real supply cache")
 	_go(stage,route.GUIDE_AT,1.55)
 	if index == 2:
