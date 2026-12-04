@@ -3,6 +3,25 @@ extends Node3D
 ## spilling through it and a golden шаңырақ set into the keystone. An iron grille blocks it until the
 ## way out is really open (captive freed); the sign says why it is shut, then turns into "Exit · E".
 
+## swirling portal surface that fills the arch once the grille has lifted
+const PORTAL := """
+shader_type spatial;
+render_mode unshaded, blend_add, cull_disabled, depth_draw_never;
+uniform float open = 0.0;
+void fragment() {
+	vec2 p = (UV - 0.5) * vec2(2.0, 2.6);
+	float r = length(p) / 1.3;
+	float a = atan(p.y, p.x);
+	float swirl = sin(a * 3.0 + r * 10.0 - TIME * 4.0) * 0.5 + 0.5;
+	vec3 teal = vec3(0.25, 0.9, 0.8);
+	vec3 gold = vec3(1.0, 0.85, 0.5);
+	vec3 col = mix(teal, gold, smoothstep(0.6, 0.0, r)) * (0.35 + swirl * 0.8);
+	float edge = smoothstep(1.0, 0.75, r);
+	ALBEDO = col;
+	ALPHA = edge * open * (0.55 + swirl * 0.45);
+}
+"""
+
 var chapter: Node
 var grille: Node3D
 var light: OmniLight3D
@@ -32,12 +51,12 @@ func _ready() -> void:
 	var quad := QuadMesh.new()
 	quad.size = Vector2(2.0, 2.6)
 	glow.mesh = quad
-	var sky := StandardMaterial3D.new()
-	sky.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	sky.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	sky.albedo_color = Color(1.0, .86, .55, 0.0)
+	var shader := Shader.new()
+	shader.code = PORTAL
+	var sky := ShaderMaterial.new()
+	sky.shader = shader
 	glow.material_override = sky
-	glow.position = Vector3(0, 1.35, -1.75)
+	glow.position = Vector3(0, 1.32, -.24)
 	add_child(glow)
 	light = OmniLight3D.new()
 	light.light_color = Color("#ffd89a")
@@ -135,7 +154,7 @@ func _process(delta: float) -> void:
 	amount = move_toward(amount, 1.0 if open else 0.0, delta * .8)
 	grille.position.y = amount * 2.5
 	grille.visible = amount < .99
-	(glow.material_override as StandardMaterial3D).albedo_color.a = .15 + amount * .7
+	(glow.material_override as ShaderMaterial).set_shader_parameter("open", amount)
 	light.light_energy = .3 + amount * 2.4 + sin(clock * 1.3) * .1 * amount
 	dust.emitting = amount > .5
 	crown.rotation.y = sin(clock * .8) * .08

@@ -46,7 +46,7 @@ func _ready() -> void:
 		_add(route._rect(route.data.bridge))
 	_add(Rect2(-1, 7, 2, 4), 0.0)
 	arena_start = outlines.size()
-	for rect: Rect2i in Arenas.ROOMS[route.style_name]:
+	for rect: Rect2i in Arenas.rooms(route.style_name):
 		_add(Rect2(rect), 0.0)
 	_add(Rect2(-1, -10, 2, 8), 0.0)
 	if cave:

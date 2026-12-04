@@ -12,6 +12,21 @@ const ROOMS := {
 	"prison": [Rect2i(-14,-3,28,3), Rect2i(-12,3,25,3), Rect2i(-14,-3,3,9), Rect2i(11,-3,3,9), Rect2i(-3,-3,6,11), Rect2i(-11,-3,22,3), Rect2i(-8,-2,3,8), Rect2i(5,0,4,7), Rect2i(-8,3,17,3), Rect2i(-14,-6,6,6), Rect2i(9,-6,5,6), Rect2i(8,4,5,3)],
 	"surface": [Rect2i(-13,-3,26,4), Rect2i(-10,3,20,3), Rect2i(-13,-3,3,9), Rect2i(10,-3,3,9), Rect2i(-3,-3,6,11), Rect2i(-10,-3,20,4), Rect2i(-8,0,4,4), Rect2i(4,0,4,6), Rect2i(-6,3,14,3), Rect2i(-13,-6,6,5), Rect2i(8,-6,6,5), Rect2i(-2,6,4,2)]
 }
+# Bigger boss halls: one wide open core per hall (x -15..15, z -6..7) on top of the original shapes.
+# The final steppe arena keeps its chasm (line of sight matters there), so it only grows at the edges.
+const HALL_GROWTH := {
+	"mine": [Rect2i(-15,-6,30,13)],
+	"lake": [Rect2i(-15,-6,30,13)],
+	"shadow": [Rect2i(-15,-6,30,13)],
+	"prison": [Rect2i(-15,-6,30,13)],
+	"surface": [Rect2i(-15,-6,30,3), Rect2i(-15,-3,2,9), Rect2i(13,-3,2,9), Rect2i(-12,6,24,1)],
+}
+
+
+static func rooms(style: String) -> Array:
+	return ROOMS[style] + HALL_GROWTH.get(style, [])
+
+
 const THEME := {
 	"cave": ["01_caves/serpent_totem", "01_caves/stalagmite_cluster", "#686654"],
 	"mine": ["03_copper_mines/claw_obelisk", "03_copper_mines/copper_ore", "#8c5d45"],
@@ -22,7 +37,7 @@ const THEME := {
 }
 
 static func floor_point(p: Vector2, style: String) -> bool:
-	for r: Rect2i in ROOMS[style]:
+	for r: Rect2i in rooms(style):
 		if Rect2(r).has_point(p):
 			return true
 	return false
@@ -42,7 +57,7 @@ static func contains(at: Vector3, radius: float, style: String, grotto: bool) ->
 
 static func build(host: Node3D, style: String) -> void:
 	var floor_cells := {}
-	for r: Rect2i in ROOMS[style]:
+	for r: Rect2i in rooms(style):
 		for z in range(r.position.y, r.end.y):
 			for x in range(r.position.x, r.end.x):
 				floor_cells[Vector2i(x,z)] = true

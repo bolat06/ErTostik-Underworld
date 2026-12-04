@@ -33,6 +33,7 @@ func _run() -> void:
 	_test_tutorial_guard(intro)
 	intro.exit(true)
 	await _settle(.08)
+	await _await_next(intro)
 
 	for index in range(1, 7):
 		if campaign.auction_active:
@@ -55,6 +56,7 @@ func _run() -> void:
 		else:
 			await _rescue(stage, index)
 		await _settle(.12)
+		await _await_next(stage)
 		if campaign.selection == index and is_instance_valid(campaign.stage) and campaign.stage == stage:
 			_check(false, "Chapter %d did not advance" % (index + 1))
 			break
@@ -204,7 +206,7 @@ func _clear_wing(stage: Node3D, wing: int, test_magic: bool) -> void:
 		right_click.button_index = MOUSE_BUTTON_RIGHT
 		right_click.pressed = true
 		root.push_input(right_click, true)
-		_check(stage.action == "Special_Ability" and stage.mana < 100, "Right mouse button casts magic against regular enemies")
+		_check(stage.action == "Special_Ability" and stage.mana < 100, "Right mouse button casts magic against regular enemies (action %s mana %s cd %s reading %s hp %s)" % [stage.action, stage.mana, stage.magic_cd, stage.reading, stage.hp])
 		for j in 10:
 			stage.step_player(.12, Vector3.ZERO, false)
 		_check(member.hp < life and stage.foe.hp == boss_health, "Magic damages the local patrol without hitting the boss")
@@ -557,6 +559,7 @@ func _auction() -> void:
 	room.interact()
 	await _settle(.12)
 	_check(game.data.items.has("auction"), "Leaving the bazaar saves the visit")
+	await _await_next(room)
 
 func _walk(stage: Node3D, target: Vector3) -> void:
 	for i in 420:
@@ -575,3 +578,13 @@ func _check(ok: bool, message: String) -> void:
 	if not ok:
 		failed += 1
 		printerr(message)
+
+
+## chapters fade out (and show the travel screen) before the next one opens
+func _await_next(old: Node) -> void:
+	for _i in 80:
+		if not is_instance_valid(old) or campaign.stage != old or (campaign.menu and campaign.menu.visible):
+			if campaign.stage != null or (campaign.menu and campaign.menu.visible):
+				break
+		await _settle(.1)
+	await _settle(.1)

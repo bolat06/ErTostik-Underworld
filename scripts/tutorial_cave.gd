@@ -753,7 +753,7 @@ func hit_foe(foe: Foe) -> void:
 	Juice.flash(foe.body, 1.6 if critical_swing else 1.0)
 	var heavy := critical_swing or action == "Heavy_Attack" or action == "Special_Ability"
 	Juice.hitstop(self, .09 if heavy else .045)
-	if foe != get("foe"):
+	if foe != get("foe") and Game.data.get("knockback", true):
 		# ordinary monsters are shoved back and flinch; bosses stand their ground
 		var push := foe.body.position - hero.position
 		push.y = 0

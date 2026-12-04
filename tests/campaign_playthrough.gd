@@ -49,6 +49,8 @@ func _run() -> void:
 	game.data = game.defaults()
 	game.data.lang = 1
 	game.data.sound = false
+	if "noknock" in OS.get_cmdline_user_args():
+		game.data.knockback = false
 	capture_dir = OS.get_environment("ER_BALANCE_SHOTS")
 	learning = OS.has_environment("ER_BALANCE_LEARNER")
 	app = (load(ProjectSettings.get_setting("application/run/main_scene")) as PackedScene).instantiate()
@@ -69,10 +71,18 @@ func _run() -> void:
 		if fail:
 			return
 		await _wait(.15)
+		for _w in 80:  # chapters now fade to black before the next one opens
+			if is_instance_valid(app.stage) and app.selection == index:
+				break
+			await _wait(.1)
 		stage = app.stage
 		if app.auction_active:
 			await _auction()
 			await _wait(.35)
+			for _w in 80:
+				if is_instance_valid(app.stage) and not app.auction_active:
+					break
+				await _wait(.1)
 			stage = app.stage
 		if not _require(is_instance_valid(stage) and app.selection == index, "next chapter opened: " + str(index + 1)):
 			return
@@ -219,8 +229,18 @@ func _different_path(index: int) -> void:
 			for _wave in 2:
 				await _patrol(0)
 				await _wait(.94)
+				for _w in 30:  # the next wave rises a moment later (hit-stop can stretch that)
+					if not route.groups[0].is_empty() or route.objective_complete:
+						break
+					await _wait(.1)
+	for _w in 40:  # the lower gate animates open after the objective
+		if route.objective_complete and route.lower_gate.is_active():
+			break
+		await _wait(.1)
 	if not _require(route.objective_complete and route.lower_gate.is_active(), "chapter objective opened the descent"):
-		print(route.lit, route.cleared, stage.hero.position, route.lower_gate.is_active())
+		print(route.lit, route.cleared, stage.hero.position, route.lower_gate.is_active(), " wave ", route.wave_index, "/", route.data.get("waves", []).size(), " left ", route.groups[0].size(), " pending ", route.wave_pending)
+		for patrol in route.groups[0]:
+			print("  patrol hp ", patrol.actor.hp, " at ", patrol.actor.body.position, " visible ", patrol.actor.body.visible)
 		return
 	await _gate(route.BOSS_CALL)
 

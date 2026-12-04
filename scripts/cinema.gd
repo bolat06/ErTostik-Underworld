@@ -69,6 +69,9 @@ var scan_clock := 0.0
 var label_clock := 0
 
 
+const ARRIVAL = preload("res://scripts/arrival_portal.gd")
+
+
 func _ready() -> void:
 	chapter = get_parent() as Node3D
 	testing = OS.get_cmdline_args().has("--script")
@@ -208,6 +211,13 @@ func _opening() -> void:
 	var title := _chapter_title()
 	var t := create_tween()
 	t.tween_property(shade, "color:a", 0.0, 1.1).set_delay(.15)
+	# every chapter after the tutorial (whose heroes fall in from above) begins by stepping out of a portal
+	var hero = chapter.get("hero")
+	if hero is Node3D and chapter.name != "TutorialCave" and DisplayServer.get_name() != "headless":
+		var gate := ARRIVAL.new()
+		gate.hero = hero
+		gate.position = (hero as Node3D).position
+		(hero as Node3D).get_parent().add_child(gate)
 	if title.is_empty():
 		return
 	var eyebrow := ""

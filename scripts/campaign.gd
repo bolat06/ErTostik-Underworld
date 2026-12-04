@@ -12,6 +12,7 @@ const LEVELS := [
 	preload("res://scenes/chapters/duley_finale.tscn"),
 ]
 const AUCTION = preload("res://scenes/chapters/auction_room.tscn")
+const TRAVEL = preload("res://scripts/portal_travel.gd")
 const PORTRAIT = preload("res://art/ui/portraits/portrait_tostik.png")
 
 var stage: Node3D
@@ -20,6 +21,7 @@ var auction_active := false
 var auction_replay := false
 var menu: Control
 var choose_chapters := false
+var closing := false
 
 func _ready() -> void:
 	show_menu()
@@ -305,10 +307,30 @@ func _open_auction_replay() -> void:
 	add_child(stage)
 
 func _stage_closed(completed: bool) -> void:
-	if not is_instance_valid(stage) or stage.is_queued_for_deletion():
+	if not is_instance_valid(stage) or stage.is_queued_for_deletion() or closing:
 		return
 	if completed and not auction_replay:
-		await _fade_out()
+		closing = true  # a second exit signal during the travel screen is ignored
+		var next := _next_title()
+		# Er Tostik is drawn into the light before the screen turns
+		var hero = stage.get("hero")
+		if hero is Node3D and not next.is_empty():
+			var pull := create_tween()
+			pull.tween_property(hero, "scale", (hero as Node3D).scale * .05, .5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+			pull.parallel().tween_property(hero, "position:y", (hero as Node3D).position.y + .8, .5)
+			Sfx.play("portal", -3.0, 1.3)
+			await pull.finished
+			if not is_instance_valid(stage):
+				closing = false
+				return
+		if next.is_empty():
+			await _fade_out()
+		else:
+			var screen := TRAVEL.new()
+			screen.title = next
+			add_child(screen)
+			await screen.done
+		closing = false
 		if not is_instance_valid(stage):
 			return
 	stage.hide()
@@ -335,7 +357,7 @@ func _fade_out() -> void:
 	add_child(layer)
 	var black := ColorRect.new()
 	black.color = Color(0, 0, 0, 0)
-	black.mouse_filter = Control.MOUSE_FILTER_STOP
+	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	layer.add_child(black)
 	var t := create_tween()
@@ -345,3 +367,15 @@ func _fade_out() -> void:
 	gone.tween_interval(.35)
 	gone.tween_property(black, "color:a", 0.0, .6)
 	gone.tween_callback(layer.queue_free)
+
+
+## name of the world the portal leads to ("" after the finale)
+func _next_title() -> String:
+	if auction_active:
+		return Game.T(TITLES[selection])
+	var next := selection + 1
+	if next >= LEVELS.size():
+		return ""
+	if next == 4 and not Game.data.items.has("auction"):
+		return Game.T("auction_title")
+	return Game.T(TITLES[next])
