@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "note": "Gameplay effects and key bindings must be verified in the main project.",
+  "icon_size_px": 128,
+  "display_size_px": 64,
+  "icons": [
+    {
+      "id": "health",
+      "name": "Денсаулық",
+      "description": "Батырдың қалған өмірі.",
+      "group": "base",
+      "owner": "Ер Төстік",
+      "texture": "res://art/ui/icon_health.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "vector_from_approved_sketch",
+      "mechanic_status": "proposed_verify_with_gameplay"
+    },
+    {
+      "id": "attack",
+      "name": "Шабуыл",
+      "description": "Негізгі қарумен соққы жасау.",
+      "group": "base",
+      "owner": "Ер Төстік",
+      "texture": "res://art/ui/icon_attack.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "vector_from_approved_sketch",
+      "mechanic_status": "proposed_verify_with_gameplay"
+    },
+    {
+      "id": "ricochet",
+      "name": "Рикошет",
+      "description": "Тастың қабырғадан кері серпілуі.",
+      "group": "base",
+      "owner": "Ер Төстік",
+      "texture": "res://art/ui/icon_ricochet.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "vector_from_approved_sketch",
+      "mechanic_status": "proposed_verify_with_gameplay"
+    },
+    {
+      "id": "dash",
+      "name": "Серпіліс",
+      "description": "Қауіптен жылдам жалтару.",
+      "group": "base",
+      "owner": "Ер Төстік",
+      "texture": "res://art/ui/icon_dash.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "vector_from_approved_sketch",
+      "mechanic_status": "proposed_verify_with_gameplay"
+    },
+    {
+      "id": "ability_zhelayak",
+      "name": "Жел екпіні",
+      "description": "Желаяқ: уақытша қозғалыс жылдамдығын арттыру.",
+      "group": "ally",
+      "owner": "Желаяқ",
+      "texture": "res://art/ui/icon_ability_zhelayak.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "vector_from_approved_sketch",
+      "mechanic_status": "proposed_verify_with_gameplay"
+    },
+    {
+      "id": "ability_koltausar",
+      "name": "Су толқыны",
+      "description": "Көлтаусар: жауларды су толқынымен кері итеру.",
+      "group": "ally",
+      "owner": "Көлтаусар",
+      "texture": "res://art/ui/icon_ability_koltausar.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "vector_from_approved_sketch",
+      "mechanic_status": "proposed_verify_with_gameplay"
+    },
+    {
+      "id": "ability_saqqulaq",
+      "name": "Сезімтал құлақ",
+      "description": "Саққұлақ: жасырын тұзақтар мен құпия жолдарды анықтау.",
+      "group": "ally",
+      "owner": "Саққұлақ",
+      "texture": "res://art/ui/icon_ability_saqqulaq.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "vector_from_approved_sketch",
+      "mechanic_status": "proposed_verify_with_gameplay"
+    },
+    {
+      "id": "ability_tolagai",
+      "name": "Алыптың күші",
+      "description": "Толағай: жерді соғып, айналадағы жауларға зақым келтіру.",
+      "group": "ally",
+      "owner": "Толағай",
+      "texture": "res://art/ui/icon_ability_tolagai.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "vector_from_approved_sketch",
+      "mechanic_status": "proposed_verify_with_gameplay"
+    },
+    {
+      "id": "gold",
+      "name": "Алтын",
+      "description": "Ойын валютасы, HUD және аукцион бағалары.",
+      "group": "system",
+      "texture": "res://art/ui/icon_gold.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "user_supplied_gemini_coin",
+      "mechanic_status": "ui_symbol"
+    },
+    {
+      "id": "health_pickup",
+      "name": "Емделу",
+      "description": "Емдік зат немесе денсаулық толықтыру белгісі.",
+      "group": "system",
+      "texture": "res://art/ui/icon_health_pickup.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "plain_2d_system_symbol",
+      "mechanic_status": "ui_symbol"
+    },
+    {
+      "id": "key",
+      "name": "Кілт",
+      "description": "Құлып, кілт және құпия сандық.",
+      "group": "system",
+      "texture": "res://art/ui/icon_key.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "plain_2d_system_symbol",
+      "mechanic_status": "ui_symbol"
+    },
+    {
+      "id": "auction",
+      "name": "Аукцион",
+      "description": "Байдың аукционына кіру.",
+      "group": "system",
+      "texture": "res://art/ui/icon_auction.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "plain_2d_system_symbol",
+      "mechanic_status": "ui_symbol"
+    },
+    {
+      "id": "portal",
+      "name": "Портал",
+      "description": "Келесі деңгейге немесе аймаққа өту.",
+      "group": "system",
+      "texture": "res://art/ui/icon_portal.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "plain_2d_system_symbol",
+      "mechanic_status": "ui_symbol"
+    },
+    {
+      "id": "chest",
+      "name": "Сандық",
+      "description": "Сандықты ашу немесе жүлде алу.",
+      "group": "system",
+      "texture": "res://art/ui/icon_chest.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "plain_2d_system_symbol",
+      "mechanic_status": "ui_symbol"
+    },
+    {
+      "id": "settings",
+      "name": "Баптаулар",
+      "description": "Баптаулар мәзірін ашу.",
+      "group": "system",
+      "texture": "res://art/ui/icon_settings.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "plain_2d_system_symbol",
+      "mechanic_status": "ui_symbol"
+    },
+    {
+      "id": "sound",
+      "name": "Дыбыс",
+      "description": "Дыбыстық эффектілерді басқару.",
+      "group": "system",
+      "texture": "res://art/ui/icon_sound.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "plain_2d_system_symbol",
+      "mechanic_status": "ui_symbol"
+    },
+    {
+      "id": "music",
+      "name": "Музыка",
+      "description": "Музыка параметрлері.",
+      "group": "system",
+      "texture": "res://art/ui/icon_music.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "plain_2d_system_symbol",
+      "mechanic_status": "ui_symbol"
+    },
+    {
+      "id": "pause",
+      "name": "Пауза",
+      "description": "Ойынды уақытша тоқтату.",
+      "group": "system",
+      "texture": "res://art/ui/icon_pause.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "plain_2d_system_symbol",
+      "mechanic_status": "ui_symbol"
+    },
+    {
+      "id": "dialogue",
+      "name": "Диалог",
+      "description": "Кейіпкермен сөйлесу.",
+      "group": "system",
+      "texture": "res://art/ui/icon_dialogue.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "plain_2d_system_symbol",
+      "mechanic_status": "ui_symbol"
+    },
+    {
+      "id": "quest",
+      "name": "Тапсырма",
+      "description": "Мақсат пен тапсырма журналы.",
+      "group": "system",
+      "texture": "res://art/ui/icon_quest.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "plain_2d_system_symbol",
+      "mechanic_status": "ui_symbol"
+    },
+    {
+      "id": "lock",
+      "name": "Құлып",
+      "description": "Әлі ашылмаған мүмкіндік немесе қабілет.",
+      "group": "system",
+      "texture": "res://art/ui/icon_lock.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "plain_2d_system_symbol",
+      "mechanic_status": "ui_symbol"
+    },
+    {
+      "id": "shield",
+      "name": "Қорғаныс",
+      "description": "Қорғаныс, сауыт немесе қалқан күйі.",
+      "group": "system",
+      "texture": "res://art/ui/icon_shield.png",
+      "size": [
+        128,
+        128
+      ],
+      "source": "plain_2d_system_symbol",
+      "mechanic_status": "ui_symbol"
+    }
+  ],
+  "optional_legacy_aliases": {
+    "icon_health_coin.png": "icon_health_pickup.png",
+    "icon_key_coin.png": "icon_key.png",
+    "icon_auction_coin.png": "icon_auction.png",
+    "icon_portal_coin.png": "icon_portal.png",
+    "icon_chest_coin.png": "icon_chest.png",
+    "icon_settings_coin.png": "icon_settings.png",
+    "icon_sound_coin.png": "icon_sound.png",
+    "icon_music_coin.png": "icon_music.png",
+    "icon_pause_coin.png": "icon_pause.png",
+    "icon_dialogue_coin.png": "icon_dialogue.png",
+    "icon_quest_coin.png": "icon_quest.png",
+    "icon_lock_coin.png": "icon_lock.png",
+    "icon_shield_coin.png": "icon_shield.png"
+  }
+}

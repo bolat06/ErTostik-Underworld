@@ -1,0 +1,5639 @@
+{
+  "units": "meter",
+  "up_axis": "+Y",
+  "front_axis": "-Z",
+  "grid_m": 2,
+  "assets": [
+    {
+      "id": "floor_2m",
+      "name_ru": "Каменный пол 2×2",
+      "group": "00_common",
+      "file": "assets/00_common/floor_2m.glb",
+      "dimensions_m": [
+        2.0,
+        0.19,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "triangles": 60,
+      "materials": 3,
+      "collision_suggestion": "box",
+      "notes": "Верх пола Y=0."
+    },
+    {
+      "id": "floor_ornament_2m",
+      "name_ru": "Плита с орнаментом",
+      "group": "00_common",
+      "file": "assets/00_common/floor_ornament_2m.glb",
+      "dimensions_m": [
+        2.0,
+        0.237,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          0.047,
+          1.0
+        ]
+      ],
+      "triangles": 4088,
+      "materials": 4,
+      "collision_suggestion": "box",
+      "notes": "Тонкий декоративный рельеф."
+    },
+    {
+      "id": "wall_block_2m",
+      "name_ru": "Каменный блок 2×2",
+      "group": "00_common",
+      "file": "assets/00_common/wall_block_2m.glb",
+      "dimensions_m": [
+        2.0,
+        1.6,
+        2.038
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          0.0,
+          -1.019
+        ],
+        [
+          1.0,
+          1.6,
+          1.019
+        ]
+      ],
+      "triangles": 276,
+      "materials": 3,
+      "collision_suggestion": "grid_wall",
+      "notes": ""
+    },
+    {
+      "id": "wall_ornament_2m",
+      "name_ru": "Стена с қошқар мүйіз",
+      "group": "00_common",
+      "file": "assets/00_common/wall_ornament_2m.glb",
+      "dimensions_m": [
+        2.0,
+        1.6,
+        2.182
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          0.0,
+          -1.091
+        ],
+        [
+          1.0,
+          1.6,
+          1.091
+        ]
+      ],
+      "triangles": 1980,
+      "materials": 4,
+      "collision_suggestion": "grid_wall",
+      "notes": ""
+    },
+    {
+      "id": "column_balbal",
+      "name_ru": "Столб в духе балбалов",
+      "group": "00_common",
+      "file": "assets/00_common/column_balbal.glb",
+      "dimensions_m": [
+        0.8,
+        2.28,
+        0.8
+      ],
+      "bounds_m": [
+        [
+          -0.4,
+          0.0,
+          -0.4
+        ],
+        [
+          0.4,
+          2.28,
+          0.4
+        ]
+      ],
+      "triangles": 992,
+      "materials": 5,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "arch_4m",
+      "name_ru": "Арка с орнаментом 4 м",
+      "group": "00_common",
+      "file": "assets/00_common/arch_4m.glb",
+      "dimensions_m": [
+        4.02,
+        4.195,
+        0.85
+      ],
+      "bounds_m": [
+        [
+          -2.01,
+          0.0,
+          -0.425
+        ],
+        [
+          2.01,
+          4.195,
+          0.425
+        ]
+      ],
+      "triangles": 1896,
+      "materials": 5,
+      "collision_suggestion": "posts",
+      "notes": "Проход по Z; проем 2.5 м."
+    },
+    {
+      "id": "door_stone",
+      "name_ru": "Каменные ворота",
+      "group": "00_common",
+      "file": "assets/00_common/door_stone.glb",
+      "dimensions_m": [
+        2.4,
+        2.9,
+        0.495
+      ],
+      "bounds_m": [
+        [
+          -1.2,
+          0.0,
+          -0.315
+        ],
+        [
+          1.2,
+          2.9,
+          0.18
+        ]
+      ],
+      "triangles": 2396,
+      "materials": 5,
+      "collision_suggestion": "box",
+      "notes": "Статичный закрытый вариант; движение задается Godot."
+    },
+    {
+      "id": "sandyk_chest",
+      "name_ru": "Сандық, закрытый",
+      "group": "00_common",
+      "file": "assets/00_common/sandyk_chest.glb",
+      "dimensions_m": [
+        1.19,
+        0.753,
+        0.771
+      ],
+      "bounds_m": [
+        [
+          -0.595,
+          0.0,
+          -0.406
+        ],
+        [
+          0.595,
+          0.753,
+          0.365
+        ]
+      ],
+      "triangles": 1776,
+      "materials": 6,
+      "collision_suggestion": "box",
+      "notes": "Крышка статична; вариант open отдельно."
+    },
+    {
+      "id": "sandyk_chest_open",
+      "name_ru": "Сандық, открытый",
+      "group": "00_common",
+      "file": "assets/00_common/sandyk_chest_open.glb",
+      "dimensions_m": [
+        1.18,
+        1.214,
+        0.875
+      ],
+      "bounds_m": [
+        [
+          -0.59,
+          0.0,
+          -0.406
+        ],
+        [
+          0.59,
+          1.214,
+          0.469
+        ]
+      ],
+      "triangles": 1068,
+      "materials": 5,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "prison_cage",
+      "name_ru": "Клетка для пленника",
+      "group": "00_common",
+      "file": "assets/00_common/prison_cage.glb",
+      "dimensions_m": [
+        2.3,
+        2.72,
+        2.3
+      ],
+      "bounds_m": [
+        [
+          -1.15,
+          0.0,
+          -1.15
+        ],
+        [
+          1.15,
+          2.72,
+          1.15
+        ]
+      ],
+      "triangles": 696,
+      "materials": 3,
+      "collision_suggestion": "posts",
+      "notes": "Статичная; модель двери отдельно не анимирована."
+    },
+    {
+      "id": "torch_stand",
+      "name_ru": "Факел с бронзовым узором",
+      "group": "00_common",
+      "file": "assets/00_common/torch_stand.glb",
+      "dimensions_m": [
+        0.52,
+        2.04,
+        0.52
+      ],
+      "bounds_m": [
+        [
+          -0.26,
+          0.0,
+          -0.26
+        ],
+        [
+          0.26,
+          2.04,
+          0.26
+        ]
+      ],
+      "triangles": 256,
+      "materials": 5,
+      "collision_suggestion": "none",
+      "notes": ""
+    },
+    {
+      "id": "altar_tumar",
+      "name_ru": "Алтарь с тұмаром",
+      "group": "00_common",
+      "file": "assets/00_common/altar_tumar.glb",
+      "dimensions_m": [
+        1.6,
+        1.57,
+        1.2
+      ],
+      "bounds_m": [
+        [
+          -0.8,
+          0.0,
+          -0.6
+        ],
+        [
+          0.8,
+          1.57,
+          0.6
+        ]
+      ],
+      "triangles": 968,
+      "materials": 5,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "portal_shanyrak",
+      "name_ru": "Портал-шанырак",
+      "group": "00_common",
+      "file": "assets/00_common/portal_shanyrak.glb",
+      "dimensions_m": [
+        2.8,
+        2.846,
+        1.25
+      ],
+      "bounds_m": [
+        [
+          -1.4,
+          0.0,
+          -0.625
+        ],
+        [
+          1.4,
+          2.846,
+          0.625
+        ]
+      ],
+      "triangles": 2732,
+      "materials": 5,
+      "collision_suggestion": "posts",
+      "notes": "Круглое поле портала — статичная геометрия; VFX/переход отдельно."
+    },
+    {
+      "id": "ritual_circle",
+      "name_ru": "Ритуальный круг",
+      "group": "00_common",
+      "file": "assets/00_common/ritual_circle.glb",
+      "dimensions_m": [
+        3.1,
+        0.078,
+        3.1
+      ],
+      "bounds_m": [
+        [
+          -1.55,
+          0.002,
+          -1.55
+        ],
+        [
+          1.55,
+          0.08,
+          1.55
+        ]
+      ],
+      "triangles": 2416,
+      "materials": 5,
+      "collision_suggestion": "none",
+      "notes": "Декаль-замена: тонкая геометрия, укладывать на пол."
+    },
+    {
+      "id": "spike_trap",
+      "name_ru": "Плита с шипами",
+      "group": "00_common",
+      "file": "assets/00_common/spike_trap.glb",
+      "dimensions_m": [
+        1.9,
+        0.82,
+        1.9
+      ],
+      "bounds_m": [
+        [
+          -0.95,
+          -0.16,
+          -0.95
+        ],
+        [
+          0.95,
+          0.66,
+          0.95
+        ]
+      ],
+      "triangles": 192,
+      "materials": 1,
+      "collision_suggestion": "none",
+      "notes": "Статичная активная поза; урон/подъем шипов кодом."
+    },
+    {
+      "id": "spike_trap_retracted",
+      "name_ru": "Плита с убранными шипами",
+      "group": "00_common",
+      "file": "assets/00_common/spike_trap_retracted.glb",
+      "dimensions_m": [
+        1.9,
+        0.176,
+        1.9
+      ],
+      "bounds_m": [
+        [
+          -0.95,
+          -0.16,
+          -0.95
+        ],
+        [
+          0.95,
+          0.016,
+          0.95
+        ]
+      ],
+      "triangles": 300,
+      "materials": 2,
+      "collision_suggestion": "none",
+      "notes": ""
+    },
+    {
+      "id": "lever",
+      "name_ru": "Рычаг",
+      "group": "00_common",
+      "file": "assets/00_common/lever.glb",
+      "dimensions_m": [
+        0.72,
+        0.99,
+        0.72
+      ],
+      "bounds_m": [
+        [
+          -0.36,
+          0.0,
+          -0.43
+        ],
+        [
+          0.36,
+          0.99,
+          0.29
+        ]
+      ],
+      "triangles": 124,
+      "materials": 3,
+      "collision_suggestion": "none",
+      "notes": "Ручка статична; логику подключает программист."
+    },
+    {
+      "id": "rock_low",
+      "name_ru": "Низкая скала",
+      "group": "00_common",
+      "file": "assets/00_common/rock_low.glb",
+      "dimensions_m": [
+        1.81,
+        0.98,
+        1.241
+      ],
+      "bounds_m": [
+        [
+          -0.96,
+          -0.11,
+          -0.611
+        ],
+        [
+          0.85,
+          0.87,
+          0.63
+        ]
+      ],
+      "triangles": 160,
+      "materials": 2,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "crystal_cluster",
+      "name_ru": "Кристаллы",
+      "group": "00_common",
+      "file": "assets/00_common/crystal_cluster.glb",
+      "dimensions_m": [
+        1.12,
+        1.351,
+        1.0
+      ],
+      "bounds_m": [
+        [
+          -0.56,
+          -0.06,
+          -0.5
+        ],
+        [
+          0.56,
+          1.291,
+          0.5
+        ]
+      ],
+      "triangles": 272,
+      "materials": 2,
+      "collision_suggestion": "none",
+      "notes": ""
+    },
+    {
+      "id": "floor_01",
+      "name_ru": "Тематическая плита с орнаментом",
+      "group": "01_caves",
+      "file": "assets/01_caves/floor_01.glb",
+      "dimensions_m": [
+        2.0,
+        0.237,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          0.047,
+          1.0
+        ]
+      ],
+      "triangles": 4088,
+      "materials": 4,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "floor_plain_01",
+      "name_ru": "Тематическая плита 2×2",
+      "group": "01_caves",
+      "file": "assets/01_caves/floor_plain_01.glb",
+      "dimensions_m": [
+        2.0,
+        0.19,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "triangles": 60,
+      "materials": 3,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "wall_01",
+      "name_ru": "Тематический блок стены 2×2",
+      "group": "01_caves",
+      "file": "assets/01_caves/wall_01.glb",
+      "dimensions_m": [
+        2.0,
+        1.6,
+        2.182
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          0.0,
+          -1.091
+        ],
+        [
+          1.0,
+          1.6,
+          1.091
+        ]
+      ],
+      "triangles": 1980,
+      "materials": 4,
+      "collision_suggestion": "grid_wall",
+      "notes": ""
+    },
+    {
+      "id": "floor_02",
+      "name_ru": "Тематическая плита с орнаментом",
+      "group": "02_cursed_grove",
+      "file": "assets/02_cursed_grove/floor_02.glb",
+      "dimensions_m": [
+        2.0,
+        0.237,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          0.047,
+          1.0
+        ]
+      ],
+      "triangles": 4088,
+      "materials": 4,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "floor_plain_02",
+      "name_ru": "Тематическая плита 2×2",
+      "group": "02_cursed_grove",
+      "file": "assets/02_cursed_grove/floor_plain_02.glb",
+      "dimensions_m": [
+        2.0,
+        0.19,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "triangles": 60,
+      "materials": 3,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "wall_02",
+      "name_ru": "Тематический блок стены 2×2",
+      "group": "02_cursed_grove",
+      "file": "assets/02_cursed_grove/wall_02.glb",
+      "dimensions_m": [
+        2.0,
+        1.6,
+        2.182
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          0.0,
+          -1.091
+        ],
+        [
+          1.0,
+          1.6,
+          1.091
+        ]
+      ],
+      "triangles": 1980,
+      "materials": 4,
+      "collision_suggestion": "grid_wall",
+      "notes": ""
+    },
+    {
+      "id": "floor_03",
+      "name_ru": "Тематическая плита с орнаментом",
+      "group": "03_copper_mines",
+      "file": "assets/03_copper_mines/floor_03.glb",
+      "dimensions_m": [
+        2.0,
+        0.237,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          0.047,
+          1.0
+        ]
+      ],
+      "triangles": 4088,
+      "materials": 3,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "floor_plain_03",
+      "name_ru": "Тематическая плита 2×2",
+      "group": "03_copper_mines",
+      "file": "assets/03_copper_mines/floor_plain_03.glb",
+      "dimensions_m": [
+        2.0,
+        0.19,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "triangles": 60,
+      "materials": 3,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "wall_03",
+      "name_ru": "Тематический блок стены 2×2",
+      "group": "03_copper_mines",
+      "file": "assets/03_copper_mines/wall_03.glb",
+      "dimensions_m": [
+        2.0,
+        1.6,
+        2.182
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          0.0,
+          -1.091
+        ],
+        [
+          1.0,
+          1.6,
+          1.091
+        ]
+      ],
+      "triangles": 1980,
+      "materials": 3,
+      "collision_suggestion": "grid_wall",
+      "notes": ""
+    },
+    {
+      "id": "floor_04",
+      "name_ru": "Тематическая плита с орнаментом",
+      "group": "04_underground_lake",
+      "file": "assets/04_underground_lake/floor_04.glb",
+      "dimensions_m": [
+        2.0,
+        0.237,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          0.047,
+          1.0
+        ]
+      ],
+      "triangles": 4088,
+      "materials": 4,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "floor_plain_04",
+      "name_ru": "Тематическая плита 2×2",
+      "group": "04_underground_lake",
+      "file": "assets/04_underground_lake/floor_plain_04.glb",
+      "dimensions_m": [
+        2.0,
+        0.19,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "triangles": 60,
+      "materials": 3,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "wall_04",
+      "name_ru": "Тематический блок стены 2×2",
+      "group": "04_underground_lake",
+      "file": "assets/04_underground_lake/wall_04.glb",
+      "dimensions_m": [
+        2.0,
+        1.6,
+        2.182
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          0.0,
+          -1.091
+        ],
+        [
+          1.0,
+          1.6,
+          1.091
+        ]
+      ],
+      "triangles": 1980,
+      "materials": 4,
+      "collision_suggestion": "grid_wall",
+      "notes": ""
+    },
+    {
+      "id": "floor_05",
+      "name_ru": "Тематическая плита с орнаментом",
+      "group": "05_shadow_realm",
+      "file": "assets/05_shadow_realm/floor_05.glb",
+      "dimensions_m": [
+        2.0,
+        0.237,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          0.047,
+          1.0
+        ]
+      ],
+      "triangles": 4088,
+      "materials": 4,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "floor_plain_05",
+      "name_ru": "Тематическая плита 2×2",
+      "group": "05_shadow_realm",
+      "file": "assets/05_shadow_realm/floor_plain_05.glb",
+      "dimensions_m": [
+        2.0,
+        0.19,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "triangles": 60,
+      "materials": 3,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "wall_05",
+      "name_ru": "Тематический блок стены 2×2",
+      "group": "05_shadow_realm",
+      "file": "assets/05_shadow_realm/wall_05.glb",
+      "dimensions_m": [
+        2.0,
+        1.6,
+        2.182
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          0.0,
+          -1.091
+        ],
+        [
+          1.0,
+          1.6,
+          1.091
+        ]
+      ],
+      "triangles": 1980,
+      "materials": 4,
+      "collision_suggestion": "grid_wall",
+      "notes": ""
+    },
+    {
+      "id": "floor_06",
+      "name_ru": "Тематическая плита с орнаментом",
+      "group": "06_ancient_prison",
+      "file": "assets/06_ancient_prison/floor_06.glb",
+      "dimensions_m": [
+        2.0,
+        0.237,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          0.047,
+          1.0
+        ]
+      ],
+      "triangles": 4088,
+      "materials": 4,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "floor_plain_06",
+      "name_ru": "Тематическая плита 2×2",
+      "group": "06_ancient_prison",
+      "file": "assets/06_ancient_prison/floor_plain_06.glb",
+      "dimensions_m": [
+        2.0,
+        0.19,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "triangles": 60,
+      "materials": 3,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "wall_06",
+      "name_ru": "Тематический блок стены 2×2",
+      "group": "06_ancient_prison",
+      "file": "assets/06_ancient_prison/wall_06.glb",
+      "dimensions_m": [
+        2.0,
+        1.6,
+        2.182
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          0.0,
+          -1.091
+        ],
+        [
+          1.0,
+          1.6,
+          1.091
+        ]
+      ],
+      "triangles": 1980,
+      "materials": 4,
+      "collision_suggestion": "grid_wall",
+      "notes": ""
+    },
+    {
+      "id": "floor_07",
+      "name_ru": "Тематическая плита с орнаментом",
+      "group": "07_steppe_arena",
+      "file": "assets/07_steppe_arena/floor_07.glb",
+      "dimensions_m": [
+        2.0,
+        0.237,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          0.047,
+          1.0
+        ]
+      ],
+      "triangles": 4088,
+      "materials": 4,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "floor_plain_07",
+      "name_ru": "Тематическая плита 2×2",
+      "group": "07_steppe_arena",
+      "file": "assets/07_steppe_arena/floor_plain_07.glb",
+      "dimensions_m": [
+        2.0,
+        0.19,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "triangles": 60,
+      "materials": 3,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "wall_07",
+      "name_ru": "Тематический блок стены 2×2",
+      "group": "07_steppe_arena",
+      "file": "assets/07_steppe_arena/wall_07.glb",
+      "dimensions_m": [
+        2.0,
+        1.6,
+        2.182
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          0.0,
+          -1.091
+        ],
+        [
+          1.0,
+          1.6,
+          1.091
+        ]
+      ],
+      "triangles": 1980,
+      "materials": 4,
+      "collision_suggestion": "grid_wall",
+      "notes": ""
+    },
+    {
+      "id": "serpent_totem",
+      "name_ru": "Змеиный тотем",
+      "group": "01_caves",
+      "file": "assets/01_caves/serpent_totem.glb",
+      "dimensions_m": [
+        0.805,
+        1.92,
+        0.817
+      ],
+      "bounds_m": [
+        [
+          -0.402,
+          0.0,
+          -0.409
+        ],
+        [
+          0.402,
+          1.92,
+          0.409
+        ]
+      ],
+      "triangles": 1024,
+      "materials": 4,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "stalagmite_cluster",
+      "name_ru": "Сталагмиты",
+      "group": "01_caves",
+      "file": "assets/01_caves/stalagmite_cluster.glb",
+      "dimensions_m": [
+        1.405,
+        1.66,
+        1.05
+      ],
+      "bounds_m": [
+        [
+          -0.675,
+          0.0,
+          -0.62
+        ],
+        [
+          0.73,
+          1.66,
+          0.43
+        ]
+      ],
+      "triangles": 96,
+      "materials": 1,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "cave_gate_marker",
+      "name_ru": "Метка входа в подземелье",
+      "group": "01_caves",
+      "file": "assets/01_caves/cave_gate_marker.glb",
+      "dimensions_m": [
+        1.24,
+        1.72,
+        0.745
+      ],
+      "bounds_m": [
+        [
+          -0.62,
+          -0.1,
+          -0.395
+        ],
+        [
+          0.62,
+          1.62,
+          0.35
+        ]
+      ],
+      "triangles": 748,
+      "materials": 3,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "cursed_root_tree",
+      "name_ru": "Проклятые корни",
+      "group": "02_cursed_grove",
+      "file": "assets/02_cursed_grove/cursed_root_tree.glb",
+      "dimensions_m": [
+        1.92,
+        2.224,
+        0.75
+      ],
+      "bounds_m": [
+        [
+          -0.96,
+          -0.074,
+          -0.29
+        ],
+        [
+          0.96,
+          2.15,
+          0.46
+        ]
+      ],
+      "triangles": 460,
+      "materials": 3,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "witch_cauldron",
+      "name_ru": "Котёл Мыстан кемпір",
+      "group": "02_cursed_grove",
+      "file": "assets/02_cursed_grove/witch_cauldron.glb",
+      "dimensions_m": [
+        1.249,
+        1.207,
+        1.249
+      ],
+      "bounds_m": [
+        [
+          -0.625,
+          -0.047,
+          -0.625
+        ],
+        [
+          0.625,
+          1.16,
+          0.625
+        ]
+      ],
+      "triangles": 1056,
+      "materials": 3,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "hanging_charms",
+      "name_ru": "Древо оберегов",
+      "group": "02_cursed_grove",
+      "file": "assets/02_cursed_grove/hanging_charms.glb",
+      "dimensions_m": [
+        1.44,
+        1.9,
+        0.25
+      ],
+      "bounds_m": [
+        [
+          -0.72,
+          0.0,
+          -0.13
+        ],
+        [
+          0.72,
+          1.9,
+          0.12
+        ]
+      ],
+      "triangles": 192,
+      "materials": 4,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "copper_ore",
+      "name_ru": "Медная руда",
+      "group": "03_copper_mines",
+      "file": "assets/03_copper_mines/copper_ore.glb",
+      "dimensions_m": [
+        1.46,
+        1.22,
+        1.1
+      ],
+      "bounds_m": [
+        [
+          -0.73,
+          -0.16,
+          -0.55
+        ],
+        [
+          0.73,
+          1.06,
+          0.55
+        ]
+      ],
+      "triangles": 240,
+      "materials": 2,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "claw_obelisk",
+      "name_ru": "Столб медных когтей",
+      "group": "03_copper_mines",
+      "file": "assets/03_copper_mines/claw_obelisk.glb",
+      "dimensions_m": [
+        1.05,
+        1.95,
+        1.2
+      ],
+      "bounds_m": [
+        [
+          -0.525,
+          0.0,
+          -0.675
+        ],
+        [
+          0.525,
+          1.95,
+          0.525
+        ]
+      ],
+      "triangles": 212,
+      "materials": 3,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "mine_track_2m",
+      "name_ru": "Рельсы шахты 2 м",
+      "group": "03_copper_mines",
+      "file": "assets/03_copper_mines/mine_track_2m.glb",
+      "dimensions_m": [
+        1.2,
+        0.165,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -0.6,
+          0.0,
+          -1.0
+        ],
+        [
+          0.6,
+          0.165,
+          1.0
+        ]
+      ],
+      "triangles": 72,
+      "materials": 2,
+      "collision_suggestion": "none",
+      "notes": ""
+    },
+    {
+      "id": "mine_cart",
+      "name_ru": "Вагонетка с рудой",
+      "group": "03_copper_mines",
+      "file": "assets/03_copper_mines/mine_cart.glb",
+      "dimensions_m": [
+        1.14,
+        1.091,
+        0.94
+      ],
+      "bounds_m": [
+        [
+          -0.57,
+          0.009,
+          -0.47
+        ],
+        [
+          0.57,
+          1.1,
+          0.47
+        ]
+      ],
+      "triangles": 328,
+      "materials": 4,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "water_tile_2m",
+      "name_ru": "Модуль водной поверхности 2 м",
+      "group": "04_underground_lake",
+      "file": "assets/04_underground_lake/water_tile_2m.glb",
+      "dimensions_m": [
+        2.0,
+        0.139,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.1,
+          -1.0
+        ],
+        [
+          1.0,
+          0.039,
+          1.0
+        ]
+      ],
+      "triangles": 1092,
+      "materials": 2,
+      "collision_suggestion": "none",
+      "notes": "Отдельная непроходимая/замедляющая область задается кодом."
+    },
+    {
+      "id": "water_bridge_2m",
+      "name_ru": "Каменный мост 2 м",
+      "group": "04_underground_lake",
+      "file": "assets/04_underground_lake/water_bridge_2m.glb",
+      "dimensions_m": [
+        1.79,
+        0.41,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -0.895,
+          0.0,
+          -1.0
+        ],
+        [
+          0.895,
+          0.41,
+          1.0
+        ]
+      ],
+      "triangles": 72,
+      "materials": 2,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "water_basin",
+      "name_ru": "Каменная чаша воды",
+      "group": "04_underground_lake",
+      "file": "assets/04_underground_lake/water_basin.glb",
+      "dimensions_m": [
+        1.449,
+        0.718,
+        1.449
+      ],
+      "bounds_m": [
+        [
+          -0.725,
+          0.0,
+          -0.725
+        ],
+        [
+          0.725,
+          0.718,
+          0.725
+        ]
+      ],
+      "triangles": 1224,
+      "materials": 4,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "wave_totem",
+      "name_ru": "Волновой тотем",
+      "group": "04_underground_lake",
+      "file": "assets/04_underground_lake/wave_totem.glb",
+      "dimensions_m": [
+        0.855,
+        2.277,
+        0.83
+      ],
+      "bounds_m": [
+        [
+          -0.427,
+          0.0,
+          -0.415
+        ],
+        [
+          0.427,
+          2.277,
+          0.415
+        ]
+      ],
+      "triangles": 1284,
+      "materials": 3,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "shadow_obelisk",
+      "name_ru": "Обсидиановый обелиск",
+      "group": "05_shadow_realm",
+      "file": "assets/05_shadow_realm/shadow_obelisk.glb",
+      "dimensions_m": [
+        0.83,
+        2.46,
+        0.83
+      ],
+      "bounds_m": [
+        [
+          -0.415,
+          0.0,
+          -0.415
+        ],
+        [
+          0.415,
+          2.46,
+          0.415
+        ]
+      ],
+      "triangles": 136,
+      "materials": 3,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "monster_incubator",
+      "name_ru": "Инкубатор теней",
+      "group": "05_shadow_realm",
+      "file": "assets/05_shadow_realm/monster_incubator.glb",
+      "dimensions_m": [
+        1.36,
+        1.74,
+        1.302
+      ],
+      "bounds_m": [
+        [
+          -0.68,
+          -0.08,
+          -0.651
+        ],
+        [
+          0.68,
+          1.66,
+          0.651
+        ]
+      ],
+      "triangles": 720,
+      "materials": 4,
+      "collision_suggestion": "box",
+      "notes": "Кокон статичен, появление врагов по таймеру/триггеру."
+    },
+    {
+      "id": "echo_stone",
+      "name_ru": "Камень эха Саққұлақ",
+      "group": "05_shadow_realm",
+      "file": "assets/05_shadow_realm/echo_stone.glb",
+      "dimensions_m": [
+        0.88,
+        1.61,
+        0.88
+      ],
+      "bounds_m": [
+        [
+          -0.44,
+          0.0,
+          -0.44
+        ],
+        [
+          0.44,
+          1.61,
+          0.44
+        ]
+      ],
+      "triangles": 1552,
+      "materials": 3,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "bull_totem",
+      "name_ru": "Тотем Көк бұқа",
+      "group": "06_ancient_prison",
+      "file": "assets/06_ancient_prison/bull_totem.glb",
+      "dimensions_m": [
+        1.695,
+        2.17,
+        1.0
+      ],
+      "bounds_m": [
+        [
+          -0.847,
+          0.0,
+          -0.51
+        ],
+        [
+          0.847,
+          2.17,
+          0.49
+        ]
+      ],
+      "triangles": 440,
+      "materials": 6,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "broken_pillar",
+      "name_ru": "Разрушенный столб",
+      "group": "06_ancient_prison",
+      "file": "assets/06_ancient_prison/broken_pillar.glb",
+      "dimensions_m": [
+        1.6,
+        1.18,
+        1.44
+      ],
+      "bounds_m": [
+        [
+          -0.73,
+          -0.04,
+          -0.79
+        ],
+        [
+          0.87,
+          1.14,
+          0.65
+        ]
+      ],
+      "triangles": 200,
+      "materials": 3,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "chain_anchor",
+      "name_ru": "Камень с цепями",
+      "group": "06_ancient_prison",
+      "file": "assets/06_ancient_prison/chain_anchor.glb",
+      "dimensions_m": [
+        1.605,
+        1.492,
+        1.06
+      ],
+      "bounds_m": [
+        [
+          -0.525,
+          0.0,
+          -0.585
+        ],
+        [
+          1.08,
+          1.492,
+          0.475
+        ]
+      ],
+      "triangles": 1580,
+      "materials": 2,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "prison_seal",
+      "name_ru": "Печать темницы",
+      "group": "06_ancient_prison",
+      "file": "assets/06_ancient_prison/prison_seal.glb",
+      "dimensions_m": [
+        1.68,
+        0.097,
+        1.68
+      ],
+      "bounds_m": [
+        [
+          -0.84,
+          0.004,
+          -0.84
+        ],
+        [
+          0.84,
+          0.101,
+          0.84
+        ]
+      ],
+      "triangles": 1496,
+      "materials": 3,
+      "collision_suggestion": "none",
+      "notes": ""
+    },
+    {
+      "id": "steppe_menhir",
+      "name_ru": "Степной менгир",
+      "group": "07_steppe_arena",
+      "file": "assets/07_steppe_arena/steppe_menhir.glb",
+      "dimensions_m": [
+        0.92,
+        2.48,
+        0.876
+      ],
+      "bounds_m": [
+        [
+          -0.46,
+          -0.15,
+          -0.456
+        ],
+        [
+          0.46,
+          2.33,
+          0.42
+        ]
+      ],
+      "triangles": 932,
+      "materials": 3,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "mountain_ridge",
+      "name_ru": "Горный уступ",
+      "group": "07_steppe_arena",
+      "file": "assets/07_steppe_arena/mountain_ridge.glb",
+      "dimensions_m": [
+        2.956,
+        2.522,
+        2.136
+      ],
+      "bounds_m": [
+        [
+          -1.387,
+          -0.095,
+          -1.048
+        ],
+        [
+          1.569,
+          2.427,
+          1.088
+        ]
+      ],
+      "triangles": 144,
+      "materials": 2,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "fire_brazier",
+      "name_ru": "Ритуальная жаровня",
+      "group": "07_steppe_arena",
+      "file": "assets/07_steppe_arena/fire_brazier.glb",
+      "dimensions_m": [
+        1.019,
+        2.101,
+        1.019
+      ],
+      "bounds_m": [
+        [
+          -0.51,
+          0.0,
+          -0.51
+        ],
+        [
+          0.51,
+          2.101,
+          0.51
+        ]
+      ],
+      "triangles": 740,
+      "materials": 6,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "final_sun_gate",
+      "name_ru": "Врата солнечного круга",
+      "group": "07_steppe_arena",
+      "file": "assets/07_steppe_arena/final_sun_gate.glb",
+      "dimensions_m": [
+        3.63,
+        4.114,
+        0.82
+      ],
+      "bounds_m": [
+        [
+          -1.815,
+          0.0,
+          -0.41
+        ],
+        [
+          1.815,
+          4.114,
+          0.41
+        ]
+      ],
+      "triangles": 2072,
+      "materials": 4,
+      "collision_suggestion": "posts",
+      "notes": ""
+    },
+    {
+      "id": "auction_rug",
+      "name_ru": "Ковёр для базара",
+      "group": "08_auction",
+      "file": "assets/08_auction/auction_rug.glb",
+      "dimensions_m": [
+        3.173,
+        0.067,
+        1.9
+      ],
+      "bounds_m": [
+        [
+          -1.584,
+          0.0,
+          -0.95
+        ],
+        [
+          1.589,
+          0.067,
+          0.95
+        ]
+      ],
+      "triangles": 2568,
+      "materials": 4,
+      "collision_suggestion": "none",
+      "notes": ""
+    },
+    {
+      "id": "auction_table",
+      "name_ru": "Низкий торговый стол",
+      "group": "08_auction",
+      "file": "assets/08_auction/auction_table.glb",
+      "dimensions_m": [
+        1.62,
+        0.865,
+        1.105
+      ],
+      "bounds_m": [
+        [
+          -0.81,
+          0.0,
+          -0.58
+        ],
+        [
+          0.81,
+          0.865,
+          0.525
+        ]
+      ],
+      "triangles": 912,
+      "materials": 4,
+      "collision_suggestion": "box",
+      "notes": ""
+    },
+    {
+      "id": "auction_relics",
+      "name_ru": "Товары: монеты, тұмар, чаша",
+      "group": "08_auction",
+      "file": "assets/08_auction/auction_relics.glb",
+      "dimensions_m": [
+        1.047,
+        0.32,
+        0.457
+      ],
+      "bounds_m": [
+        [
+          -0.455,
+          0.0,
+          -0.235
+        ],
+        [
+          0.592,
+          0.32,
+          0.222
+        ]
+      ],
+      "triangles": 860,
+      "materials": 4,
+      "collision_suggestion": "none",
+      "notes": ""
+    },
+    {
+      "id": "auction_banner",
+      "name_ru": "Орнаментальный тканевый штандарт",
+      "group": "08_auction",
+      "file": "assets/08_auction/auction_banner.glb",
+      "dimensions_m": [
+        1.06,
+        1.325,
+        0.094
+      ],
+      "bounds_m": [
+        [
+          -0.53,
+          0.85,
+          -0.059
+        ],
+        [
+          0.53,
+          2.175,
+          0.035
+        ]
+      ],
+      "triangles": 896,
+      "materials": 4,
+      "collision_suggestion": "none",
+      "notes": ""
+    },
+    {
+      "id": "wind_vane",
+      "name_ru": "Флюгер: указатель ветра",
+      "group": "01_caves",
+      "file": "assets/01_caves/wind_vane.glb",
+      "dimensions_m": [
+        1.61,
+        2.08,
+        0.689
+      ],
+      "bounds_m": [
+        [
+          -0.74,
+          0.0,
+          -0.345
+        ],
+        [
+          0.87,
+          2.08,
+          0.345
+        ]
+      ],
+      "triangles": 1240,
+      "materials": 4,
+      "collision_suggestion": "none",
+      "notes": "Статичный указатель; поворот и направление задаются кодом Godot."
+    },
+    {
+      "id": "rune_decoder",
+      "name_ru": "Дешифровка: три рунических камня",
+      "group": "05_shadow_realm",
+      "file": "assets/05_shadow_realm/rune_decoder.glb",
+      "dimensions_m": [
+        1.63,
+        1.075,
+        1.08
+      ],
+      "bounds_m": [
+        [
+          -0.815,
+          0.0,
+          -0.54
+        ],
+        [
+          0.815,
+          1.075,
+          0.54
+        ]
+      ],
+      "triangles": 1056,
+      "materials": 7,
+      "collision_suggestion": "box",
+      "notes": "Статичный терминал. Последовательность активации определяется кодом."
+    },
+    {
+      "id": "prison_cage_open",
+      "name_ru": "Клетка после освобождения",
+      "group": "00_common",
+      "file": "assets/00_common/prison_cage_open.glb",
+      "dimensions_m": [
+        2.3,
+        2.72,
+        2.3
+      ],
+      "bounds_m": [
+        [
+          -1.15,
+          0.0,
+          -1.15
+        ],
+        [
+          1.15,
+          2.72,
+          1.15
+        ]
+      ],
+      "triangles": 600,
+      "materials": 3,
+      "collision_suggestion": "posts",
+      "notes": "Открытый визуальный вариант, меняется по событию Freed."
+    }
+  ],
+  "sample_scenes": [
+    {
+      "level": 1,
+      "name": "Жер асты қақпасы",
+      "boss": "Көнаяқ",
+      "theme_folder": "01_caves",
+      "description": "Скалистые пещеры, коридоры и змеиные знаки.",
+      "sample_scene": "assets/samples/arena_01.glb",
+      "grid_m": 2,
+      "room_inner_m": [
+        12,
+        12
+      ],
+      "player_spawn": [
+        0,
+        0,
+        -4
+      ],
+      "boss_spawn": [
+        0,
+        0,
+        1
+      ],
+      "placements": [
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            -5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            -5,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            -5,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            -5,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            -5,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            -5,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            -3,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_01",
+          "position": [
+            -3,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            -3,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            -3,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_01",
+          "position": [
+            -3,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            -3,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            -1,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            -1,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            -1,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            -1,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            -1,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            -1,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            1,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            1,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            1,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            1,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            1,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            1,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            3,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_01",
+          "position": [
+            3,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            3,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            3,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_01",
+          "position": [
+            3,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            3,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            5,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            5,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            5,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            5,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_01",
+          "position": [
+            5,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_01",
+          "position": [
+            -5,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_01",
+          "position": [
+            -3,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_01",
+          "position": [
+            -1,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_01",
+          "position": [
+            1,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_01",
+          "position": [
+            3,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_01",
+          "position": [
+            5,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_01",
+          "position": [
+            -7,
+            0,
+            -3
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_01",
+          "position": [
+            -7,
+            0,
+            -1
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_01",
+          "position": [
+            -7,
+            0,
+            1
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_01",
+          "position": [
+            -7,
+            0,
+            3
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_01",
+          "position": [
+            -7,
+            0,
+            5
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "ritual_circle",
+          "position": [
+            0,
+            0.015,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "serpent_totem",
+          "position": [
+            -4.2,
+            0,
+            4
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "serpent_totem",
+          "position": [
+            4.2,
+            0,
+            4
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "stalagmite_cluster",
+          "position": [
+            -4.2,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "cave_gate_marker",
+          "position": [
+            4.2,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "crystal_cluster",
+          "position": [
+            0,
+            0,
+            4.6
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "torch_stand",
+          "position": [
+            -5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "torch_stand",
+          "position": [
+            5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wind_vane",
+          "position": [
+            3.8,
+            0,
+            -4.8
+          ],
+          "yaw_degrees": 0
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "name": "Қараңғы үңгір",
+      "boss": "Мыстан кемпір",
+      "theme_folder": "02_cursed_grove",
+      "description": "Проклятая роща: корни, котёл и зеленое свечение.",
+      "sample_scene": "assets/samples/arena_02.glb",
+      "grid_m": 2,
+      "room_inner_m": [
+        12,
+        12
+      ],
+      "player_spawn": [
+        0,
+        0,
+        -4
+      ],
+      "boss_spawn": [
+        0,
+        0,
+        1
+      ],
+      "placements": [
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            -5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            -5,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            -5,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            -5,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            -5,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            -5,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            -3,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_02",
+          "position": [
+            -3,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            -3,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            -3,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_02",
+          "position": [
+            -3,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            -3,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            -1,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            -1,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            -1,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            -1,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            -1,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            -1,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            1,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            1,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            1,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            1,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            1,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            1,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            3,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_02",
+          "position": [
+            3,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            3,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            3,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_02",
+          "position": [
+            3,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            3,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            5,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            5,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            5,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            5,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_02",
+          "position": [
+            5,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_02",
+          "position": [
+            -5,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_02",
+          "position": [
+            -3,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_02",
+          "position": [
+            -1,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_02",
+          "position": [
+            1,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_02",
+          "position": [
+            3,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_02",
+          "position": [
+            5,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_02",
+          "position": [
+            -7,
+            0,
+            -3
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_02",
+          "position": [
+            -7,
+            0,
+            -1
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_02",
+          "position": [
+            -7,
+            0,
+            1
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_02",
+          "position": [
+            -7,
+            0,
+            3
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_02",
+          "position": [
+            -7,
+            0,
+            5
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "ritual_circle",
+          "position": [
+            0,
+            0.015,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "cursed_root_tree",
+          "position": [
+            -4.2,
+            0,
+            4
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "cursed_root_tree",
+          "position": [
+            4.2,
+            0,
+            4
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "witch_cauldron",
+          "position": [
+            -4.2,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "hanging_charms",
+          "position": [
+            4.2,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "rock_low",
+          "position": [
+            0,
+            0,
+            4.6
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "torch_stand",
+          "position": [
+            -5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "torch_stand",
+          "position": [
+            5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "name": "Желаяқтың тұтқыны",
+      "boss": "Жезтырнақ",
+      "theme_folder": "03_copper_mines",
+      "description": "Медная шахта: жила, когти, рельсы.",
+      "sample_scene": "assets/samples/arena_03.glb",
+      "grid_m": 2,
+      "room_inner_m": [
+        12,
+        12
+      ],
+      "player_spawn": [
+        0,
+        0,
+        -4
+      ],
+      "boss_spawn": [
+        0,
+        0,
+        1
+      ],
+      "placements": [
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            -5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            -5,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            -5,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            -5,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            -5,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            -5,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            -3,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_03",
+          "position": [
+            -3,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            -3,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            -3,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_03",
+          "position": [
+            -3,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            -3,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            -1,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            -1,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            -1,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            -1,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            -1,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            -1,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            1,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            1,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            1,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            1,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            1,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            1,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            3,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_03",
+          "position": [
+            3,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            3,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            3,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_03",
+          "position": [
+            3,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            3,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            5,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            5,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            5,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            5,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_03",
+          "position": [
+            5,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_03",
+          "position": [
+            -5,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_03",
+          "position": [
+            -3,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_03",
+          "position": [
+            -1,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_03",
+          "position": [
+            1,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_03",
+          "position": [
+            3,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_03",
+          "position": [
+            5,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_03",
+          "position": [
+            -7,
+            0,
+            -3
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_03",
+          "position": [
+            -7,
+            0,
+            -1
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_03",
+          "position": [
+            -7,
+            0,
+            1
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_03",
+          "position": [
+            -7,
+            0,
+            3
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_03",
+          "position": [
+            -7,
+            0,
+            5
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "ritual_circle",
+          "position": [
+            0,
+            0.015,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "copper_ore",
+          "position": [
+            -4.2,
+            0,
+            4
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "copper_ore",
+          "position": [
+            4.2,
+            0,
+            4
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "claw_obelisk",
+          "position": [
+            -4.2,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "mine_track_2m",
+          "position": [
+            4.2,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "mine_cart",
+          "position": [
+            0,
+            0,
+            4.6
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "mine_track_2m",
+          "position": [
+            -4.6,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "mine_track_2m",
+          "position": [
+            -4.6,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "mine_track_2m",
+          "position": [
+            -4.6,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "mine_track_2m",
+          "position": [
+            -4.6,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "torch_stand",
+          "position": [
+            -5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "torch_stand",
+          "position": [
+            5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        }
+      ]
+    },
+    {
+      "level": 4,
+      "name": "Көлтаусар мекені",
+      "boss": "Үббе / Су перісі",
+      "theme_folder": "04_underground_lake",
+      "description": "Подземное озеро: водные чаши, волны, мост.",
+      "sample_scene": "assets/samples/arena_04.glb",
+      "grid_m": 2,
+      "room_inner_m": [
+        12,
+        12
+      ],
+      "player_spawn": [
+        0,
+        0,
+        -4
+      ],
+      "boss_spawn": [
+        0,
+        0,
+        1
+      ],
+      "placements": [
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            -5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            -5,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            -5,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            -5,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            -5,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            -5,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            -3,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_04",
+          "position": [
+            -3,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            -3,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            -3,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_04",
+          "position": [
+            -3,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            -3,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            -1,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            -1,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            -1,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            -1,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            -1,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            -1,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            1,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            1,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            1,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            1,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            1,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            1,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            3,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_04",
+          "position": [
+            3,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            3,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            3,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_04",
+          "position": [
+            3,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            3,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            5,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            5,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            5,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            5,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_04",
+          "position": [
+            5,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_04",
+          "position": [
+            -5,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_04",
+          "position": [
+            -3,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_04",
+          "position": [
+            -1,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_04",
+          "position": [
+            1,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_04",
+          "position": [
+            3,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_04",
+          "position": [
+            5,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_04",
+          "position": [
+            -7,
+            0,
+            -3
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_04",
+          "position": [
+            -7,
+            0,
+            -1
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_04",
+          "position": [
+            -7,
+            0,
+            1
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_04",
+          "position": [
+            -7,
+            0,
+            3
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_04",
+          "position": [
+            -7,
+            0,
+            5
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "ritual_circle",
+          "position": [
+            0,
+            0.015,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "water_tile_2m",
+          "position": [
+            -5,
+            0.01,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "water_tile_2m",
+          "position": [
+            -5,
+            0.01,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "water_tile_2m",
+          "position": [
+            -5,
+            0.01,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "water_tile_2m",
+          "position": [
+            -5,
+            0.01,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "water_tile_2m",
+          "position": [
+            5,
+            0.01,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "water_tile_2m",
+          "position": [
+            5,
+            0.01,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "water_tile_2m",
+          "position": [
+            5,
+            0.01,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "water_tile_2m",
+          "position": [
+            5,
+            0.01,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "water_basin",
+          "position": [
+            -3,
+            0,
+            4
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wave_totem",
+          "position": [
+            3,
+            0,
+            4
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "water_bridge_2m",
+          "position": [
+            -5,
+            0.03,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "water_bridge_2m",
+          "position": [
+            5,
+            0.03,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "torch_stand",
+          "position": [
+            -5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "torch_stand",
+          "position": [
+            5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        }
+      ]
+    },
+    {
+      "level": 5,
+      "name": "Саққұлақ құпиясы",
+      "boss": "Албасты",
+      "theme_folder": "05_shadow_realm",
+      "description": "Царство теней: обсидиан, коконы, звуковые символы.",
+      "sample_scene": "assets/samples/arena_05.glb",
+      "grid_m": 2,
+      "room_inner_m": [
+        12,
+        12
+      ],
+      "player_spawn": [
+        0,
+        0,
+        -4
+      ],
+      "boss_spawn": [
+        0,
+        0,
+        1
+      ],
+      "placements": [
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            -5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            -5,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            -5,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            -5,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            -5,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            -5,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            -3,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_05",
+          "position": [
+            -3,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            -3,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            -3,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_05",
+          "position": [
+            -3,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            -3,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            -1,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            -1,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            -1,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            -1,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            -1,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            -1,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            1,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            1,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            1,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            1,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            1,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            1,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            3,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_05",
+          "position": [
+            3,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            3,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            3,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_05",
+          "position": [
+            3,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            3,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            5,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            5,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            5,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            5,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_05",
+          "position": [
+            5,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_05",
+          "position": [
+            -5,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_05",
+          "position": [
+            -3,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_05",
+          "position": [
+            -1,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_05",
+          "position": [
+            1,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_05",
+          "position": [
+            3,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_05",
+          "position": [
+            5,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_05",
+          "position": [
+            -7,
+            0,
+            -3
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_05",
+          "position": [
+            -7,
+            0,
+            -1
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_05",
+          "position": [
+            -7,
+            0,
+            1
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_05",
+          "position": [
+            -7,
+            0,
+            3
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_05",
+          "position": [
+            -7,
+            0,
+            5
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "ritual_circle",
+          "position": [
+            0,
+            0.015,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "shadow_obelisk",
+          "position": [
+            -4.2,
+            0,
+            4
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "shadow_obelisk",
+          "position": [
+            4.2,
+            0,
+            4
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "monster_incubator",
+          "position": [
+            -4.2,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "echo_stone",
+          "position": [
+            4.2,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "crystal_cluster",
+          "position": [
+            0,
+            0,
+            4.6
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "torch_stand",
+          "position": [
+            -5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "torch_stand",
+          "position": [
+            5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "rune_decoder",
+          "position": [
+            3.6,
+            0,
+            -4.2
+          ],
+          "yaw_degrees": 0
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "name": "Толағайдың түрмесі",
+      "boss": "Көк бұқа",
+      "theme_folder": "06_ancient_prison",
+      "description": "Темница: цепи, таранные столбы и бычьи тотемы.",
+      "sample_scene": "assets/samples/arena_06.glb",
+      "grid_m": 2,
+      "room_inner_m": [
+        12,
+        12
+      ],
+      "player_spawn": [
+        0,
+        0,
+        -4
+      ],
+      "boss_spawn": [
+        0,
+        0,
+        1
+      ],
+      "placements": [
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            -5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            -5,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            -5,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            -5,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            -5,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            -5,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            -3,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_06",
+          "position": [
+            -3,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            -3,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            -3,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_06",
+          "position": [
+            -3,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            -3,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            -1,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            -1,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            -1,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            -1,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            -1,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            -1,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            1,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            1,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            1,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            1,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            1,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            1,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            3,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_06",
+          "position": [
+            3,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            3,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            3,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_06",
+          "position": [
+            3,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            3,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            5,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            5,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            5,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            5,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_06",
+          "position": [
+            5,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_06",
+          "position": [
+            -5,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_06",
+          "position": [
+            -3,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_06",
+          "position": [
+            -1,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_06",
+          "position": [
+            1,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_06",
+          "position": [
+            3,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_06",
+          "position": [
+            5,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "wall_06",
+          "position": [
+            -7,
+            0,
+            -3
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_06",
+          "position": [
+            -7,
+            0,
+            -1
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_06",
+          "position": [
+            -7,
+            0,
+            1
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_06",
+          "position": [
+            -7,
+            0,
+            3
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "wall_06",
+          "position": [
+            -7,
+            0,
+            5
+          ],
+          "yaw_degrees": 90
+        },
+        {
+          "asset": "ritual_circle",
+          "position": [
+            0,
+            0.015,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "bull_totem",
+          "position": [
+            -3.8,
+            0,
+            4
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "bull_totem",
+          "position": [
+            3.8,
+            0,
+            4
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "broken_pillar",
+          "position": [
+            -4.4,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "broken_pillar",
+          "position": [
+            4.4,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "chain_anchor",
+          "position": [
+            -4,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "prison_cage",
+          "position": [
+            0,
+            0,
+            4.65
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "torch_stand",
+          "position": [
+            -5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "torch_stand",
+          "position": [
+            5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "name": "Жер бетіне жол",
+      "boss": "Дүлей жын",
+      "theme_folder": "07_steppe_arena",
+      "description": "Выход в горную степь: менгиры, шанырак и огненная печать.",
+      "sample_scene": "assets/samples/arena_07.glb",
+      "grid_m": 2,
+      "room_inner_m": [
+        12,
+        12
+      ],
+      "player_spawn": [
+        0,
+        0,
+        -4
+      ],
+      "boss_spawn": [
+        0,
+        0,
+        1
+      ],
+      "placements": [
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            -5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            -5,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            -5,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            -5,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            -5,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            -5,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            -3,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_07",
+          "position": [
+            -3,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            -3,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            -3,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_07",
+          "position": [
+            -3,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            -3,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            -1,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            -1,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            -1,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            -1,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            -1,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            -1,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            1,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            1,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            1,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            1,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            1,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            1,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            3,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_07",
+          "position": [
+            3,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            3,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            3,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_07",
+          "position": [
+            3,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            3,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            5,
+            0,
+            -5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            5,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            5,
+            0,
+            -1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            5,
+            0,
+            1
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            5,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "floor_plain_07",
+          "position": [
+            5,
+            0,
+            5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "mountain_ridge",
+          "position": [
+            -5,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "mountain_ridge",
+          "position": [
+            -2,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "mountain_ridge",
+          "position": [
+            2,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "mountain_ridge",
+          "position": [
+            5,
+            0,
+            7
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "ritual_circle",
+          "position": [
+            0,
+            0.015,
+            0
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "final_sun_gate",
+          "position": [
+            0,
+            0,
+            5.5
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "steppe_menhir",
+          "position": [
+            -4,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "steppe_menhir",
+          "position": [
+            4,
+            0,
+            3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "fire_brazier",
+          "position": [
+            -4,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        },
+        {
+          "asset": "fire_brazier",
+          "position": [
+            4,
+            0,
+            -3
+          ],
+          "yaw_degrees": 0
+        }
+      ]
+    }
+  ]
+}

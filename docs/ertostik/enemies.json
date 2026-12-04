@@ -1,0 +1,993 @@
+[
+  {
+    "name": "duley_zhyn",
+    "display_name": "Дүлей жын",
+    "file": "duley_zhyn_animated.glb",
+    "joints": 16,
+    "triangles": 3400,
+    "blended_vertices": 1320,
+    "height_m": 3.289,
+    "animations": {
+      "Idle": {
+        "seconds": 2.1,
+        "loop": true,
+        "samples": 64,
+        "source": "smoothed original"
+      },
+      "Walk": {
+        "seconds": 1.24,
+        "loop": true,
+        "samples": 38,
+        "source": "two-bone foot-target gait",
+        "suggested_speed_m_s": 0.829
+      },
+      "Attack_A": {
+        "seconds": 1.25,
+        "loop": false,
+        "samples": 39,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.562,
+            0.712
+          ]
+        ]
+      },
+      "Attack_B": {
+        "seconds": 1.55,
+        "loop": false,
+        "samples": 47,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.713,
+            0.93
+          ]
+        ]
+      },
+      "Summon": {
+        "seconds": 2.0,
+        "loop": false,
+        "samples": 61,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            1.04,
+            1.4
+          ]
+        ]
+      },
+      "Hurt": {
+        "seconds": 0.45,
+        "loop": false,
+        "samples": 15,
+        "source": "smoothed original"
+      },
+      "Death": {
+        "seconds": 1.4,
+        "loop": false,
+        "samples": 43,
+        "source": "smoothed original"
+      },
+      "Combat_Idle": {
+        "seconds": 1.65,
+        "loop": true,
+        "samples": 51,
+        "source": "new pose sequence"
+      },
+      "FireWave": {
+        "seconds": 1.8,
+        "loop": false,
+        "samples": 55,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.792,
+            0.99
+          ]
+        ]
+      },
+      "Rage": {
+        "seconds": 2.1,
+        "loop": false,
+        "samples": 64,
+        "source": "new pose sequence"
+      },
+      "PhaseShift": {
+        "seconds": 1.65,
+        "loop": false,
+        "samples": 51,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.891,
+            1.089
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "name": "kok_buka",
+    "display_name": "Көк бұқа",
+    "file": "kok_buka_animated.glb",
+    "joints": 14,
+    "triangles": 4496,
+    "blended_vertices": 1344,
+    "height_m": 2.4,
+    "animations": {
+      "Idle": {
+        "seconds": 2.1,
+        "loop": true,
+        "samples": 64,
+        "source": "smoothed original"
+      },
+      "Walk": {
+        "seconds": 1.12,
+        "loop": true,
+        "samples": 35,
+        "source": "phase-shifted gait"
+      },
+      "Charge": {
+        "seconds": 1.35,
+        "loop": false,
+        "samples": 41,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.472,
+            0.972
+          ]
+        ]
+      },
+      "Stomp": {
+        "seconds": 1.35,
+        "loop": false,
+        "samples": 41,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.661,
+            0.864
+          ]
+        ]
+      },
+      "Hurt": {
+        "seconds": 0.46,
+        "loop": false,
+        "samples": 15,
+        "source": "smoothed original"
+      },
+      "Death": {
+        "seconds": 1.4,
+        "loop": false,
+        "samples": 43,
+        "source": "smoothed original"
+      },
+      "Charge_Loop": {
+        "seconds": 0.66,
+        "loop": true,
+        "samples": 21,
+        "source": "phase-shifted gait"
+      },
+      "HornSweep": {
+        "seconds": 1.38,
+        "loop": false,
+        "samples": 42,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.704,
+            0.938
+          ]
+        ]
+      },
+      "Charge_End": {
+        "seconds": 1.05,
+        "loop": false,
+        "samples": 33,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.294,
+            0.452
+          ]
+        ]
+      },
+      "Stagger": {
+        "seconds": 1.65,
+        "loop": false,
+        "samples": 51,
+        "source": "new pose sequence"
+      }
+    }
+  },
+  {
+    "name": "zheztyrnak",
+    "display_name": "Жезтырнақ",
+    "file": "zheztyrnak_animated.glb",
+    "joints": 16,
+    "triangles": 2984,
+    "blended_vertices": 1272,
+    "height_m": 2.355,
+    "animations": {
+      "Idle": {
+        "seconds": 2.1,
+        "loop": true,
+        "samples": 64,
+        "source": "smoothed original"
+      },
+      "Walk": {
+        "seconds": 0.94,
+        "loop": true,
+        "samples": 29,
+        "source": "two-bone foot-target gait",
+        "suggested_speed_m_s": 0.783
+      },
+      "Slash": {
+        "seconds": 0.86,
+        "loop": false,
+        "samples": 27,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.37,
+            0.499
+          ]
+        ]
+      },
+      "Dash": {
+        "seconds": 0.7,
+        "loop": false,
+        "samples": 22,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.266,
+            0.385
+          ]
+        ]
+      },
+      "Scream": {
+        "seconds": 1.25,
+        "loop": false,
+        "samples": 39,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.575,
+            0.85
+          ]
+        ]
+      },
+      "Hurt": {
+        "seconds": 0.45,
+        "loop": false,
+        "samples": 15,
+        "source": "smoothed original"
+      },
+      "Death": {
+        "seconds": 1.4,
+        "loop": false,
+        "samples": 43,
+        "source": "smoothed original"
+      },
+      "Combat_Idle": {
+        "seconds": 1.65,
+        "loop": true,
+        "samples": 51,
+        "source": "new pose sequence"
+      },
+      "Slash_2": {
+        "seconds": 0.84,
+        "loop": false,
+        "samples": 26,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.361,
+            0.496
+          ]
+        ]
+      },
+      "TripleSlash": {
+        "seconds": 1.65,
+        "loop": false,
+        "samples": 51,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.363,
+            0.478
+          ],
+          [
+            0.66,
+            0.808
+          ],
+          [
+            1.105,
+            1.254
+          ]
+        ]
+      },
+      "Backstep": {
+        "seconds": 0.72,
+        "loop": false,
+        "samples": 23,
+        "source": "new pose sequence"
+      }
+    }
+  },
+  {
+    "name": "albasty",
+    "display_name": "Албасты",
+    "file": "albasty_animated.glb",
+    "joints": 16,
+    "triangles": 3760,
+    "blended_vertices": 1360,
+    "height_m": 2.439,
+    "animations": {
+      "Idle": {
+        "seconds": 2.1,
+        "loop": true,
+        "samples": 64,
+        "source": "smoothed original"
+      },
+      "Walk": {
+        "seconds": 1.24,
+        "loop": true,
+        "samples": 38,
+        "source": "two-bone foot-target gait",
+        "suggested_speed_m_s": 0.615
+      },
+      "Slam": {
+        "seconds": 1.55,
+        "loop": false,
+        "samples": 47,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.698,
+            0.93
+          ]
+        ]
+      },
+      "Curse": {
+        "seconds": 1.35,
+        "loop": false,
+        "samples": 41,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.608,
+            0.81
+          ]
+        ]
+      },
+      "Scream": {
+        "seconds": 1.4,
+        "loop": false,
+        "samples": 43,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.644,
+            0.952
+          ]
+        ]
+      },
+      "Hurt": {
+        "seconds": 0.45,
+        "loop": false,
+        "samples": 15,
+        "source": "smoothed original"
+      },
+      "Death": {
+        "seconds": 1.4,
+        "loop": false,
+        "samples": 43,
+        "source": "smoothed original"
+      },
+      "Combat_Idle": {
+        "seconds": 1.65,
+        "loop": true,
+        "samples": 51,
+        "source": "new pose sequence"
+      },
+      "Summon": {
+        "seconds": 1.85,
+        "loop": false,
+        "samples": 57,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.888,
+            1.165
+          ]
+        ]
+      },
+      "GroundPound": {
+        "seconds": 1.75,
+        "loop": false,
+        "samples": 53,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.945,
+            1.155
+          ]
+        ]
+      },
+      "Stagger": {
+        "seconds": 1.38,
+        "loop": false,
+        "samples": 42,
+        "source": "new pose sequence"
+      }
+    }
+  },
+  {
+    "name": "mystan_kempir",
+    "display_name": "Мыстан кемпір",
+    "file": "mystan_kempir_animated.glb",
+    "joints": 16,
+    "triangles": 3254,
+    "blended_vertices": 1350,
+    "height_m": 1.805,
+    "animations": {
+      "Idle": {
+        "seconds": 2.1,
+        "loop": true,
+        "samples": 64,
+        "source": "smoothed original"
+      },
+      "Walk": {
+        "seconds": 1.24,
+        "loop": true,
+        "samples": 38,
+        "source": "two-bone foot-target gait",
+        "suggested_speed_m_s": 0.341
+      },
+      "Cast": {
+        "seconds": 1.38,
+        "loop": false,
+        "samples": 42,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.662,
+            0.911
+          ]
+        ]
+      },
+      "Throw": {
+        "seconds": 1.02,
+        "loop": false,
+        "samples": 32,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.459,
+            0.612
+          ]
+        ]
+      },
+      "Laugh": {
+        "seconds": 1.25,
+        "loop": false,
+        "samples": 39,
+        "source": "smoothed original"
+      },
+      "Hurt": {
+        "seconds": 0.45,
+        "loop": false,
+        "samples": 15,
+        "source": "smoothed original"
+      },
+      "Death": {
+        "seconds": 1.4,
+        "loop": false,
+        "samples": 43,
+        "source": "smoothed original"
+      },
+      "Combat_Idle": {
+        "seconds": 1.65,
+        "loop": true,
+        "samples": 51,
+        "source": "new pose sequence"
+      },
+      "PoisonCloud": {
+        "seconds": 1.78,
+        "loop": false,
+        "samples": 54,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.765,
+            1.05
+          ]
+        ]
+      },
+      "StaffSlam": {
+        "seconds": 1.45,
+        "loop": false,
+        "samples": 45,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.768,
+            0.899
+          ]
+        ]
+      },
+      "Teleport": {
+        "seconds": 1.32,
+        "loop": false,
+        "samples": 41,
+        "source": "new pose sequence"
+      }
+    }
+  },
+  {
+    "name": "zhalmauyz_kempir",
+    "display_name": "Жалмауыз кемпір",
+    "file": "zhalmauyz_kempir_animated.glb",
+    "joints": 16,
+    "triangles": 5548,
+    "blended_vertices": 1322,
+    "height_m": 2.043,
+    "animations": {
+      "Idle": {
+        "seconds": 2.1,
+        "loop": true,
+        "samples": 64,
+        "source": "smoothed original"
+      },
+      "Walk": {
+        "seconds": 1.24,
+        "loop": true,
+        "samples": 38,
+        "source": "two-bone foot-target gait",
+        "suggested_speed_m_s": 0.515
+      },
+      "Claw": {
+        "seconds": 1.0,
+        "loop": false,
+        "samples": 31,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.44,
+            0.6
+          ]
+        ]
+      },
+      "Bite": {
+        "seconds": 1.2,
+        "loop": false,
+        "samples": 37,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.54,
+            0.696
+          ]
+        ]
+      },
+      "Hurt": {
+        "seconds": 0.45,
+        "loop": false,
+        "samples": 15,
+        "source": "smoothed original"
+      },
+      "Death": {
+        "seconds": 1.4,
+        "loop": false,
+        "samples": 43,
+        "source": "smoothed original"
+      },
+      "Combat_Idle": {
+        "seconds": 1.65,
+        "loop": true,
+        "samples": 51,
+        "source": "new pose sequence"
+      },
+      "DoubleClaw": {
+        "seconds": 1.47,
+        "loop": false,
+        "samples": 45,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.47,
+            0.603
+          ],
+          [
+            0.794,
+            0.956
+          ]
+        ]
+      },
+      "BodySlam": {
+        "seconds": 1.64,
+        "loop": false,
+        "samples": 50,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.886,
+            1.082
+          ]
+        ]
+      },
+      "Stagger": {
+        "seconds": 1.38,
+        "loop": false,
+        "samples": 42,
+        "source": "new pose sequence"
+      }
+    }
+  },
+  {
+    "name": "ubbe",
+    "display_name": "Үббе",
+    "file": "ubbe_animated.glb",
+    "joints": 14,
+    "triangles": 2620,
+    "blended_vertices": 336,
+    "height_m": 2.19,
+    "animations": {
+      "Idle": {
+        "seconds": 1.95,
+        "loop": true,
+        "samples": 59,
+        "source": "smoothed original"
+      },
+      "Float": {
+        "seconds": 1.0,
+        "loop": true,
+        "samples": 31,
+        "source": "phase-shifted gait"
+      },
+      "Cast": {
+        "seconds": 1.5,
+        "loop": false,
+        "samples": 46,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.72,
+            0.99
+          ]
+        ]
+      },
+      "Pull": {
+        "seconds": 1.45,
+        "loop": false,
+        "samples": 45,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.652,
+            0.913
+          ]
+        ]
+      },
+      "Hurt": {
+        "seconds": 0.48,
+        "loop": false,
+        "samples": 15,
+        "source": "smoothed original"
+      },
+      "Death": {
+        "seconds": 1.4,
+        "loop": false,
+        "samples": 43,
+        "source": "smoothed original"
+      },
+      "Combat_Idle": {
+        "seconds": 1.65,
+        "loop": true,
+        "samples": 51,
+        "source": "new pose sequence"
+      },
+      "WaterWave": {
+        "seconds": 1.6,
+        "loop": false,
+        "samples": 49,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.688,
+            0.944
+          ]
+        ]
+      },
+      "Whirlpool": {
+        "seconds": 2.05,
+        "loop": false,
+        "samples": 62,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.758,
+            1.476
+          ]
+        ]
+      },
+      "Dive": {
+        "seconds": 1.25,
+        "loop": false,
+        "samples": 39,
+        "source": "new pose sequence"
+      }
+    }
+  },
+  {
+    "name": "su_perisi",
+    "display_name": "Су перісі",
+    "file": "su_perisi_animated.glb",
+    "joints": 14,
+    "triangles": 3052,
+    "blended_vertices": 336,
+    "height_m": 2.122,
+    "animations": {
+      "Idle": {
+        "seconds": 1.95,
+        "loop": true,
+        "samples": 59,
+        "source": "smoothed original"
+      },
+      "Float": {
+        "seconds": 1.0,
+        "loop": true,
+        "samples": 31,
+        "source": "phase-shifted gait"
+      },
+      "Cast": {
+        "seconds": 1.5,
+        "loop": false,
+        "samples": 46,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.72,
+            0.99
+          ]
+        ]
+      },
+      "Charm": {
+        "seconds": 1.55,
+        "loop": false,
+        "samples": 47,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.698,
+            1.008
+          ]
+        ]
+      },
+      "Hurt": {
+        "seconds": 0.48,
+        "loop": false,
+        "samples": 15,
+        "source": "smoothed original"
+      },
+      "Death": {
+        "seconds": 1.4,
+        "loop": false,
+        "samples": 43,
+        "source": "smoothed original"
+      },
+      "Combat_Idle": {
+        "seconds": 1.65,
+        "loop": true,
+        "samples": 51,
+        "source": "new pose sequence"
+      },
+      "WaterBolt": {
+        "seconds": 1.28,
+        "loop": false,
+        "samples": 39,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.55,
+            0.755
+          ]
+        ]
+      },
+      "SirenSong": {
+        "seconds": 2.25,
+        "loop": false,
+        "samples": 69,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.9,
+            1.62
+          ]
+        ]
+      },
+      "Dive": {
+        "seconds": 1.25,
+        "loop": false,
+        "samples": 39,
+        "source": "new pose sequence"
+      }
+    }
+  },
+  {
+    "name": "konayak",
+    "display_name": "Көнаяқ",
+    "file": "konayak_animated.glb",
+    "joints": 14,
+    "triangles": 3572,
+    "blended_vertices": 336,
+    "height_m": 2.095,
+    "animations": {
+      "Idle": {
+        "seconds": 1.95,
+        "loop": true,
+        "samples": 59,
+        "source": "smoothed original"
+      },
+      "Crawl": {
+        "seconds": 1.0,
+        "loop": true,
+        "samples": 31,
+        "source": "phase-shifted gait"
+      },
+      "TailGrab": {
+        "seconds": 1.45,
+        "loop": false,
+        "samples": 45,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.609,
+            0.899
+          ]
+        ]
+      },
+      "Hurt": {
+        "seconds": 0.48,
+        "loop": false,
+        "samples": 15,
+        "source": "smoothed original"
+      },
+      "Death": {
+        "seconds": 1.4,
+        "loop": false,
+        "samples": 43,
+        "source": "smoothed original"
+      },
+      "Coil": {
+        "seconds": 1.4,
+        "loop": false,
+        "samples": 43,
+        "source": "new pose sequence"
+      },
+      "TailSweep": {
+        "seconds": 1.23,
+        "loop": false,
+        "samples": 38,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.578,
+            0.861
+          ]
+        ]
+      },
+      "Lunge": {
+        "seconds": 0.99,
+        "loop": false,
+        "samples": 31,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.396,
+            0.525
+          ]
+        ]
+      },
+      "Stagger": {
+        "seconds": 1.38,
+        "loop": false,
+        "samples": 42,
+        "source": "new pose sequence"
+      }
+    }
+  },
+  {
+    "name": "kuldirgish",
+    "display_name": "Күлдіргіш",
+    "file": "kuldirgish_animated.glb",
+    "joints": 18,
+    "triangles": 3128,
+    "blended_vertices": 280,
+    "height_m": 2.31,
+    "animations": {
+      "Idle": {
+        "seconds": 2.1,
+        "loop": true,
+        "samples": 64,
+        "source": "smoothed original"
+      },
+      "Walk": {
+        "seconds": 0.94,
+        "loop": true,
+        "samples": 29,
+        "source": "phase-shifted gait"
+      },
+      "Laugh": {
+        "seconds": 1.18,
+        "loop": false,
+        "samples": 36,
+        "source": "smoothed original"
+      },
+      "Lure": {
+        "seconds": 1.4,
+        "loop": false,
+        "samples": 43,
+        "source": "smoothed original",
+        "suggested_hit_windows_seconds": [
+          [
+            0.616,
+            0.952
+          ]
+        ]
+      },
+      "Hurt": {
+        "seconds": 0.45,
+        "loop": false,
+        "samples": 15,
+        "source": "smoothed original"
+      },
+      "Death": {
+        "seconds": 1.4,
+        "loop": false,
+        "samples": 43,
+        "source": "smoothed original"
+      },
+      "Combat_Idle": {
+        "seconds": 1.65,
+        "loop": true,
+        "samples": 51,
+        "source": "new pose sequence"
+      },
+      "Spin": {
+        "seconds": 1.45,
+        "loop": false,
+        "samples": 45,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.522,
+            1.0
+          ]
+        ]
+      },
+      "Scare": {
+        "seconds": 1.1,
+        "loop": false,
+        "samples": 34,
+        "source": "new pose sequence",
+        "suggested_hit_windows_seconds": [
+          [
+            0.44,
+            0.605
+          ]
+        ]
+      },
+      "Fade": {
+        "seconds": 1.36,
+        "loop": false,
+        "samples": 42,
+        "source": "new pose sequence"
+      }
+    }
+  }
+]

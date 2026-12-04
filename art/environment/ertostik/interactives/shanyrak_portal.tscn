@@ -1,0 +1,113 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://art/environment/ertostik/interactives/interactive_prop.gd" id="1"]
+
+[ext_resource type="PackedScene" path="res://art/environment/ertostik/interactives/models/portal_frame.glb" id="2"]
+
+[ext_resource type="PackedScene" path="res://art/environment/ertostik/interactives/models/portal_surface.glb" id="3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0"]
+size = Vector3(3.1, 0.26, 1.18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(0.33, 1.4, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2"]
+size = Vector3(0.33, 1.4, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3"]
+size = Vector3(1.21, 0.32, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4"]
+size = Vector3(1.57, 1.82, 1.89)
+
+[sub_resource type="Animation" id="Animation_5"]
+resource_name = "motion"
+length = 0.62
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Aperture:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.62),
+"transitions": PackedFloat32Array(1.45, 1),
+"update": 0,
+"values": [Vector3(0.04, 0.04, 0.04), Vector3(1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Aperture:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = false
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.015),
+"transitions": PackedFloat32Array(1.45, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Glow:light_energy")
+tracks/2/interp = 1
+tracks/2/loop_wrap = false
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.62),
+"transitions": PackedFloat32Array(1.45, 1),
+"update": 0,
+"values": [0, 1.55]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6"]
+_data = {&"motion": SubResource("Animation_5")}
+
+[node name="ShanyrakPortal" type="Node3D"]
+script = ExtResource("1")
+behavior = 2
+
+[node name="Frame" type="StaticBody3D" parent="."]
+position = Vector3(0, 0, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="Frame" instance=ExtResource("2")]
+
+[node name="Shape1" type="CollisionShape3D" parent="Frame"]
+position = Vector3(0, 0.13, 0)
+shape = SubResource("BoxShape3D_0")
+
+[node name="Shape2" type="CollisionShape3D" parent="Frame"]
+position = Vector3(-1.14, 1.54, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="Shape3" type="CollisionShape3D" parent="Frame"]
+position = Vector3(1.14, 1.54, 0)
+shape = SubResource("BoxShape3D_2")
+
+[node name="Shape4" type="CollisionShape3D" parent="Frame"]
+position = Vector3(0, 2.77, 0)
+shape = SubResource("BoxShape3D_3")
+
+[node name="Aperture" parent="." instance=ExtResource("3")]
+position = Vector3(0, 1.64, 0)
+
+[node name="Glow" type="OmniLight3D" parent="."]
+position = Vector3(0, 1.44, 0.12)
+light_color = Color(0.19, 0.91, 0.63, 1)
+light_energy = 0
+omni_range = 4.15
+
+[node name="Contact" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Contact"]
+position = Vector3(0, 0.97, 0)
+shape = SubResource("BoxShape3D_4")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("AnimationLibrary_6")}

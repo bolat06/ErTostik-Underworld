@@ -1,0 +1,475 @@
+[
+  {
+    "name": "marmot",
+    "file": "marmot_animated.glb",
+    "triangles": 5464,
+    "joints": 8,
+    "height_m": 0.692,
+    "materials": 5,
+    "animations": {
+      "Idle": {
+        "seconds": 1.65,
+        "loop": true,
+        "samples": 51
+      },
+      "Walk": {
+        "seconds": 0.8,
+        "loop": true,
+        "samples": 25
+      },
+      "Jump": {
+        "seconds": 0.95,
+        "loop": false,
+        "samples": 30
+      },
+      "Talk": {
+        "seconds": 0.9,
+        "loop": true,
+        "samples": 28
+      },
+      "Run": {
+        "seconds": 0.52,
+        "loop": true,
+        "samples": 17
+      },
+      "Point": {
+        "seconds": 1.25,
+        "loop": false,
+        "samples": 39
+      },
+      "Alert": {
+        "seconds": 1.1,
+        "loop": false,
+        "samples": 34
+      },
+      "Scared": {
+        "seconds": 1.25,
+        "loop": false,
+        "samples": 39
+      },
+      "Happy": {
+        "seconds": 1.2,
+        "loop": false,
+        "samples": 37
+      },
+      "Sniff": {
+        "seconds": 1.7,
+        "loop": false,
+        "samples": 52
+      }
+    },
+    "bytes": 865824,
+    "display_name": "Сурок",
+    "forward_axis": "-Z",
+    "up_axis": "+Y",
+    "in_place": true
+  },
+  {
+    "name": "zhelayak",
+    "file": "zhelayak_animated.glb",
+    "triangles": 3780,
+    "joints": 16,
+    "height_m": 2.127,
+    "materials": 16,
+    "animations": {
+      "Idle": {
+        "seconds": 2.4,
+        "loop": true,
+        "samples": 73
+      },
+      "Trapped": {
+        "seconds": 2.0,
+        "loop": true,
+        "samples": 61
+      },
+      "Freed": {
+        "seconds": 1.75,
+        "loop": false,
+        "samples": 54
+      },
+      "Run": {
+        "seconds": 0.64,
+        "loop": true,
+        "samples": 21,
+        "suggested_speed_m_s": 1.835
+      },
+      "Walk": {
+        "seconds": 0.92,
+        "loop": true,
+        "samples": 29,
+        "suggested_speed_m_s": 0.614
+      },
+      "Sprint": {
+        "seconds": 0.48,
+        "loop": true,
+        "samples": 16,
+        "suggested_speed_m_s": 2.954
+      },
+      "Warmup": {
+        "seconds": 1.8,
+        "loop": false,
+        "samples": 55
+      },
+      "Accelerate": {
+        "seconds": 0.8,
+        "loop": false,
+        "samples": 25
+      },
+      "Thank": {
+        "seconds": 1.5,
+        "loop": false,
+        "samples": 46
+      },
+      "Follow": {
+        "seconds": 0.966,
+        "loop": true,
+        "samples": 30,
+        "suggested_speed_m_s": 0.585
+      }
+    },
+    "bytes": 713516,
+    "display_name": "Желаяқ",
+    "forward_axis": "-Z",
+    "up_axis": "+Y",
+    "in_place": true
+  },
+  {
+    "name": "koltausar",
+    "file": "koltausar_animated.glb",
+    "triangles": 2980,
+    "joints": 16,
+    "height_m": 2.175,
+    "materials": 11,
+    "animations": {
+      "Idle": {
+        "seconds": 2.4,
+        "loop": true,
+        "samples": 73
+      },
+      "Trapped": {
+        "seconds": 2.0,
+        "loop": true,
+        "samples": 61
+      },
+      "Freed": {
+        "seconds": 1.75,
+        "loop": false,
+        "samples": 54
+      },
+      "WaterMagic": {
+        "seconds": 2.0,
+        "loop": false,
+        "samples": 61
+      },
+      "Walk": {
+        "seconds": 1.25,
+        "loop": true,
+        "samples": 39,
+        "suggested_speed_m_s": 0.462
+      },
+      "DrinkWater": {
+        "seconds": 2.0,
+        "loop": false,
+        "samples": 61
+      },
+      "WaterWave": {
+        "seconds": 1.7,
+        "loop": false,
+        "samples": 52
+      },
+      "Cast": {
+        "seconds": 1.8,
+        "loop": false,
+        "samples": 55
+      },
+      "Thank": {
+        "seconds": 1.5,
+        "loop": false,
+        "samples": 46
+      },
+      "Follow": {
+        "seconds": 1.312,
+        "loop": true,
+        "samples": 41,
+        "suggested_speed_m_s": 0.44
+      }
+    },
+    "bytes": 629776,
+    "display_name": "Көлтаусар",
+    "forward_axis": "-Z",
+    "up_axis": "+Y",
+    "in_place": true
+  },
+  {
+    "name": "sakkulak",
+    "file": "sakkulak_animated.glb",
+    "triangles": 3116,
+    "joints": 16,
+    "height_m": 1.994,
+    "materials": 12,
+    "animations": {
+      "Idle": {
+        "seconds": 2.4,
+        "loop": true,
+        "samples": 73
+      },
+      "Trapped": {
+        "seconds": 2.0,
+        "loop": true,
+        "samples": 61
+      },
+      "Freed": {
+        "seconds": 1.75,
+        "loop": false,
+        "samples": 54
+      },
+      "Listening": {
+        "seconds": 1.7,
+        "loop": false,
+        "samples": 52
+      },
+      "Walk": {
+        "seconds": 1.17,
+        "loop": true,
+        "samples": 37,
+        "suggested_speed_m_s": 0.453
+      },
+      "Detect": {
+        "seconds": 1.5,
+        "loop": false,
+        "samples": 46
+      },
+      "Warn": {
+        "seconds": 1.25,
+        "loop": false,
+        "samples": 39
+      },
+      "ListenLoop": {
+        "seconds": 2.2,
+        "loop": true,
+        "samples": 67
+      },
+      "Thank": {
+        "seconds": 1.5,
+        "loop": false,
+        "samples": 46
+      },
+      "Follow": {
+        "seconds": 1.228,
+        "loop": true,
+        "samples": 38,
+        "suggested_speed_m_s": 0.431
+      }
+    },
+    "bytes": 642200,
+    "display_name": "Саққұлақ",
+    "forward_axis": "-Z",
+    "up_axis": "+Y",
+    "in_place": true
+  },
+  {
+    "name": "tolagay",
+    "file": "tolagay_animated.glb",
+    "triangles": 3804,
+    "joints": 16,
+    "height_m": 2.465,
+    "materials": 17,
+    "animations": {
+      "Idle": {
+        "seconds": 2.4,
+        "loop": true,
+        "samples": 73
+      },
+      "Trapped": {
+        "seconds": 2.0,
+        "loop": true,
+        "samples": 61
+      },
+      "Freed": {
+        "seconds": 1.75,
+        "loop": false,
+        "samples": 54
+      },
+      "LiftRock": {
+        "seconds": 2.2,
+        "loop": false,
+        "samples": 67
+      },
+      "Walk": {
+        "seconds": 1.43,
+        "loop": true,
+        "samples": 44,
+        "suggested_speed_m_s": 0.458
+      },
+      "CarryRock": {
+        "seconds": 1.7,
+        "loop": true,
+        "samples": 52,
+        "suggested_speed_m_s": 0.385
+      },
+      "Smash": {
+        "seconds": 1.65,
+        "loop": false,
+        "samples": 51
+      },
+      "Push": {
+        "seconds": 1.6,
+        "loop": false,
+        "samples": 49
+      },
+      "Guard": {
+        "seconds": 1.6,
+        "loop": true,
+        "samples": 49
+      },
+      "Thank": {
+        "seconds": 1.5,
+        "loop": false,
+        "samples": 46
+      },
+      "Follow": {
+        "seconds": 1.502,
+        "loop": true,
+        "samples": 47,
+        "suggested_speed_m_s": 0.436
+      }
+    },
+    "bytes": 771648,
+    "display_name": "Толағай",
+    "forward_axis": "-Z",
+    "up_axis": "+Y",
+    "in_place": true
+  },
+  {
+    "name": "aldar_kose",
+    "file": "aldar_kose_animated.glb",
+    "triangles": 2956,
+    "joints": 16,
+    "height_m": 1.914,
+    "materials": 12,
+    "animations": {
+      "Idle": {
+        "seconds": 2.4,
+        "loop": true,
+        "samples": 73
+      },
+      "Talk": {
+        "seconds": 1.35,
+        "loop": true,
+        "samples": 42
+      },
+      "Laugh": {
+        "seconds": 1.3,
+        "loop": false,
+        "samples": 40
+      },
+      "Walk": {
+        "seconds": 1.12,
+        "loop": true,
+        "samples": 35,
+        "suggested_speed_m_s": 0.454
+      },
+      "Bargain": {
+        "seconds": 2.0,
+        "loop": false,
+        "samples": 61
+      },
+      "Trick": {
+        "seconds": 1.55,
+        "loop": false,
+        "samples": 48
+      },
+      "Surprised": {
+        "seconds": 1.25,
+        "loop": false,
+        "samples": 39
+      },
+      "Shrug": {
+        "seconds": 1.4,
+        "loop": false,
+        "samples": 43
+      },
+      "Bow": {
+        "seconds": 1.35,
+        "loop": false,
+        "samples": 42
+      },
+      "Deal": {
+        "seconds": 1.5,
+        "loop": false,
+        "samples": 46
+      }
+    },
+    "bytes": 607180,
+    "display_name": "Алдар Көсе",
+    "forward_axis": "-Z",
+    "up_axis": "+Y",
+    "in_place": true
+  },
+  {
+    "name": "bai",
+    "file": "bai_animated.glb",
+    "triangles": 3212,
+    "joints": 16,
+    "height_m": 1.907,
+    "materials": 13,
+    "animations": {
+      "Idle": {
+        "seconds": 2.4,
+        "loop": true,
+        "samples": 73
+      },
+      "Talk": {
+        "seconds": 1.35,
+        "loop": true,
+        "samples": 42
+      },
+      "Angry": {
+        "seconds": 1.5,
+        "loop": false,
+        "samples": 46
+      },
+      "Walk": {
+        "seconds": 1.35,
+        "loop": true,
+        "samples": 42,
+        "suggested_speed_m_s": 0.375
+      },
+      "Bargain": {
+        "seconds": 2.0,
+        "loop": false,
+        "samples": 61
+      },
+      "CountCoins": {
+        "seconds": 2.3,
+        "loop": false,
+        "samples": 70
+      },
+      "Greedy": {
+        "seconds": 1.6,
+        "loop": false,
+        "samples": 49
+      },
+      "Surprised": {
+        "seconds": 1.3,
+        "loop": false,
+        "samples": 40
+      },
+      "Refuse": {
+        "seconds": 1.3,
+        "loop": false,
+        "samples": 40
+      },
+      "Deal": {
+        "seconds": 1.55,
+        "loop": false,
+        "samples": 48
+      }
+    },
+    "bytes": 656412,
+    "display_name": "Бай",
+    "forward_axis": "-Z",
+    "up_axis": "+Y",
+    "in_place": true
+  }
+]

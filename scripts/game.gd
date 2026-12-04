@@ -1,0 +1,526 @@
+extends Node
+## Global state: save data, player stats, language strings.
+
+const RANKS := ["E", "D", "C", "B", "A", "S", "S+"]
+const RANK_COL := [Color(.66, .7, .75), Color(.37, .83, .42), Color(.25, .66, 1), Color(.69, .42, 1), Color(1, .65, .25), Color(1, .3, .36), Color(1, .85, .3)]
+const RANK_MULT := [1.0, 2.2, 4.2, 7.5, 13.0, 22.0, 36.0]
+const REC_LVL := [1, 7, 14, 22, 31, 42, 55]
+const RANK_BOSS := ["Zhalmora", "Tepekron", "Zhezaria", "Morvessa", "Azhdrak", "Kharvos", "Erlikor"]
+const PLAYABLE_RANKS := 7
+const LANGS := ["kk", "ru", "en"]
+const Heroes = preload("res://scripts/heroes.gd")
+
+var save_path := "user://save.json"
+var data := {}
+var font: FontFile
+var test_role := ""
+
+func _ready() -> void:
+	var args := OS.get_cmdline_user_args()
+	for a in args:
+		if a.begins_with("--test-"):
+			test_role = a.substr(7)
+			save_path = "user://save_test_%s.json" % test_role
+	font = load("res://fonts/arialbd.ttf")  # imported resource: works in editor and in exported .pck
+	migrate_story_save()
+	load_save()
+
+func migrate_story_save() -> void:
+	if test_role != "" or FileAccess.file_exists(save_path):
+		return
+	var current := ProjectSettings.globalize_path("user://")
+	var old_path := current.path_join("../Godot/app_userdata/Qara Qaqpa/save.json").simplify_path()
+	if not FileAccess.file_exists(old_path):
+		return
+	var legacy = JSON.parse_string(FileAccess.get_file_as_string(old_path))
+	if not legacy is Dictionary:
+		return
+	data = defaults()
+	for key in ["lang", "sound", "chapter", "freed", "items"]:
+		if legacy.has(key):
+			data[key] = legacy[key]
+	save()
+
+
+# ------------------------------------------------------------ save
+func defaults() -> Dictionary:
+	return {"nick": "", "lang": 0, "lvl": 1, "xp": 0, "pts": 0, "str": 5, "agi": 5, "vit": 5, "int": 5,
+		"unl": 0, "chapter": 0, "freed": [], "items": [], "route_loot": [], "pot": 3, "kills": 0, "hero": "kael", "owned": {"kael": 1}, "chests": [1], "pity": 0, "gold": 0, "sound": true, "qdate": "", "qkills": 0, "qdone": false}
+
+func load_save() -> void:
+	data = defaults()
+	if FileAccess.file_exists(save_path):
+		var f := FileAccess.open(save_path, FileAccess.READ)
+		var parsed = JSON.parse_string(f.get_as_text())
+		if parsed is Dictionary:
+			for k in parsed:
+				data[k] = parsed[k]
+	for k in ["lang", "lvl", "xp", "pts", "str", "agi", "vit", "int", "unl", "chapter", "pot", "kills", "pity", "gold"]:
+		data[k] = int(data[k])
+	var freed: Array = []
+	if data.freed is Array:
+		for id in data.freed: freed.append(str(id))
+	data.freed = freed
+	var items: Array = []
+	if data.items is Array:
+		for id in data.items: items.append(str(id))
+	data.items = items
+	if not data.route_loot is Array:
+		data.route_loot = []
+	var owned := {}
+	for k in data.owned: owned[k] = int(data.owned[k])
+	data.owned = owned
+	var ch: Array = []
+	for c in data.chests: ch.append(int(c))
+	data.chests = ch
+	if not Heroes.H.has(data.hero) or not owned.has(data.hero): data.hero = "kael"
+	data.qkills = int(data.qkills)
+	var today := Time.get_date_string_from_system()
+	if data.qdate != today:
+		data.qdate = today
+		data.qkills = 0
+		data.qdone = false
+
+func save() -> void:
+	var f := FileAccess.open(save_path, FileAccess.WRITE)
+	f.store_string(JSON.stringify(data))
+
+# ------------------------------------------------------------ stats
+func xp_need(l: int) -> int: return int(40.0 * pow(l, 1.55))
+func hdef(id: String = "") -> Dictionary: return Heroes.H[data.hero if id == "" else id]
+func stars(id: String = "") -> int: return data.owned.get(data.hero if id == "" else id, 1)
+func hmult() -> float: return Heroes.RARITY_MULT[hdef().rar] * (1.0 + .1 * (stars() - 1))
+func max_hp() -> float: return (100.0 + data.vit * 18) * hdef().hp * hmult()
+func power(s: String) -> float:
+	var b := 0.0
+	match s:
+		"str": b = 10.0 + data.str * 3
+		"agi": b = 10.0 + data.agi * 3
+		"int": b = 18.0 + data.int * 5
+		_: b = 14.0 + data.str * 2 + data.int * 2.5
+	return b * hdef().dmg * hmult()
+
+## opens the first stored chest -> {"hero", "rank", "new", "stars"}
+func open_chest() -> Dictionary:
+	if data.chests.is_empty(): return {}
+	var rank: int = data.chests.pop_front()
+	var odds: Array = Heroes.CHEST_ODDS[rank]
+	var roll := randi() % 100
+	var acc := 0
+	var rar := 0
+	for i in 5:
+		acc += odds[i]
+		if roll < acc:
+			rar = i
+			break
+	data.pity += 1
+	if data.pity >= Heroes.PITY and rar < 2: rar = 2
+	if rar >= 2: data.pity = 0
+	var pool: Array = []
+	for id in Heroes.ORDER:
+		if Heroes.H[id].rar == rar: pool.append(id)
+	var hid: String = pool[randi() % pool.size()]
+	var is_new: bool = not data.owned.has(hid)
+	if is_new: data.owned[hid] = 1
+	else: data.owned[hid] = mini(5, data.owned[hid] + 1)
+	save()
+	return {"hero": hid, "rank": rank, "new": is_new, "stars": data.owned[hid]}
+
+func hname(key_arr: Array) -> String: return key_arr[data.lang]
+
+const DAILY_GOAL := 60
+func daily_kill(main) -> void:
+	if data.qdone: return
+	data.qkills += 1
+	if data.qkills >= DAILY_GOAL:
+		data.qdone = true
+		data.pts += 10
+		data.gold += 300
+		main.sys(T("daily_done"), "gold")
+		Sfx.play("levelup")
+
+const POT_PRICE := 40
+func chest_price(r: int) -> int: return int(300 * pow(r + 1, 1.6))
+func buy(price: int) -> bool:
+	if data.gold < price: return false
+	data.gold -= price
+	save()
+	return true
+
+const REGIONS := [["Тұманды қорым", "Туманное кладбище", "Misty Graveyard"], ["Тас шатқал", "Каменное ущелье", "Stone Canyon"],
+	["Улы батпақ", "Ядовитое болото", "Poison Swamp"], ["Қараорман", "Тёмный лес", "Dark Forest"], ["Отты тау", "Огненная гора", "Fire Mountain"],
+	["Мұзды шың", "Ледяной пик", "Frozen Peak"], ["Жер асты әлемі", "Подземный мир", "Underworld"]]
+func max_mp() -> float: return 50.0 + data.int * 8
+func melee_d() -> float: return 10.0 + data.str * 3
+func spear_d() -> float: return 18.0 + data.int * 5
+func whirl_d() -> float: return 14.0 + data.str * 2 + data.int * 2.5
+func speed() -> float: return minf(11.5, (6.2 + data.agi * 0.09) * hdef().spd)
+func atk_cd() -> float: return maxf(0.18, 0.45 - data.agi * 0.006)
+func crit_c() -> float: return minf(0.5, 0.05 + data.agi * 0.008)
+func mp_reg() -> float: return 2.5 + data.int * 0.35
+
+## returns number of levels gained
+func add_xp(v: float) -> int:
+	data.xp += int(round(v))
+	var ups := 0
+	while data.xp >= xp_need(data.lvl):
+		data.xp -= xp_need(data.lvl)
+		data.lvl += 1
+		data.pts += 5
+		ups += 1
+	save()
+	return ups
+
+func add_stat(k: String, n: int) -> void:
+	n = mini(n, data.pts)
+	if n <= 0: return
+	data[k] += n
+	data.pts -= n
+	save()
+
+# ------------------------------------------------------------ language
+func T(key: String, args := []) -> String:
+	if not STR.has(key): return key
+	var s: String = STR[key][data.lang]
+	if args.size() > 0: s = s % args
+	return s
+
+const STR := {
+	"bandages": ["V · Таңғыш ×%d","V · Перевязка ×%d","V · Bandage ×%d"],
+	"atlas_legend": ["Көгілдір — сен    •    Қызыл — тетік    •    Қоңыр — шайқас алаңы","Бирюза — герой    •    Охра — механизм    •    Медь — зал босса","Teal · Hero      Ochre · Mechanism      Copper · Boss hall"],
+	"summon_zhelayak": ["1 · Желаяқ: төрт секунд желмен жүгір","1 · Желаяқ ускоряет бег на 4 секунды","1 · Zhelayak grants four seconds of speed"],
+	"summon_koltausar": ["2 · Көлтаусар: айналаға толқын жібер","2 · Көлтаусар бьёт волной по врагам рядом","2 · Koltausar sends a wave through nearby enemies"],
+	"summon_sakkulak": ["3 · Саққұлақ: келесі соққыны сез","3 · Саққұлақ предупреждает героя и отражает следующий удар","3 · Sakkulak wards the next hit"],
+	"summon_tolagay": ["4 · Толағай: жауды соқ","4 · Толағай обрушивает удар на ближайшего врага","4 · Tolagay smashes the nearest foe"],
+	"shadow_guard": ["Бір дәлізді көлеңкелерден тазарт.","Очисти от теней любой из двух боковых коридоров.","Clear the shades from either side gallery."],
+	"aldar_name": ["Алдар Көсе","Алдар Көсе","Aldar Kose"],
+	"camp_offer": ["Таңғыш — 12 алтын. B — сатып алу.","Перевязь стоит 12 монет. Купить — B.","A bandage costs 12 gold. Press B to buy."],
+	"camp_full": ["Сөмкең толы.","В сумке уже две перевязи.","Your pouch already holds two bandages."],
+	"camp_poor": ["Алтын жетпейді.","На перевязь нужно 12 монет.","You need 12 gold for a bandage."],
+	"shade_nest": ["Инкубатор · Q","Инкубатор · Q","Incubator · Q"],
+	"draft_sign": ["Флюгер","Флюгер","Wind vane"],
+	"camp_title": ["Алдар · таңғыш 12 алтын","Алдар · перевязь за 12 монет","Aldar · bandage for 12 gold"],
+	"camp_sale": ["Таңғыш сөмкеңде.","Держи перевязь, положи в сумку.","A fresh bandage for your pouch."],
+	"camp_mine": ["Вагон мысқа толды. Рельстің батыс шетінде ескі қойма бар.","Мы загрузили последнюю вагонетку. Бригадир прятал припасы за западной штольней.","The last cart is loaded. Our foreman kept supplies beyond the west drift."],
+	"camp_lake": ["Сол жақ арнаның арғы жағында дәрі бар.","Слышишь плеск за левой стеной? Там старая пристань. Я оставил перевязку под навесом.","Hear the water beyond the left bank? I left a dressing on the old landing."],
+	"camp_shadow": ["Инкубатор әлі жылы. Батыс қабырғаны солтүстіктен айналып өтсең, қорымды табасың.","Инкубатор всё ещё тёплый. Кто-то выводит здесь теней. Обойди западную кладку с севера — я спрятал там припасы.","The incubator is still warm. Someone is hatching shades here. I hid supplies beyond the north end of the west wall."],
+	"camp_prison": ["Тұтқындарға шығыста азық жасырдық.","Я носил еду пленным через восточную галерею. Под лестницей ещё есть перевязка.","I brought food to the prisoners through the east gallery. There is a dressing under the stairs."],
+	"camp_surface": ["Жаралыларды жоғарғы қақпаға алып барамыз.","Мы уводим раненых к перевалу. Зажги огни, и мы увидим дорогу. Зови нас в бою.","We are taking the wounded to the pass. Light the beacons to guide us. Call us when you need us."],
+	"boss_name_konayak": ["Көнаяқ","Көнаяқ","Konayak"],
+	"boss_name_kok_buka": ["Көк бұқа","Көк бұқа","Kok Buka"],
+	"boss_name_su_perisi": ["Су перісі","Су перісі","Su Perisi"],
+	"boss_name_kuldirgish": ["Күлдіргіш","Күлдіргіш","Kuldirgish"],
+	"boss_name_albasty": ["Албасты","Албасты","Albasty"],
+	"boss_name_duley_zhyn": ["Дүлей жын","Дүлей жын","Duley Zhyn"],
+	"boss_hint_konayak": ["Көнаяқты тікенге азғыр. Құйрық соққысынан кейін шабуылда.","Заведи Көнаяқа на выдвинутые шипы. Атакуй, пока он оглушён.","Lure Konayak onto the raised spikes. Attack while it is staggered."],
+	"boss_hint_kok_buka": ["Вагонетканың артына жасырын. Көк бұқа екпінмен соғылып, әлсірейді.","Заманивай Көк бұқаны на вагонетку. После столкновения бей.","Bait Kok Buka into a mine cart. Strike after the collision."],
+	"boss_hint_su_perisi": ["Қалқанды түсіру үшін су тетіктерін аш (F) · %d/2","Открой оба затвора (F), чтобы снять водяной щит · %d/2","Open both sluices (F) to drain the water shield · %d/2"],
+	"boss_tide_again": ["Су қайта көтерілді. Екі тетікті аш (F) · %d/2","Вода вернулась. Снова открой оба затвора (F) · %d/2","The tide is back. Open both sluices again (F) · %d/2"],
+	"boss_hint_kuldirgish": ["Көлеңке көшірмелері туған кезде тастың жанында F бас.","Когда появятся двойники, подойди к камню эха и нажми F.","When echoes appear, press F at a resonance stone."],
+	"boss_hint_albasty": ["Шынжыр бекітпелерін ауыр соққымен бұз (Q) · %d/2","Разбей оба крепления цепей тяжёлым ударом (Q) · %d/2","Break both chain anchors with heavy attacks (Q) · %d/2"],
+	"boss_hint_duley_zhyn": ["От толқынынан домалап өт. Рикошет отты иесіне қайтарады.","Перекатись навстречу огненной волне. Рикошет вернёт пламя Дүлей жыну.","Roll into a fire wave. The ricochet sends the flames back at Duley Zhyn."],
+	"boss_echo_now": ["Көшірмелер қорғап тұр. Жаңғырық тасы · F.","Двойники прикрывают босса. Камень эха · F.","Echoes protect the boss. Resonance stone · F."],
+	"boss_open": ["Осал · %.1f с","Уязвим · %.1f с","Exposed · %.1f s"],
+	"boss_breakthrough": ["Қалқан бұзылды. Шабуылда.","Защита снята. Атакуй.","Defences down. Attack."],
+	"boss_final_ward": ["Қалқан · алау %d/3 немесе рикошет %d/2","Щит · огни %d/3 или рикошеты %d/2","Ward · Beacons %d/3 or ricochets %d/2"],
+	"boss_spikes": ["Тікендер","Шипы","Spikes"],
+	"boss_final_rage": ["Екінші кезең. Дүлей жынның шабуылы жиіледі.","Вторая фаза. Дүлей жын атакует чаще.","Phase two. Duley Zhyn attacks faster."],
+	"boss_buffer": ["Таранға арналған вагонетка","Вагонетка","Charge stop"],
+	"boss_sluice": ["Су тетігі · F","Затвор · F","Sluice · F"],
+	"boss_resonator": ["Жаңғырық · F","Камень эха · F","Resonance stone · F"],
+	"boss_anchor": ["Шынжыр бекітпесі · Q","Крепление цепи · Q","Chain anchor · Q"],
+	"boss_beacon": ["Алау · F","Огонь · F","Beacon · F"],
+	"chapter_guide_mine": ["Флюгер батысқа бұрылды. Ауа жүк түсіретін жақтан келеді. Күзетті жеңіп, вагонетканы жібер.","Глянь на флюгер. Из западной штольни тянет воздухом — там ещё есть выход. Отбей у стражи вагонетку и пусти её по рельсам.","Look at the vane. That draft means the west shaft still has an exit. Take the cart back from the guards and send it down the track."],
+	"chapter_guide_lake": ["Көлдің екі жағында су қақпасының тетіктері тұр. Екеуін де ашсаң, су қайтып, ортадағы көпір ашылады.","На двух островках стоят затворы. Освободи обе площадки и открой оба затвора: вода уйдёт, и появится мост.","There are sluices on both islands. Clear both platforms and open both sluices to drain the water and reveal a bridge."],
+	"chapter_guide_shadow": ["Шифр шешу үшін үш қоңыраудың таңбасын оқыдым. Қоңыраушының алгоритмі — алтын, көк, қызыл. Бір бүйір дәлізді де тазарт.","Дешифровка почти закончена. Тут три знака звонаря. Его алгоритм прост: ударь в золото, потом в синий камень, последним — в красный. Расчисти хотя бы одну галерею, и откроется спуск.","It took all night to decode the bell keeper’s marks. His algorithm goes gold, blue, then red. Clear either side gallery to open the descent."],
+	"chapter_guide_prison": ["Екі қапаста тұтқындар бар. Әр блоктың күзетін жеңіп, F бас. Төменгі қақпа екеуі де босағанда ашылады.","В двух блоках есть пленники. Победи охрану каждого блока и нажми F у клетки. Спуск откроется, когда оба будут свободны.","Two prisoners are held in separate blocks. Clear each guard post and press F at the cage. Free both to open the way down."],
+	"chapter_guide_surface": ["Үш от жақ. Соңғы от жанғанда, құрбандық орнында екі лектегі жау шығады.","Зажги три огня. После последнего у солнечного алтаря появятся две волны врагов.","Light three beacons. After the last one, two waves appear at the Sun altar."],
+	"chapter_goal_mine": ["Тиеу орнындағы күзетті жең. Вагонетка сол жерде.","Победи охрану погрузочной площадки. Там стоит вагонетка.","Clear the loading platform to reach the mine cart."],
+	"chapter_goal_lake": ["Аралдардағы тетіктер · %d / %d","Открой затворы на двух островках · %d / %d","Open sluices on the two islands · %d / %d"],
+	"chapter_goal_shadow": ["Алтын → көк → қызыл · %d / %d","Золотое → синее → красное · %d / %d","Gold → blue → red · %d / %d"],
+	"chapter_goal_prison": ["Тұтқындарды босат · %d / %d","Освободи пленников в двух блоках · %d / %d","Free the prisoners in both blocks · %d / %d"],
+	"chapter_goal_surface": ["Үш от жақ · %d / %d","Зажги огни в трёх секторах · %d / %d","Light the three beacons · %d / %d"],
+	"chapter_descend": ["Төменгі жол ашық.","Спуск открыт. Иди к нижней решётке.","The descent is open. Reach the lower gate."],
+	"chapter_cart": ["Вагонетка · F","Вагонетка · F","Mine cart · F"],
+	"chapter_cart_ready": ["Вагонетканы жіберу үшін F бас.","Погрузочная очищена. Запусти вагонетку клавишей F.","The platform is clear. Press F at the mine cart."],
+	"chapter_cart_moving": ["Вагонетка батысқа бет алды.","Вагонетка едет в западную шахту.","The mine cart is rolling west."],
+	"chapter_sluice": ["Су тетігі %d · F","Затвор %d · F","Sluice %d · F"],
+	"chapter_echo_0": ["Алтын жаңғырық · F","Золотое эхо · F","Gold echo · F"],
+	"chapter_echo_1": ["Көк жаңғырық · F","Синее эхо · F","Blue echo · F"],
+	"chapter_echo_2": ["Қызыл жаңғырық · F","Красное эхо · F","Red echo · F"],
+	"chapter_echo_wrong": ["Жаңғырық өшті. Реті: алтын, көк, қызыл.","Эхо сбросилось. Порядок: золотое, синее, красное.","The echoes reset. Order: gold, blue, red."],
+	"chapter_cell": ["Қапас %d · F","Клетка %d · F","Cell %d · F"],
+	"chapter_beacon": ["От %d · F","Огонь %d · F","Beacon %d · F"],
+	"chapter_wave": ["Лек %d / 2 · Жау %d","Волна %d / 2 · Врагов %d","Wave %d / 2 · Enemies %d"],
+	"chapter_map_path": ["Жол ашық","Спуск открыт","Descent open"],
+	"chapter_map_goal": ["● Мақсат","● Цель","● Objective"],
+	"fork_note_cave": ["Таста Көнаяқтың ескі белгісі бар. Солтүстікте оның ұясы жатыр.","На камне древний знак Көнаяқа. За нижним спуском его логово.","Konayak’s old mark is cut into the stone. Its lair lies below."],
+	"fork_note_mine": ["Кеншілер Көк бұқаның екпінінен қорғану үшін қабырғаға қуыс ойған.","Рудокопы пережидали таран Көк бұқаның в нишах у стен.","Miners cut niches into the walls to shelter from Kok Buka’s charges."],
+	"fork_note_lake": ["Су перісінің оғынан ашық жерде жалтару оңайырақ.","От снаряда Су перісі проще уклониться на свободном участке.","Su Perisi’s bolts are easier to dodge on clear ground."],
+	"fork_note_shadow": ["Көлеңкеде алтын, көк, қызыл таңбалар көрінеді.","В полумраке проступают знаки: золотой, синий, красный.","Three marks emerge in the gloom: gold, blue, red."],
+	"fork_note_prison": ["Тереңдегі тұтқынның кінәсіз екенін жер астындағы куә біледі.","Кто-то в подземелье может подтвердить, что пленник невиновен.","A witness below can prove that the prisoner is innocent."],
+	"fork_note_surface": ["Күн қақпасы төрт батыр біріккенде ашылады.","На вратах высечены четыре батыра. На рассвете они встанут рядом.","Four batyrs are carved into the gate. At dawn they will stand together."],
+	"fork_shadow_crossing": ["Мөрді жаққанда тор ашылады","Печать откроет переход","A seal opens the crossing"],
+	"guide_kua": ["Куә","Куә","Kua"],
+	"guide_zhelayak": ["Желаяқ","Желаяқ","Zhelayak"],
+	"guide_koltausar": ["Көлтаусар","Көлтаусар","Koltausar"],
+	"guide_sakkulak": ["Саққұлақ","Саққұлақ","Sakkulak"],
+	"guide_tolagay": ["Толағай","Толағай","Tolagay"],
+	"fork_map": ["Дәліздер картасы","Карта переходов","Vault map"],
+	"fork_map_seals": ["Мөрлер · %s","Печати · %s","Seals · %s"],
+	"fork_guide": ["Кеңес алу үшін жолсерікке жақындап, F бас.","Подойди к проводнику и нажми F, чтобы узнать дорогу.","Approach the guide and press F to ask for directions."],
+	"fork_guide_line": ["Екі жол төменгі қақпаға апарады. Сол жақта шипалы алтарь, оң жақта тікен мен сандық бар. Күзетшілерді жеңіп, бір мөрді іске қос. Екі мөр құпия қойманы ашады.","Оба пути ведут к нижним вратам. Слева лечебный алтарь, справа шипы и сундук. Одной печати хватит для спуска. Если зажечь обе, откроется тайник.","Both paths reach the lower gate. Left: a healing altar. Right: spikes and a chest. One seal opens the descent. Lighting both also opens the hidden vault."],
+	"fork_left": ["Батыс · Алтарь","Запад · Алтарь","West · Altar"],
+	"fork_right": ["Шығыс · Қақпан","Восток · Ловушки","East · Traps"],
+	"fork_vault": ["Қойма · екі мөр","Тайник · две печати","Vault · Two seals"],
+	"fork_seal": ["Мөр · F","Печать · F","Seal · F"],
+	"fork_trap_switch": ["Қақпанды өшіру · F","Выключить шипы · F","Disable spikes · F"],
+	"fork_shrine": ["Ем алу · F","Лечебный алтарь · F","Healing altar · F"],
+	"fork_choice": ["Батыс не шығыс жолын таңда. Төмен түсуге бір мөр жеткілікті.","Выбери западный или восточный путь. Для спуска нужна одна печать.","Choose the west or east path. One seal opens the descent."],
+	"fork_patrol": ["Мөрді күзететін жаулар · %d","Враги у печати · %d","Enemies guarding the seal · %d"],
+	"fork_activate": ["Күзет жеңілді. Мөрге жақындап, F бас.","Стража повержена. Подойди к печати и нажми F.","Patrol defeated. Approach the seal and press F."],
+	"fork_return": ["Төменгі қақпа ашылды. Осы жерден басқа жолға да өте аласың.","Нижние врата открыты. Можно спуститься или перейти на соседнюю ветку.","The lower gate is open. Descend or cross over to the other wing."],
+	"fork_vault_open": ["Екі мөр жанды. Шығыстағы құпия қойма ашылды.","Обе печати зажжены. Открылась сокровищница на востоке.","Both seals are lit. The eastern vault is open."],
+	"fork_boss_call": ["Демалып, залды аш · F","Восстановиться и открыть зал · F","Restore and open the hall · F"],
+	"fork_boss_ready": ["Тордың жанында F бас. Шайқас алдында денсаулық пен мана толады.","Нажми F у решётки. Здоровье и мана восстановятся перед боем.","Press F at the portcullis to restore health and mana before the boss."],
+	"fork_enter": ["Қақпа ашылып жатыр. Залға кір.","Решётка поднялась. Войди в зал.","The portcullis is rising. Enter the hall."],
+	"intro_falling": ["Ер Төстік! Төменде тас бар. Қонатын жерге қара!","Ер Төстік! Внизу камни. Смотри, куда приземляешься!","Er Tostik! Rocks below. Watch where you land!"],
+	"intro_marmot": ["Саршұнақ","Саршұнақ","Ground squirrel"],
+	"mana_stat": ["Қуат · %d / %d","Мана · %d / %d","Mana · %d / %d"],
+	"hud_roll": ["Space · Жалтару %s","Space · Перекат %s","Space · Roll %s"],
+	"hud_heavy": ["Q · Соққы %s","Q · Удар %s","Q · Strike %s"],
+	"hud_magic": ["ПКМ · Сиқыр %s","ПКМ · Магия %s","RMB · Magic %s"],
+	"hud_ready": ["дайын","готово","ready"],
+	"hud_low_mana": ["қуат аз","мало маны","low mana"],
+	"floor_progress": ["%d / 3 қабат","Этаж %d / 3","Floor %d / 3"],
+	"route_guard": ["Күзетші · %d / %d. Төменгі қақпаны босат.","Страж · %d / %d. Победи его, чтобы открыть спуск.","Guardian · %d / %d. Defeat it to open the descent."],
+	"route_locked": ["Алдағы торды ашу үшін оң жақтағы тетіктің жанында F пернесін бас.","Решётка впереди закрыта. Нажми F у рычага справа.","The portcullis ahead is closed. Press F at the lever on the right."],
+	"route_open": ["Тор көтерілді. Келесі залға қарай жүр.","Решётка поднята. Иди в следующий зал.","The portcullis is raised. Follow the passage to the next hall."],
+	"combat_critical_damage": ["СЫН %d", "КРИТ %d", "CRIT %d"],
+	"combat_crit_ready": ["Сын соққысы дайын · ×2", "Крит готов · ×2", "Crit ready · ×2"],
+	"combat_crit_meter": ["Сын соққысы · %s", "Крит · %s", "Crit · %s"],
+	"campaign_subtitle": ["Жер асты әлемі","Подземный мир","The Underworld"],
+	"campaign_start": ["Сапарды бастау","Начать путешествие","Begin the journey"],
+	"campaign_continue": ["Сапарды жалғастыру","Продолжить путешествие","Continue the journey"],
+	"campaign_chapters": ["Ашылған тараулар","Открытые главы","Unlocked chapters"],
+	"campaign_exit": ["Шығу","Выйти","Quit"],
+	"campaign_victory": ["Жер бетіне оралдың","Ты вернулся на поверхность","You returned to the surface"],
+	"campaign_completed": ["Батырлар азат. Дүлей жын жеңілді.","Батыры освобождены. Дүлей жын повержен.","The batyrs are free. Duley Zhyn has fallen."],
+	"route_lever": ["Тетік · F","Рычаг · F","Lever · F"],
+	"route_chest": ["Жасырын сандық · F","Тайник · F","Cache · F"],
+	"dark_cave_title": ["2-тарау · Қараңғы үңгір", "Глава 2 · Тёмная пещера", "Chapter 2 · Dark Cave"],
+	"dark_cave_entry": ["Дәлізбен алға жүр. Көнаяқ залды күзетіп тұр.", "Иди по коридору. Зал охраняет Көнаяқ.", "Follow the corridor. Konayak guards the hall."],
+	"dark_cave_combat": ["Көнаяқ · %d / %d\nСол жақ батырма — соққы, Q — ауыр соққы, бос орын — жалтару.", "Көнаяқ · %d / %d\nЛКМ — удар, Q — тяжёлый удар, пробел — перекат.", "Konayak · %d / %d\nLMB to swing, Q for a heavy attack, Space to dodge."],
+
+	"dark_cave_exit": ["Шаңыраққа кіріп, F пернесін бас.", "Войди в портал шаңырақ и нажми F.", "Step into the Shanyrak portal and press F."],
+	"dark_cave_cage": ["Залдың сол жағындағы торға жақындап, тұтқынды F пернесімен босат.", "Подойди к клетке в левой части зала и освободи пленника клавишей F.", "Approach the cage on the left and press F to free the prisoner."],
+	"dark_cave_lever": ["Торды көтеру үшін залдың оң жағындағы тетіктің қасында F пернесін бас.", "Нажми F у рычага в правой части зала, чтобы поднять решётку.", "Press F at the lever on the right to lift the portcullis."],
+	"dark_cave_opening": ["Көнаяқ жеңілді. Тас есік ашылып жатыр.", "Көнаяқ повержен. Каменные двери открываются.", "Konayak is defeated. The stone doors are opening."],
+	"zhelayak_title": ["3-тарау · Желаяқтың тұтқыны", "Глава 3 · Пленник Желаяқ", "Chapter 3 · Zhelayak's Prison"],
+	"zhelayak_entry": ["Флюгер солтүстікті көрсетеді — Желаяқ сол жақта қамалған. Залға кір.", "Флюгер указывает на север — там в клетке Желаяқ. Войди в зал.", "The wind vane points north — Zhelayak is caged there. Enter the hall."],
+	"zhelayak_combat": ["Көк бұқа · %d / %d\nОл екпінмен шабады — шеттен жалтар, сосын соқ.", "Көк бұқа · %d / %d\nОн бросается в рывок — уходи в сторону, потом бей.", "Kok Buka · %d / %d\nIt charges — roll aside, then strike."],
+	"zhelayak_cage": ["Қақпа ашылды. Торға жетіп, Желаяқты босату үшін F пернесін бас.", "Ворота открыты. Подойди к клетке и нажми F, чтобы освободить Желаяқа.", "The gate is open. Reach the cage and press F to free Zhelayak."],
+	"zhelayak_freed": ["Желаяқ босатылды! Батырлар бірлігі: жылдамдық +20%.\nF — жолды жалғастыру.", "Желаяқ свободен! Единство батыров: скорость +20%.\nF — продолжить путь.", "Zhelayak is free! Unity of Batyrs: speed +20%.\nF to continue."],
+	"koltausar_title": ["4-тарау · Көлтаусар мекені", "Глава 4 · Обитель Көлтаусара", "Chapter 4 · Koltausar's Lake"],
+	"koltausar_entry": ["Терең су аяқты байлайды — бос орынмен секіріп өт. Залда Су перісі күтіп тұр.", "Глубокая вода замедляет — проскочи её перекатом. В зале ждёт Су перісі.", "Deep water slows you — roll through it. Su Perisi waits in the hall."],
+	"koltausar_combat": ["Су перісі · %d / %d\nСу оғынан жалтар, жақындап соқ.", "Су перісі · %d / %d\nУворачивайся от водяных снарядов, сближайся и бей.", "Su Perisi · %d / %d\nDodge the water bolts, close in and strike."],
+	"koltausar_cage": ["Қақпа ашылды. Торға жетіп, Көлтаусарды босату үшін F пернесін бас.", "Ворота открыты. Подойди к клетке и нажми F, чтобы освободить Көлтаусара.", "The gate is open. Reach the cage and press F to free Koltausar."],
+	"koltausar_freed": ["Көлтаусар босатылды! Батырлар бірлігі: әр 6 секунд сайын айналаға су толқыны соғады.\nF — жолды жалғастыру.", "Көлтаусар свободен! Единство батыров: каждые 6 секунд вокруг тебя бьёт водяная волна.\nF — продолжить путь.", "Koltausar is free! Unity of Batyrs: a water wave strikes around you every 6 seconds.\nF to continue."],
+	"sakkulak_title": ["5-тарау · Саққұлақ құпиясы", "Глава 5 · Тайна Саққұлақа", "Chapter 5 · Sakkulak's Secret"],
+	"sakkulak_entry": ["Дәлізде тікенді тұзақтар бар — олар көтерілгенде перекатпен өт. Залдағы Инкубатордан көлеңке өсіп шығады.", "В коридоре шипы-ловушки — когда поднимаются, проходи перекатом. Из Инкубатора в зале выползает тень.", "Spike traps guard the corridor — roll through when they rise. A shadow grows in the hall's Incubator."],
+	"sakkulak_combat": ["Күлдіргіш · %d / %d\nАрбауына алданба: ол жоғалып, кенет шабады.", "Күлдіргіш · %d / %d\nНе поддавайся обману: он исчезает и бьёт внезапно.", "Kuldirgish · %d / %d\nDon't be fooled: it fades and strikes without warning."],
+	"sakkulak_runes": ["Дешифровка: қақпаны руна тастары құлыптап тұр. Саққұлақ сыбырлайды: «Алгоритм — алтын, көк, қызыл». Тасқа барып F бас. (%d / %d)", "Дешифровка: ворота запечатаны рунными камнями. Саққұлақ шепчет: «Алгоритм — золотой, синий, красный». Подойди к камню и нажми F. (%d / %d)", "Decoding: rune stones seal the gate. Sakkulak whispers: \"The algorithm — gold, blue, red.\" Walk to a stone and press F. (%d / %d)"],
+	"sakkulak_wrong": ["Руналар сөнді — рет қате. Алгоритм: алтын, көк, қызыл.", "Руны погасли — неверный порядок. Алгоритм: золотой, синий, красный.", "The runes went dark — wrong order. Algorithm: gold, blue, red."],
+	"sakkulak_cage": ["Руналар шешілді, қақпа ашылды. Торға жетіп, Саққұлақты босату үшін F пернесін бас.", "Руны расшифрованы, ворота открыты. Подойди к клетке и нажми F, чтобы освободить Саққұлақа.", "The runes are decoded and the gate is open. Reach the cage and press F to free Sakkulak."],
+	"sakkulak_freed": ["Саққұлақ босатылды! Батырлар бірлігі: ол әр шабуылды алдын ала естіп, ескертеді.\nF — жолды жалғастыру.", "Саққұлақ свободен! Единство батыров: он слышит каждую атаку заранее и предупреждает.\nF — продолжить путь.", "Sakkulak is free! Unity of Batyrs: he hears every attack coming and warns you.\nF to continue."],
+	"tolagay_title": ["6-тарау · Толағайдың түрмесі", "Глава 6 · Темница Толағая", "Chapter 6 · Tolagay's Prison"],
+	"tolagay_entry": ["Ежелгі түрме. Мөрлі тордың ар жағында Толағай отыр. Залды Албасты күзетеді.", "Древняя темница. За запечатанной клеткой — Толағай. Зал стережёт Албасты.", "An ancient prison. Tolagay sits behind the sealed cage. Albasty guards the hall."],
+	"tolagay_combat": ["Албасты · %d / %d\nЖерді соққанда шеңберден шық, қарғысынан жалтар.", "Албасты · %d / %d\nУходи из круга, когда он бьёт по земле, уклоняйся от проклятия.", "Albasty · %d / %d\nLeave the circle when it pounds the ground, dodge the curse."],
+	"tolagay_cage": ["Күзетші құлады. Түрме мөріне барып, Толағайды босату үшін F пернесін бас.", "Страж повержен. Подойди к печати темницы и нажми F, чтобы освободить Толағая.", "The guard has fallen. Reach the prison seal and press F to free Tolagay."],
+	"tolagay_talk_1": ["Толағай: Тауды көтеріп бара жатып, аяғымның астынан Саршұнақты көрдім. Бір қадам бұрылдым. Жер жарылып, тау мені басып қалды.","Толағай: Я нёс гору, когда увидел под ногами Саршұнақа. Шагнул в сторону. Земля треснула, и я оказался здесь, под горой.","Tolagay: I was carrying the mountain when I saw Sarshunaq at my feet. I stepped aside. The ground split and the mountain buried me."],
+	"tolagay_talk_2": ["Толағай: Дүлей жын мені тауды ауылға әдейі тастады деп айыптады. Саршұнақ — куәм. Оның сөзі менің алибиім.","Толағай: Дүлей жын сказал, будто я нарочно сбросил гору на аул. Но есть свидетель. Саршұнақ видел, куда я шагнул. Его слово — моё алиби.","Tolagay: Duley Zhyn says I dropped the mountain on the village on purpose. But I have a witness. Sarshunaq saw which way I stepped. His word is my alibi."],
+	"tolagay_talk_3": ["Толағай: Әкең де тұтқынды тастамаған. Сен соның мұрагерісің. Қиналсаң, шақыр.","Толағай: Твой отец тоже вернулся за мной, хотя ворота уже закрывались. Теперь я знаю, чей ты наследник. Позови — я приду.","Tolagay: Your father stopped to open cages too. Now I see whose heir you are. Call and I will come."],
+	"auction_title": ["Аукцион · Байдың базары", "Аукцион · Базар Бая", "Auction · The Bai's Bazaar"],
+	"auction_entry": ["Бай соңғы жәдігерлерді саудаға салды. F — сауда. Солтүстік есік — шығу.","Бай поднял медный рог над прилавком. Аукцион начался. Подойди к столу (F) или пройди к северной двери.","Bai lifts the copper horn. The auction begins. Approach the table (F) or leave through the north door."],
+	"auction_key": ["Алтын кілт сандықты ашты! +%d алтын.", "Золотой ключ открыл сундук! +%d золота.", "The Golden Key opened the chest! +%d gold."],
+	"auction_chest_locked": ["Сандық құлыптаулы. Оны Алтын кілт ашады — Байдан сұра.", "Сундук заперт. Его открывает Золотой ключ — спроси у Бая.", "The chest is locked. The Golden Key opens it — ask the Bai."],
+	"duley_title": ["7-тарау · Жер бетіне жол", "Глава 7 · Путь на поверхность", "Chapter 7 · The Road to the Surface"],
+	"duley_entry": ["Күн қақпасының алдында Дүлей жын тұр. Босатқан батырларың қасыңда. Залға кір.", "Перед Солнечными вратами стоит Дүлей жын. Освобождённые батыры рядом. Войди в зал.", "Duley Zhyn blocks the Sun Gate. The batyrs you freed stand with you. Enter the hall."],
+	"duley_combat": ["Дүлей жын · %d / %d\nОттан домалап өт (Space) — шабуыл рикошетпен өзіне қайтады.", "Дүлей жын · %d / %d\nПерекатись сквозь огонь (Space) — атака рикошетом вернётся к нему.", "Duley Zhyn · %d / %d\nRoll through the fire (Space) — the attack ricochets back at him."],
+	"duley_phase2": ["Дүлей жын құтырды! · %d / %d\nТолағай көмекке келді. Шабуылдар жиіледі — сақ бол!", "Дүлей жын в ярости! · %d / %d\nТолағай пришёл на помощь. Атаки чаще — будь осторожен!", "Duley Zhyn is enraged! · %d / %d\nTolagay comes to help. Attacks come faster — stay sharp!"],
+	"duley_ricochet": ["Рикошет!", "Рикошет!", "Ricochet!"],
+	"duley_victory": ["Жеңіс! Дүлей жын жеңілді, батырлар саған алғыс айтады.\nКүн қақпасына барып, F — жер бетіне шық.", "Победа! Дүлей жын повержен, батыры благодарят тебя.\nПодойди к Солнечным вратам и нажми F — выход на поверхность.", "Victory! Duley Zhyn has fallen and the batyrs thank you.\nReach the Sun Gate and press F to return to the surface."],
+	"tolagay_freed": ["Толағай босатылды! Батырлар бірлігі: E — Толағай соққысы (әр шайқаста бір рет, 4 зақым).\nF — жолды жалғастыру.", "Толағай свободен! Единство батыров: E — удар Толағая (раз за бой, 4 урона).\nF — продолжить путь.", "Tolagay is free! Unity of Batyrs: E — Tolagay's strike (once per fight, 4 damage).\nF to continue."],
+	"dark_cave_retry": ["F немесе R — шайқасты қайта бастау.", "F или R — повторить бой.", "F or R to retry the fight."],
+	"arena_title": ["Сынақ алаңы", "Боевая арена", "Combat arena"],
+	"arena_enemy": ["Қарсылас", "Противник", "Opponent"],
+	"arena_attack": ["Қарсылас тәсілі", "Приём противника", "Opponent move"],
+	"arena_cycle": ["Тәсілдер кезекпен", "Чередовать приёмы", "Cycle moves"],
+	"arena_reset": ["Айқасты қайта бастау (R)", "Начать бой заново (R)", "Restart fight (R)"],
+	"arena_play_npc": ["Кейіпкер анимациясын ойнату", "Проиграть анимацию NPC", "Play NPC animation"],
+	"arena_npc": ["Көмекші кейіпкер", "NPC", "NPC"],
+	"arena_back": ["Мәзірге қайту (Esc)", "В меню (Esc)", "Back to menu (Esc)"],
+	"arena_controls": ["WASD / Shift · қозғалу / жүгіру   Тінтуір · көздеу\nСол жақ батырма · соққы   Q · ауыр соққы   Бос орын · жалтару   F · NPC", "WASD / Shift · движение / бег   Мышь · прицел\nЛКМ · удар   Q · тяжёлый удар   Пробел · перекат   F · NPC", "WASD / Shift · move / sprint   Mouse · aim\nLMB · swing   Q · heavy attack   Space · dodge   F · NPC"],
+	"arena_enemy_hp": ["Қарсылас · %d / %d", "Противник · %d / %d", "Opponent · %d / %d"],
+	"arena_won": ["Қарсылас жеңілді", "Противник побеждён", "Opponent defeated"],
+	"arena_lost": ["R — қайта бастау", "R — начать заново", "R to restart"],
+	"arena_npc_marmot": ["Суыр", "Сурок", "Marmot"],
+	"arena_npc_zhelayak": ["Желаяқ", "Желаяқ", "Zhelayak"],
+	"arena_npc_koltausar": ["Көлтаусар", "Көлтаусар", "Koltausar"],
+	"arena_npc_sakkulak": ["Саққұлақ", "Саққұлақ", "Sakkulak"],
+	"arena_npc_tolagay": ["Толағай", "Толағай", "Tolagay"],
+	"arena_npc_aldar_kose": ["Алдар Көсе", "Алдар Көсе", "Aldar Kose"],
+	"arena_npc_bai": ["Бай", "Бай", "Bai"],
+	"cave_title": ["1-тарау · Жер асты қақпасы", "Глава 1 · Врата подземелья", "Chapter 1 · Gate to the Underworld"],
+	"cave_replay": ["1-тарауды қайталау", "Повторить первую главу", "Replay chapter one"],
+	"cave_talk": ["WASD — қозғалу. Суырға жақындап, F пернесін бас.", "WASD — движение. Подойди к сурку и нажми F.", "WASD to move. Approach the marmot and press F."],
+	"cave_dialogue_next": ["F — жалғастыру", "F — продолжить", "F to continue"],
+	"cave_marmot_fallback": ["Куә: Жарық таңбалармен жүр. F — жалғастыру.", "Куә: Иди за светящимися метками. F — продолжить.", "Kua: Follow the glowing marks. F to continue."],
+	"cave_run": ["Жарық ізбен жүр. Белгіге жету үшін Shift пернесін басып жүгір.", "Иди по светящимся меткам. Пробеги через метку, удерживая Shift.", "Follow the glowing marks. Hold Shift and run through the marker."],
+	"cave_dummy": ["Манекенге жақында. Тышқанмен көздеп, сол жақ батырмамен соқ.", "Подойди к манекену. Наведи мышь и ударь ЛКМ.", "Approach the dummy. Aim with the mouse and strike with LMB."],
+	"cave_dodge": ["Белгіге кір. Қауіпті шеңбер пайда болғанда, бағыт пен бос орын пернесін бас.", "Встань на метку. Когда появится опасный круг, задай направление и нажми пробел.", "Enter the marker. When the danger circle appears, pick a direction and press Space."],
+	"cave_fight": ["Жаулар қалды: %d. Соққыдан шегін немесе жалтар.", "Осталось врагов: %d. Отойди или уклонись от удара.", "Enemies remaining: %d. Step away or dodge their strikes."],
+	"cave_guard_story": ["Құйрық соққысынан домалап өт немесе шеңберден шық. Көнаяқ әлсірегенде соқ.", "Перекатись сквозь взмах или уйди из зоны. Бей, когда Көнаяқ уязвим.", "Roll through the sweep or step out of range. Hit Konayak while it is exposed."],
+	"cave_guard": ["Көнаяқтың құйрық соққысынан сақтан. Ол кідіргенде шабуылда.", "Берегись хвоста Көнаяқа. Бей в паузах между взмахами.", "Watch Konayak’s tail. Strike between sweeps."],
+	"cave_chest": ["Сандыққа жақындап, F пернесін бас. Ол денсаулығыңды қалпына келтіреді.", "Подойди к сундуку и нажми F. Он восстановит здоровье.", "Approach the chest and press F to restore your health."],
+	"cave_exit": ["Қақпаға жетіп, тарауды аяқтау үшін F пернесін бас.", "Дойди до ворот и нажми F, чтобы завершить главу.", "Reach the gate and press F to finish the chapter."],
+	"cave_retry": ["F — шайқасты қайта бастау. Esc — мәзірге қайту.", "F — повторить бой. Esc — выйти в меню.", "F to retry the fight. Esc to return to the menu."],
+	"cave_hp": ["Ер Төстік · %d / %d", "Ер Төстік · %d / %d", "Er Tostik · %d / %d"],
+	"title": ["ҚАРА ҚАҚПА", "QARA QAQPA", "QARA QAQPA"],
+	"subtitle": ["— Рух Аңшысы —", "— Охотник за духами —", "— Spirit Hunter —"],
+	"nick": ["Никнейм", "Никнейм", "Nickname"],
+	"nick_ph": ["Атыңды жаз...", "Введите ник...", "Enter nickname..."],
+	"lang": ["Тіл", "Язык", "Language"],
+	"solo": ["Жалғыз ойнау", "Играть одному", "Play solo"],
+	"host": ["Бөлме ашу (хост)", "Создать комнату (хост)", "Host a room"],
+	"join": ["Қосылу", "Подключиться", "Join"],
+	"ip_ph": ["Хосттың IP мекенжайы", "IP-адрес хоста", "Host IP address"],
+	"quit": ["Шығу", "Выход", "Quit"],
+	"need_nick": ["Алдымен никнейм енгіз! (3–16 таңба)", "Сначала введите ник! (3–16 символов)", "Enter a nickname first! (3–16 chars)"],
+	"connecting": ["Қосылуда...", "Подключение...", "Connecting..."],
+	"conn_fail": ["Қосылу сәтсіз аяқталды", "Не удалось подключиться", "Connection failed"],
+	"host_fail": ["Бөлме ашылмады (порт бос емес?)", "Не удалось создать комнату (порт занят?)", "Could not host (port in use?)"],
+	"disconnected": ["Хостпен байланыс үзілді", "Связь с хостом потеряна", "Lost connection to the host"],
+	"lobby": ["ЛОББИ", "ЛОББИ", "LOBBY"],
+	"solo_mode": ["Жалғыз режим", "Одиночный режим", "Solo mode"],
+	"players": ["Команда (%d/4):", "Команда (%d/4):", "Party (%d/4):"],
+	"your_ip": ["Достарыңа осы IP-ді бер:  %s", "Дайте друзьям этот IP:  %s", "Give your friends this IP:  %s"],
+	"net_hint": ["Интернет арқылы ойнау үшін бәрің Radmin VPN немесе ZeroTier-ге кіріңдер", "Для игры через интернет используйте Radmin VPN или ZeroTier", "To play over the internet, all join Radmin VPN or ZeroTier"],
+	"choose_gate": ["Қақпаны таңда:", "Выберите врата:", "Choose a gate:"],
+	"wait_host": ["Хост қақпаны таңдауын күтіңіз...", "Ждите, пока хост выберет врата...", "Waiting for the host to choose a gate..."],
+	"in_progress": ["Команда қақпада. Олар шыққанша күтіңіз...", "Команда во вратах. Подождите...", "The party is inside a gate. Please wait..."],
+	"gate_btn": ["%s-ранг\n%s\nұсыныс: %d+ дең.", "Ранг %s\n%s\nрек.: %d+ ур.", "Rank %s\n%s\nrec.: lvl %d+"],
+	"soon": ["Жақында", "Скоро", "Coming soon"],
+	"locked": ["Жабық", "Закрыто", "Locked"],
+	"main_menu": ["Басты мәзір", "Главное меню", "Main menu"],
+	"stats_btn": ["Статтар [C]", "Характеристики [C]", "Stats [C]"],
+	"lvl": ["ДЕҢ. %d", "УР. %d", "LV. %d"],
+	"floor": ["%s-ранг · %d/3 қабат", "Ранг %s · этаж %d/3", "Rank %s · floor %d/3"],
+	"pts_hint": ["[C] Стат ұпайы: %d", "[C] Очки: %d", "[C] Stat points: %d"],
+	"enemies_left": ["Қалған жау: %d", "Осталось врагов: %d", "Enemies left: %d"],
+	"skills": ["[ЛКМ] Семсер    [Q] Найза%s    [E] Құйын%s    [Space] Серпу%s    [H] Дәрі ×%d",
+		"[ЛКМ] Меч    [Q] Копьё%s    [E] Вихрь%s    [Space] Рывок%s    [H] Зелье ×%d",
+		"[LMB] Sword    [Q] Spear%s    [E] Whirl%s    [Space] Dash%s    [H] Potion ×%d"],
+	"hero": ["Kael · Семсерші", "Kael · Мечник", "Kael · Swordsman"],
+	"sys_enter": ["[ЖҮЙЕ] %s-рангты қақпаға кірдіңіз.", "[СИСТЕМА] Вы вошли во врата ранга %s.", "[SYSTEM] You entered a rank %s gate."],
+	"sys_floor": ["[ЖҮЙЕ] %d-қабатқа түстіңіз.", "[СИСТЕМА] Вы спустились на этаж %d.", "[SYSTEM] You descended to floor %d."],
+	"sys_boss_near": ["[ЖҮЙЕ] Қақпа бастығының қатысы сезілуде...", "[СИСТЕМА] Ощущается присутствие босса...", "[SYSTEM] You sense the gate boss nearby..."],
+	"sys_boss_awake": ["[ЖҮЙЕ] %s оянды!", "[СИСТЕМА] %s пробуждается!", "[SYSTEM] %s awakens!"],
+	"sys_boss_dead": ["[ЖҮЙЕ] %s жеңілді!", "[СИСТЕМА] %s повержен(а)!", "[SYSTEM] %s has been defeated!"],
+	"sys_summon": ["[ЖҮЙЕ] %s қызметшілерін шақырды!", "[СИСТЕМА] %s призывает слуг!", "[SYSTEM] %s summons minions!"],
+	"sys_portal": ["[ЖҮЙЕ] Портал ашылды. Келесі қабатқа өтіңіз.", "[СИСТЕМА] Портал открыт. Идите на следующий этаж.", "[SYSTEM] The portal is open. Proceed to the next floor."],
+	"sys_lvlup": ["[ЖҮЙЕ] ДЕҢГЕЙ КӨТЕРІЛДІ! → %d", "[СИСТЕМА] НОВЫЙ УРОВЕНЬ! → %d", "[SYSTEM] LEVEL UP! → %d"],
+	"sys_pts": ["[ЖҮЙЕ] +5 стат ұпайы. [C] басыңыз.", "[СИСТЕМА] +5 очков. Нажмите [C].", "[SYSTEM] +5 stat points. Press [C]."],
+	"sys_nomana": ["[ЖҮЙЕ] Мана жеткіліксіз", "[СИСТЕМА] Недостаточно маны", "[SYSTEM] Not enough mana"],
+	"sys_nopot": ["[ЖҮЙЕ] Дәрі жоқ", "[СИСТЕМА] Нет зелий", "[SYSTEM] No potions"],
+	"sys_down": ["[ЖҮЙЕ] %s құлады! Қасына барып тірілт.", "[СИСТЕМА] %s пал(а)! Подойдите, чтобы воскресить.", "[SYSTEM] %s is down! Stand nearby to revive."],
+	"sys_revived": ["[ЖҮЙЕ] %s тірілді!", "[СИСТЕМА] %s снова в бою!", "[SYSTEM] %s has been revived!"],
+	"sys_joined": ["[ЖҮЙЕ] %s қосылды", "[СИСТЕМА] %s присоединился", "[SYSTEM] %s joined"],
+	"sys_left": ["[ЖҮЙЕ] %s шығып кетті", "[СИСТЕМА] %s вышел", "[SYSTEM] %s left"],
+	"sys_warn_lvl": ["[ЖҮЙЕ] Ескерту: ұсынылатын деңгей %d+", "[СИСТЕМА] Внимание: рекомендуемый уровень %d+", "[SYSTEM] Warning: recommended level %d+"],
+	"downed": ["ҚҰЛАДЫ", "ПАЛ", "DOWN"],
+	"you_down": ["Сен құладың! Командаласың қасыңа келсе, тірілесің.", "Вы пали! Союзник рядом воскресит вас.", "You are down! A teammate nearby will revive you."],
+	"clear_title": ["ҚАҚПА ЖАБЫЛДЫ", "ВРАТА ЗАКРЫТЫ", "GATE CLEARED"],
+	"clear_sub": ["%s-рангты қақпа тазартылды!
+Сыйлық: %s, +3 стат ұпайы, +2 дәрі", "Врата ранга %s зачищены!
+Награда: %s, +3 очка, +2 зелья", "Rank %s gate cleared!
+Reward: %s, +3 stat points, +2 potions"],
+	"fail_title": ["КОМАНДА ҚАЗА ТАПТЫ", "КОМАНДА ПОГИБЛА", "THE PARTY HAS FALLEN"],
+	"fail_sub": ["Жоғалтылған тәжірибе: −%d XP", "Потеряно опыта: −%d XP", "Experience lost: −%d XP"],
+	"back_lobby": ["Лоббиге оралу", "Вернуться в лобби", "Back to lobby"],
+	"st_title": ["[ ЖҮЙЕ ]  СТАТУС", "[ СИСТЕМА ]  СТАТУС", "[ SYSTEM ]  STATUS"],
+	"st_head": ["Деңгей: %d      Стат ұпайы: %d", "Уровень: %d      Очки: %d", "Level: %d      Points: %d"],
+	"str": ["КҮШ", "СИЛА", "STRENGTH"],
+	"agi": ["ЕПТІЛІК", "ЛОВКОСТЬ", "AGILITY"],
+	"vit": ["ТӨЗІМДІЛІК", "ВЫНОСЛИВОСТЬ", "VITALITY"],
+	"int": ["АҚЫЛ", "ИНТЕЛЛЕКТ", "INTELLECT"],
+	"st_der": ["Өмір %d · Мана %d · Күш қуаты %d · Ептілік қуаты %d · Ақыл қуаты %d
+Жылдамдық %.1f · Крит %d%% · Шабу %.1f/с",
+		"Здоровье %d · Мана %d · Сила %d · Ловкость %d · Магия %d
+Скорость %.1f · Крит %d%% · Атака %.1f/с",
+		"HP %d · Mana %d · STR power %d · AGI power %d · INT power %d
+Speed %.1f · Crit %d%% · Attack %.1f/s"],
+	"heroes_btn": ["Кейіпкерлер", "Герои", "Heroes"],
+	"heroes_title": ["КЕЙІПКЕРЛЕР", "ГЕРОИ", "HEROES"],
+	"chests": ["Сандықтар: %d", "Сундуки: %d", "Chests: %d"],
+	"open_chest": ["Сандықты ашу", "Открыть сундук", "Open chest"],
+	"chest_name": ["%s-сандық", "Сундук ранга %s", "Rank %s chest"],
+	"new_hero": ["ЖАҢА КЕЙІПКЕР!", "НОВЫЙ ГЕРОЙ!", "NEW HERO!"],
+	"dup_hero": ["Қайталанды → жұлдыз +1  (★%d/5)", "Повтор → звезда +1  (★%d/5)", "Duplicate → star +1  (★%d/5)"],
+	"select": ["Таңдау", "Выбрать", "Select"],
+	"selected": ["Таңдалған ✓", "Выбран ✓", "Selected ✓"],
+	"back": ["Артқа", "Назад", "Back"],
+	"change_hero": ["Кейіпкерді ауыстыру", "Сменить героя", "Change hero"],
+	"locked_hero": ["Әлі ашылмаған — сандықтан түседі", "Ещё не открыт — выпадает из сундуков", "Not unlocked yet — drops from chests"],
+	"hero_mult": ["Өмір ×%.2f · Зиян ×%.2f · Жылдамдық ×%.2f", "Здоровье ×%.2f · Урон ×%.2f · Скорость ×%.2f", "HP ×%.2f · Damage ×%.2f · Speed ×%.2f"],
+	"pity": ["Эпикалық кепілдігіне дейін: %d сандық", "До гарантии эпика: %d сундуков", "Epic guaranteed in: %d chests"],
+	"again": ["Тағы ашу", "Открыть ещё", "Open another"],
+	"ab_lmb": ["ЛКМ", "ЛКМ", "LMB"],
+	"sound_on": ["Дыбыс: қосулы [M]", "Звук: вкл [M]", "Sound: on [M]"],
+	"sound_off": ["Дыбыс: өшірулі [M]", "Звук: выкл [M]", "Sound: off [M]"],
+	"bestiary_btn": ["Жаулар энциклопедиясы", "Бестиарий", "Bestiary"],
+	"bestiary_title": ["ЖАУЛАР ЭНЦИКЛОПЕДИЯСЫ", "БЕСТИАРИЙ", "BESTIARY"],
+	"boss_tag": ["Бастық", "Босс", "Boss"],
+	"bind_label": ["[F] Байла!", "[F] Подчинить!", "[F] Bind!"],
+	"sys_spirit": ["[ЖҮЙЕ] %s рухы қалды. Қасына барып [F] бас — Байла!", "[СИСТЕМА] Остался дух: %s. Подойдите и нажмите [F]!", "[SYSTEM] %s left a spirit. Walk up and press [F] to bind it!"],
+	"sys_bound": ["[ЖҮЙЕ] %s рухы байланды! Енді ол сенің жағыңда соғысады.", "[СИСТЕМА] Дух %s подчинён и сражается за вас!", "[SYSTEM] %s's spirit is bound and now fights for you!"],
+	"sys_full": ["[ЖҮЙЕ] Рух ұяшықтары толы (3/3)", "[СИСТЕМА] Все ячейки духов заняты (3/3)", "[SYSTEM] All spirit slots are full (3/3)"],
+	"sys_enrage": ["[ЖҮЙЕ] %s қаһарланды! Абай бол!", "[СИСТЕМА] %s впадает в ярость!", "[SYSTEM] %s is enraged!"],
+	"spirits_hud": ["Рухтар: %d/3", "Духи: %d/3", "Spirits: %d/3"],
+	"daily": ["Күнделікті: %d/%d жау", "Ежедневно: %d/%d врагов", "Daily: %d/%d enemies"],
+	"daily_ok": ["Күнделікті тапсырма ✓", "Ежедневное задание ✓", "Daily quest ✓"],
+	"daily_done": ["[ЖҮЙЕ] Күнделікті тапсырма орындалды! +10 стат ұпайы, +300 ◆", "[СИСТЕМА] Ежедневное задание выполнено! +10 очков, +300 ◆", "[SYSTEM] Daily quest complete! +10 stat points, +300 ◆"],
+	"sys_boon": ["[ЖҮЙЕ] Тәңір батасы: %s %s", "[СИСТЕМА] Благословение Тенгри: %s %s", "[SYSTEM] Tengri's blessing: %s %s"],
+	"sys_second": ["[ЖҮЙЕ] Екінші тыныс! Өлімнен қайттың.", "[СИСТЕМА] Второе дыхание! Вы избежали смерти.", "[SYSTEM] Second Wind! You cheated death."],
+	"blocked": ["ТОЙТАРЫЛДЫ", "БЛОК", "BLOCKED"],
+	"shrine_label": ["[F] Тәңір батасы", "[F] Благословение Тенгри", "[F] Tengri's blessing"],
+	"boon_title": ["ТӘҢІР БАТАСЫ", "БЛАГОСЛОВЕНИЕ ТЕНГРИ", "TENGRI'S BLESSING"],
+	"boon_sub": ["Үш батаның бірін таңда. Ол осы қақпаның соңына дейін сақталады.", "Выберите одно из трёх. Оно действует до конца этих врат.", "Choose one of three. It lasts until the end of this gate."],
+	"boon_new": ["ЖАҢА", "НОВОЕ", "NEW"],
+	"lvl_banner": ["ДЕҢГЕЙ КӨТЕРІЛДІ!", "НОВЫЙ УРОВЕНЬ!", "LEVEL UP!"],
+	"grade": ["БАҒА", "ОЦЕНКА", "GRADE"],
+	"grade_bonus": ["Баға бонусы: алтын +%d%%", "Бонус за оценку: золото +%d%%", "Grade bonus: gold +%d%%"],
+	"run_stats": ["Уақыт %s  ·  Жойылған жау %d\nКелтірілген зиян %d  ·  Алынған зиян %d\nБата саны %d  ·  Құлау саны %d",
+		"Время %s  ·  Убито врагов %d\nНанесено урона %d  ·  Получено урона %d\nБлагословений %d  ·  Падений %d",
+		"Time %s  ·  Enemies slain %d\nDamage dealt %d  ·  Damage taken %d\nBlessings %d  ·  Times downed %d"],
+	"ult": ["Ультимейт", "Ультимейт", "Ultimate"],
+	"shop_btn": ["Дүкен", "Магазин", "Shop"],
+	"shop_title": ["ДҮКЕН", "МАГАЗИН", "SHOP"],
+	"gold": ["Алтын: %d ◆", "Золото: %d ◆", "Gold: %d ◆"],
+	"buy_pot": ["Дәрі сатып алу — %d ◆   (қазір: %d)", "Купить зелье — %d ◆   (сейчас: %d)", "Buy potion — %d ◆   (have: %d)"],
+	"buy_chest": ["%s — %d ◆", "%s — %d ◆", "%s — %d ◆"],
+	"no_gold": ["Алтын жеткіліксіз!", "Недостаточно золота!", "Not enough gold!"],
+	"bought": ["Сатып алынды!", "Куплено!", "Purchased!"],
+	"map_title": ["ДАЛА КАРТАСЫ — қақпаны таңда", "КАРТА СТЕПИ — выберите врата", "STEPPE MAP — choose a gate"],
+	"region_btn": ["%s · %s\n%s\n%s · %d+ дең.", "%s · %s\n%s\n%s · %d+ ур.", "%s · %s\n%s\n%s · lvl %d+"],
+	"skills_tail": ["[Space] Серпу%s    [H] Дәрі ×%d", "[Space] Рывок%s    [H] Зелье ×%d", "[Space] Dash%s    [H] Potion ×%d"],
+	"chest_got": ["Сыйлық: %s!", "Награда: %s!", "Reward: %s!"],
+	"close": ["Жабу [C]", "Закрыть [C]", "Close [C]"],
+	"menu_title": ["МӘЗІР", "МЕНЮ", "MENU"],
+	"resume": ["Жалғастыру", "Продолжить", "Resume"],
+	"exit_menu": ["Басты мәзірге шығу", "Выйти в главное меню", "Exit to main menu"],
+	"controls": ["WASD — жүру · Тышқан — бағыт · ЛКМ — семсер · Q/ПКМ — найза · E — құйын · Space — серпу · H — дәрі · Tab — нысанаға бекіну · F — рухты байлау/бата · R — ультимейт · V — камера · C — статтар · Esc — мәзір",
+		"WASD — ходьба · Мышь — прицел · ЛКМ — меч · Q/ПКМ — копьё · E — вихрь · Space — рывок · H — зелье · Tab — захват цели · F — дух/благословение · R — ультимейт · V — камера · C — статы · Esc — меню",
+		"WASD — move · Mouse — aim · LMB — sword · Q/RMB — spear · E — whirl · Space — dash · H — potion · Tab — lock-on · F — bind/blessing · R — ultimate · V — camera · C — stats · Esc — menu"],
+	"profile": ["Деңгей %d · Жойылған жау %d · Дәрі %d", "Уровень %d · Убито врагов %d · Зелий %d", "Level %d · Enemies slain %d · Potions %d"],
+}

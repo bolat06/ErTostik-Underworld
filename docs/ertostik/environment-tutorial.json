@@ -1,0 +1,198 @@
+[
+  {
+    "id": "tutorial_cave",
+    "name_ru": "Начальная природная пещера",
+    "group": "map",
+    "file": "assets/map/tutorial_cave.glb",
+    "dimensions_m": [
+      32.5,
+      2.276,
+      51.41
+    ],
+    "bounds_m": [
+      [
+        0.75,
+        -0.19,
+        3.84
+      ],
+      [
+        33.25,
+        2.086,
+        55.25
+      ]
+    ],
+    "triangles": 26436,
+    "materials": 30,
+    "collision_suggestion": "grid",
+    "notes": "Открыто сверху; Y вверх; сетка 2 м.",
+    "validation": "passed"
+  },
+  {
+    "id": "earth_floor_2m",
+    "name_ru": "Земляная поверхность 2x2",
+    "group": "natural",
+    "file": "assets/natural/earth_floor_2m.glb",
+    "dimensions_m": [
+      2.0,
+      0.042,
+      2.0
+    ],
+    "bounds_m": [
+      [
+        -1.0,
+        -0.038,
+        -1.0
+      ],
+      [
+        1.0,
+        0.003,
+        1.0
+      ]
+    ],
+    "triangles": 8,
+    "materials": 2,
+    "collision_suggestion": "grid",
+    "notes": "",
+    "validation": "passed"
+  },
+  {
+    "id": "rock_wall_2m",
+    "name_ru": "Неровная горная порода 2м",
+    "group": "natural",
+    "file": "assets/natural/rock_wall_2m.glb",
+    "dimensions_m": [
+      2.0,
+      2.166,
+      1.25
+    ],
+    "bounds_m": [
+      [
+        -1.0,
+        -0.19,
+        -1.25
+      ],
+      [
+        1.0,
+        1.976,
+        0.0
+      ]
+    ],
+    "triangles": 48,
+    "materials": 6,
+    "collision_suggestion": "grid",
+    "notes": "",
+    "validation": "passed"
+  },
+  {
+    "id": "rock_boulder",
+    "name_ru": "Крупная глыба",
+    "group": "natural",
+    "file": "assets/natural/rock_boulder.glb",
+    "dimensions_m": [
+      1.749,
+      0.767,
+      1.428
+    ],
+    "bounds_m": [
+      [
+        -0.797,
+        -0.045,
+        -0.817
+      ],
+      [
+        0.952,
+        0.722,
+        0.611
+      ]
+    ],
+    "triangles": 100,
+    "materials": 4,
+    "collision_suggestion": "none",
+    "notes": "",
+    "validation": "passed"
+  },
+  {
+    "id": "rock_scree",
+    "name_ru": "Мелкий каменный завал",
+    "group": "natural",
+    "file": "assets/natural/rock_scree.glb",
+    "dimensions_m": [
+      0.711,
+      0.432,
+      0.625
+    ],
+    "bounds_m": [
+      [
+        -0.365,
+        -0.026,
+        -0.347
+      ],
+      [
+        0.346,
+        0.407,
+        0.278
+      ]
+    ],
+    "triangles": 100,
+    "materials": 3,
+    "collision_suggestion": "none",
+    "notes": "",
+    "validation": "passed"
+  },
+  {
+    "id": "natural_stalagmites",
+    "name_ru": "Сталагмиты из горной породы",
+    "group": "natural",
+    "file": "assets/natural/natural_stalagmites.glb",
+    "dimensions_m": [
+      0.912,
+      1.076,
+      0.677
+    ],
+    "bounds_m": [
+      [
+        -0.461,
+        -0.025,
+        -0.397
+      ],
+      [
+        0.45,
+        1.051,
+        0.28
+      ]
+    ],
+    "triangles": 120,
+    "materials": 1,
+    "collision_suggestion": "none",
+    "notes": "",
+    "validation": "passed"
+  },
+  {
+    "id": "training_dummy",
+    "name_ru": "Тренировочный манекен",
+    "group": "props",
+    "file": "assets/props/training_dummy.glb",
+    "dimensions_m": [
+      0.909,
+      1.567,
+      0.703
+    ],
+    "bounds_m": [
+      [
+        -0.455,
+        0.0,
+        -0.37
+      ],
+      [
+        0.455,
+        1.567,
+        0.333
+      ]
+    ],
+    "triangles": 548,
+    "materials": 5,
+    "collision_suggestion": "none",
+    "notes": "",
+    "validation": "passed"
+  }
+]

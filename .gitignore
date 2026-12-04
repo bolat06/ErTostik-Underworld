@@ -1,0 +1,8 @@
+.godot/
+test_shots/
+*.tmp
+export/
+*.exe
+*.pck
+PLAY.bat
+tool_inspect.gd.uid

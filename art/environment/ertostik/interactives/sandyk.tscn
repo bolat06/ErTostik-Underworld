@@ -1,0 +1,62 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://art/environment/ertostik/interactives/interactive_prop.gd" id="1"]
+
+[ext_resource type="PackedScene" path="res://art/environment/ertostik/interactives/models/sandyk_base.glb" id="2"]
+
+[ext_resource type="PackedScene" path="res://art/environment/ertostik/interactives/models/sandyk_lid.glb" id="3"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_0"]
+size = Vector3(1.46, 0.59, 0.91)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(1.5, 0.23, 0.93)
+
+[sub_resource type="Animation" id="Animation_2"]
+resource_name = "motion"
+length = 0.64
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Lid:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.64),
+"transitions": PackedFloat32Array(1.45, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-1.68, 0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3"]
+_data = {&"motion": SubResource("Animation_2")}
+
+[node name="Sandyk" type="Node3D"]
+script = ExtResource("1")
+emit_first_opened = true
+
+[node name="Base" type="StaticBody3D" parent="."]
+position = Vector3(0, 0, 0)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="Base" instance=ExtResource("2")]
+
+[node name="Shape1" type="CollisionShape3D" parent="Base"]
+position = Vector3(0, 0.298, 0)
+shape = SubResource("BoxShape3D_0")
+
+[node name="Lid" type="AnimatableBody3D" parent="."]
+position = Vector3(0, 0.59, -0.435)
+collision_layer = 1
+collision_mask = 0
+sync_to_physics = false
+
+[node name="Model" parent="Lid" instance=ExtResource("3")]
+
+[node name="Shape1" type="CollisionShape3D" parent="Lid"]
+position = Vector3(0, 0.1, 0.43)
+shape = SubResource("BoxShape3D_1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("AnimationLibrary_3")}

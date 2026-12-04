@@ -1,0 +1,104 @@
+[
+  {
+    "id": "tostik",
+    "name": "Ер Төстік",
+    "portrait": "portraits_original/portrait_tostik.png",
+    "panel": "dialogue_panels/dialogue_tostik.png"
+  },
+  {
+    "id": "tolagai",
+    "name": "Толағай",
+    "portrait": "portraits_original/portrait_tolagai.png",
+    "panel": "dialogue_panels/dialogue_tolagai.png"
+  },
+  {
+    "id": "marmot",
+    "name": "Суыр",
+    "portrait": "portraits_original/portrait_marmot.png",
+    "panel": "dialogue_panels/dialogue_marmot.png"
+  },
+  {
+    "id": "zhelayak",
+    "name": "Желаяқ",
+    "portrait": "portraits_original/portrait_zhelayak.png",
+    "panel": "dialogue_panels/dialogue_zhelayak.png"
+  },
+  {
+    "id": "koltausar",
+    "name": "Көлтаусар",
+    "portrait": "portraits_original/portrait_koltausar.png",
+    "panel": "dialogue_panels/dialogue_koltausar.png"
+  },
+  {
+    "id": "saqqulaq",
+    "name": "Саққұлақ",
+    "portrait": "portraits_original/portrait_saqqulaq.png",
+    "panel": "dialogue_panels/dialogue_saqqulaq.png"
+  },
+  {
+    "id": "aldar",
+    "name": "Алдар Көсе",
+    "portrait": "portraits_original/portrait_aldar.png",
+    "panel": "dialogue_panels/dialogue_aldar.png"
+  },
+  {
+    "id": "bai",
+    "name": "Бай",
+    "portrait": "portraits_original/portrait_bai.png",
+    "panel": "dialogue_panels/dialogue_bai.png"
+  },
+  {
+    "id": "duley",
+    "name": "Дүлей жын",
+    "portrait": "portraits_original/portrait_duley.png",
+    "panel": "dialogue_panels/dialogue_duley.png"
+  },
+  {
+    "id": "zheztyrnaq",
+    "name": "Жезтырнақ",
+    "portrait": "portraits_original/portrait_zheztyrnaq.png",
+    "panel": "dialogue_panels/dialogue_zheztyrnaq.png"
+  },
+  {
+    "id": "zhalmauyz",
+    "name": "Жалмауыз кемпір",
+    "portrait": "portraits_original/portrait_zhalmauyz.png",
+    "panel": "dialogue_panels/dialogue_zhalmauyz.png"
+  },
+  {
+    "id": "kuldirgish",
+    "name": "Күлдіргіш",
+    "portrait": "portraits_original/portrait_kuldirgish.png",
+    "panel": "dialogue_panels/dialogue_kuldirgish.png"
+  },
+  {
+    "id": "kok_buka",
+    "name": "Көк бұқа",
+    "portrait": "portraits_original/portrait_kok_buka.png",
+    "panel": "dialogue_panels/dialogue_kok_buka.png"
+  },
+  {
+    "id": "ubbe",
+    "name": "Үббе",
+    "portrait": "portraits_original/portrait_ubbe.png",
+    "panel": "dialogue_panels/dialogue_ubbe.png"
+  },
+  {
+    "id": "su_perisi",
+    "name": "Су перісі",
+    "portrait": "portraits_original/portrait_su_perisi.png",
+    "panel": "dialogue_panels/dialogue_su_perisi.png"
+  },
+  {
+    "id": "konayak",
+    "name": "Көнаяқ",
+    "portrait": "portraits_original/portrait_konayak.png",
+    "panel": "dialogue_panels/dialogue_konayak.png"
+  },
+  {
+    "id": "albasty",
+    "name": "Албасты",
+    "portrait": "portraits_original/portrait_albasty.png",
+    "panel": "dialogue_panels/dialogue_albasty.png"
+  }
+]

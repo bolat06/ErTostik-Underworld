@@ -1,0 +1,2191 @@
+{
+  "schema_version": 1,
+  "units": {
+    "length": "meter",
+    "time": "seconds_from_clip_start",
+    "up": "+Y",
+    "forward": "-Z",
+    "floor_y": 0
+  },
+  "effects": {
+    "hero_sword": {
+      "label": "Дуга меча",
+      "shape": "arc",
+      "tint": "#70caff",
+      "core": "#fff4cc",
+      "radius": 1.65,
+      "duration": 0.34,
+      "height": 1.07,
+      "angle": 142,
+      "tilt": 0.32,
+      "count": 15
+    },
+    "hero_reverse": {
+      "label": "Обратная дуга",
+      "shape": "arc",
+      "tint": "#69e7db",
+      "core": "#fffdf2",
+      "radius": 1.59,
+      "duration": 0.32,
+      "height": 1.06,
+      "angle": 142,
+      "tilt": 0.38,
+      "count": 13
+    },
+    "hero_finish": {
+      "label": "Диагональный удар",
+      "shape": "arc",
+      "tint": "#a2b5ff",
+      "core": "#ffffff",
+      "radius": 1.83,
+      "duration": 0.39,
+      "height": 1.16,
+      "angle": 164,
+      "tilt": 0.73,
+      "strokes": 2,
+      "count": 18
+    },
+    "hit_sparks": {
+      "label": "Искры попадания",
+      "shape": "impact",
+      "tint": "#ffab45",
+      "core": "#fff8c8",
+      "radius": 0.58,
+      "duration": 0.28,
+      "count": 24
+    },
+    "heavy_shock": {
+      "label": "Тяжёлая ударная волна",
+      "shape": "pound",
+      "tint": "#e9ad6a",
+      "core": "#fff1ae",
+      "radius": 2.35,
+      "duration": 0.76,
+      "count": 28
+    },
+    "dodge_dust": {
+      "label": "Пыль переката",
+      "shape": "dust",
+      "tint": "#b49274",
+      "core": "#efc9a0",
+      "radius": 0.78,
+      "duration": 0.61,
+      "count": 12,
+      "travel": 0.23
+    },
+    "block_spark": {
+      "label": "Искры блока",
+      "shape": "guard",
+      "tint": "#8fd7ff",
+      "core": "#f5ffff",
+      "radius": 0.66,
+      "duration": 0.39,
+      "count": 19
+    },
+    "healing": {
+      "label": "Исцеление",
+      "shape": "heal",
+      "tint": "#65e8a7",
+      "core": "#e4ffbc",
+      "radius": 0.95,
+      "duration": 1.35,
+      "count": 24
+    },
+    "tail_sweep": {
+      "label": "След хвоста и каменная пыль",
+      "shape": "arc",
+      "tint": "#a5927d",
+      "core": "#ffe0b2",
+      "radius": 2.07,
+      "duration": 0.56,
+      "height": 0.38,
+      "angle": 185,
+      "tilt": 0.09,
+      "dust": true,
+      "count": 28
+    },
+    "mystan_poison": {
+      "label": "Ядовитое облако",
+      "shape": "cloud",
+      "tint": "#9fca53",
+      "core": "#eaff9c",
+      "radius": 1.9,
+      "duration": 2.1,
+      "count": 22
+    },
+    "mystan_staff": {
+      "label": "Удар посохом",
+      "shape": "pound",
+      "tint": "#ab69ff",
+      "core": "#f9d9ff",
+      "radius": 1.7,
+      "duration": 0.72,
+      "count": 20
+    },
+    "mystan_magic": {
+      "label": "Печать посоха",
+      "shape": "rune",
+      "tint": "#b96df4",
+      "core": "#fdcaff",
+      "radius": 1.31,
+      "duration": 1.05,
+      "count": 21
+    },
+    "copper_claw": {
+      "label": "Медные когти",
+      "shape": "claw",
+      "tint": "#e68349",
+      "core": "#fff1bf",
+      "radius": 1.64,
+      "duration": 0.36,
+      "height": 1.18,
+      "strokes": 3,
+      "angle": 127,
+      "tilt": 0.55,
+      "count": 18
+    },
+    "copper_combo": {
+      "label": "Медное комбо",
+      "shape": "claw",
+      "tint": "#f4a349",
+      "core": "#fff6c8",
+      "radius": 1.93,
+      "duration": 0.42,
+      "height": 1.23,
+      "strokes": 3,
+      "angle": 157,
+      "tilt": 0.74,
+      "count": 22
+    },
+    "ubbe_whirlpool": {
+      "label": "Водоворот",
+      "shape": "vortex",
+      "tint": "#248fae",
+      "core": "#a7f6ff",
+      "radius": 2.09,
+      "duration": 1.32,
+      "count": 28
+    },
+    "ubbe_wave": {
+      "label": "Бирюзовая волна",
+      "shape": "wave",
+      "tint": "#31c4dd",
+      "core": "#ddffff",
+      "radius": 1.72,
+      "duration": 0.81,
+      "height": 0.35,
+      "angle": 123,
+      "travel": 1.65,
+      "count": 28
+    },
+    "water_bolt": {
+      "label": "Водный снаряд",
+      "shape": "bolt",
+      "tint": "#36baf1",
+      "core": "#dbffff",
+      "radius": 0.51,
+      "duration": 0.69,
+      "height": 0,
+      "travel": 8.4
+    },
+    "siren_song": {
+      "label": "Кольца песни",
+      "shape": "song",
+      "tint": "#a788fc",
+      "core": "#d6f5ff",
+      "radius": 2.47,
+      "duration": 1.35,
+      "height": 0.18,
+      "count": 27
+    },
+    "albasty_curse": {
+      "label": "Печать проклятия",
+      "shape": "rune",
+      "tint": "#bb589e",
+      "core": "#ffbbeb",
+      "radius": 1.58,
+      "duration": 1.32,
+      "count": 23
+    },
+    "albasty_summon": {
+      "label": "Портал призыва",
+      "shape": "summon",
+      "tint": "#8354df",
+      "core": "#e5b4ff",
+      "radius": 1.75,
+      "duration": 1.41,
+      "count": 26
+    },
+    "albasty_pound": {
+      "label": "Тёмный удар по земле",
+      "shape": "pound",
+      "tint": "#a777dd",
+      "core": "#ecd3ff",
+      "radius": 2.46,
+      "duration": 0.84,
+      "count": 30
+    },
+    "bull_charge": {
+      "label": "Пыль тарана",
+      "shape": "dust",
+      "tint": "#a68c68",
+      "core": "#ead6ae",
+      "radius": 1.19,
+      "duration": 0.61,
+      "count": 19,
+      "travel": 0.51
+    },
+    "bull_horn": {
+      "label": "Дуга рогов",
+      "shape": "arc",
+      "tint": "#ecca91",
+      "core": "#fff6d2",
+      "radius": 2.04,
+      "duration": 0.42,
+      "height": 0.88,
+      "angle": 176,
+      "tilt": 0.17,
+      "strokes": 2,
+      "count": 18
+    },
+    "bull_stomp": {
+      "label": "Каменный топот",
+      "shape": "pound",
+      "tint": "#d39253",
+      "core": "#ffe0a8",
+      "radius": 2.26,
+      "duration": 0.84,
+      "count": 32
+    },
+    "dulei_fire": {
+      "label": "Огненная волна",
+      "shape": "fire",
+      "tint": "#fb622b",
+      "core": "#ffe19b",
+      "radius": 1.83,
+      "duration": 0.88,
+      "height": 0.46,
+      "angle": 136,
+      "travel": 1.62,
+      "count": 30
+    },
+    "dulei_summon": {
+      "label": "Огненный призыв",
+      "shape": "summon",
+      "tint": "#ec5629",
+      "core": "#ffe49a",
+      "radius": 1.65,
+      "duration": 1.32,
+      "count": 28
+    },
+    "dulei_rage": {
+      "label": "Аура ярости",
+      "shape": "rage",
+      "tint": "#f24431",
+      "core": "#ffdc9b",
+      "radius": 1.68,
+      "duration": 1.6,
+      "count": 32
+    },
+    "double_claw": {
+      "label": "Двойные когти",
+      "shape": "claw",
+      "tint": "#c44c76",
+      "core": "#ffd5df",
+      "radius": 1.83,
+      "duration": 0.44,
+      "height": 1.18,
+      "strokes": 2,
+      "angle": 153,
+      "tilt": 0.75,
+      "count": 25
+    },
+    "ghost_spin": {
+      "label": "Призрачное вращение",
+      "shape": "arc",
+      "tint": "#80dfcc",
+      "core": "#e5fff7",
+      "radius": 1.95,
+      "duration": 0.36,
+      "height": 0.77,
+      "strokes": 2,
+      "angle": 310,
+      "tilt": 0.17,
+      "count": 16
+    },
+    "ghost_illusion": {
+      "label": "Призрачные двойники",
+      "shape": "illusion",
+      "tint": "#6ccdb8",
+      "core": "#d4ffff",
+      "radius": 1.52,
+      "duration": 1.27,
+      "count": 20
+    },
+    "npc_water": {
+      "label": "Водная магия Көлтаусара",
+      "shape": "vortex",
+      "tint": "#52c9fc",
+      "core": "#cef8ff",
+      "radius": 1.28,
+      "duration": 1.32,
+      "count": 20
+    },
+    "npc_wave": {
+      "label": "Волна Көлтаусара",
+      "shape": "wave",
+      "tint": "#53bafa",
+      "core": "#ddffff",
+      "radius": 1.24,
+      "duration": 0.72,
+      "height": 0.27,
+      "angle": 125,
+      "travel": 1.62,
+      "count": 20
+    },
+    "npc_rescue": {
+      "label": "Освобождение союзника",
+      "shape": "rescue",
+      "tint": "#e6bf68",
+      "core": "#fffbd1",
+      "radius": 1.08,
+      "duration": 1.33,
+      "count": 24
+    },
+    "warn_disk": {
+      "label": "Круг опасности",
+      "shape": "warning_disk",
+      "tint": "#ffab52",
+      "core": "#fff3cb",
+      "radius": 2,
+      "duration": 0.45,
+      "count": 0
+    },
+    "warn_tail": {
+      "label": "Сектор хвоста",
+      "shape": "warning_sector",
+      "tint": "#ffab52",
+      "core": "#fff3cb",
+      "radius": 2.12,
+      "duration": 0.45,
+      "angle": 186,
+      "count": 0
+    },
+    "warn_claw": {
+      "label": "Сектор когтей",
+      "shape": "warning_sector",
+      "tint": "#ffab52",
+      "core": "#fff3cb",
+      "radius": 1.95,
+      "duration": 0.45,
+      "angle": 151,
+      "count": 0
+    },
+    "warn_horn": {
+      "label": "Сектор рогов",
+      "shape": "warning_sector",
+      "tint": "#ffab52",
+      "core": "#fff3cb",
+      "radius": 2.06,
+      "duration": 0.45,
+      "angle": 176,
+      "count": 0
+    },
+    "warn_charge": {
+      "label": "Полоса атаки",
+      "shape": "warning_lane",
+      "tint": "#ffab52",
+      "core": "#fff3cb",
+      "radius": 4.5,
+      "duration": 0.45,
+      "width": 0.83,
+      "count": 0
+    }
+  },
+  "gameplay_events": {
+    "confirmed_hit": {
+      "effect": "hit_sparks",
+      "anchor": "contact"
+    },
+    "confirmed_block": {
+      "effect": "block_spark",
+      "anchor": "contact"
+    },
+    "health_restored": {
+      "effect": "healing",
+      "anchor": "ground"
+    },
+    "npc_freed": {
+      "effect": "npc_rescue",
+      "anchor": "target"
+    }
+  },
+  "actor_labels": {
+    "er_tostik": "Ер Төстік",
+    "konayak": "Көнаяқ",
+    "mystan_kempir": "Мыстан кемпір",
+    "zheztyrnak": "Жезтырнақ",
+    "ubbe": "Үббе",
+    "su_perisi": "Су перісі",
+    "albasty": "Албасты",
+    "kok_buka": "Көк бұқа",
+    "duley_zhyn": "Дүлей жын",
+    "zhalmauyz_kempir": "Жалмауыз кемпір",
+    "kuldirgish": "Күлдіргіш",
+    "koltausar": "Көлтаусар",
+    "zhelayak": "Желаяқ",
+    "sakkulak": "Саққұлақ",
+    "tolagay": "Толағай"
+  },
+  "animations": {
+    "er_tostik": {
+      "Attack": {
+        "asset": "er_tostik_combat.glb",
+        "timing_source": "ErTostik_Combat/README.md",
+        "timing_status": "source_windows",
+        "duration_seconds": 1,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.417,
+            "to": 0.542,
+            "type": "damage"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.417,
+            "effect": "hero_sword",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.65,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Attack_1": {
+        "asset": "er_tostik_combat.glb",
+        "timing_source": "ErTostik_Combat/README.md",
+        "timing_status": "source_windows",
+        "duration_seconds": 0.875,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.292,
+            "to": 0.417,
+            "type": "damage"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.292,
+            "effect": "hero_sword",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.65,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Attack_2": {
+        "asset": "er_tostik_combat.glb",
+        "timing_source": "ErTostik_Combat/README.md",
+        "timing_status": "source_windows",
+        "duration_seconds": 0.917,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.25,
+            "to": 0.375,
+            "type": "damage"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.25,
+            "effect": "hero_reverse",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.59,
+              "mirror": -1
+            }
+          }
+        ]
+      },
+      "Attack_3": {
+        "asset": "er_tostik_combat.glb",
+        "timing_source": "ErTostik_Combat/README.md",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.125,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.542,
+            "to": 0.667,
+            "type": "damage"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.542,
+            "effect": "hero_finish",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.83,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Heavy_Attack": {
+        "asset": "er_tostik_combat.glb",
+        "timing_source": "ErTostik_Combat/README.md",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.417,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.792,
+            "to": 0.917,
+            "type": "damage"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.738,
+            "effect": "hero_finish",
+            "anchor": "actor",
+            "options": {
+              "mirror": -1
+            }
+          },
+          {
+            "at": 0.792,
+            "effect": "heavy_shock",
+            "anchor": "ground",
+            "options": {
+              "radius": 2.35,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Dash_Attack": {
+        "asset": "er_tostik_combat.glb",
+        "timing_source": "ErTostik_Combat/README.md",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.042,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.333,
+            "to": 0.542,
+            "type": "damage"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.333,
+            "effect": "hero_sword",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.65,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Dodge_Roll": {
+        "asset": "er_tostik_combat.glb",
+        "timing_source": "ErTostik_Combat/README.md",
+        "timing_status": "source_windows",
+        "duration_seconds": 1,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.208,
+            "to": 0.792,
+            "type": "dodge"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.208,
+            "effect": "dodge_dust",
+            "anchor": "ground",
+            "options": {
+              "radius": 0.78,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Step_Back": {
+        "asset": "er_tostik_combat.glb",
+        "timing_source": "ErTostik_Combat/README.md",
+        "timing_status": "source_windows",
+        "duration_seconds": 0.75,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.167,
+            "to": 0.375,
+            "type": "dodge"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.17,
+            "effect": "dodge_dust",
+            "anchor": "ground",
+            "options": {
+              "radius": 0.78,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Block": {
+        "asset": "er_tostik_combat.glb",
+        "timing_source": "ErTostik_Combat/README.md",
+        "timing_status": "source_windows",
+        "duration_seconds": 0.708,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.125,
+            "to": 0.5,
+            "type": "guard"
+          }
+        ],
+        "cues": []
+      },
+      "Hit_Reaction": {
+        "asset": "er_tostik_combat.glb",
+        "timing_source": "ErTostik_Combat/README.md",
+        "timing_status": "gameplay_event",
+        "duration_seconds": 0.708,
+        "loop": false,
+        "windows": [],
+        "cues": []
+      },
+      "Rescue": {
+        "asset": "er_tostik_combat.glb",
+        "timing_source": "ErTostik_Combat/README.md",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.417,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.625,
+            "to": 0.958,
+            "type": "rescue"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.625,
+            "effect": "npc_rescue",
+            "anchor": "target",
+            "options": {
+              "radius": 1.08,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Special_Ability": {
+        "asset": "er_tostik_combat.glb",
+        "timing_source": "ErTostik_Combat/README.md",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.833,
+        "loop": false,
+        "windows": [
+          {
+            "from": 1,
+            "to": 1.167,
+            "type": "damage"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.74,
+            "effect": "warn_disk",
+            "anchor": "ground",
+            "options": {
+              "radius": 2.8
+            },
+            "until": 1
+          },
+          {
+            "at": 1,
+            "effect": "heavy_shock",
+            "anchor": "ground",
+            "options": {
+              "radius": 2.8,
+              "mirror": 1
+            }
+          }
+        ]
+      }
+    },
+    "konayak": {
+      "TailSweep": {
+        "asset": "konayak_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.23,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.578,
+            "to": 0.861,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.188,
+            "until": 0.578,
+            "effect": "warn_tail",
+            "anchor": "ground",
+            "options": {
+              "radius": 2.07
+            }
+          },
+          {
+            "at": 0.578,
+            "effect": "tail_sweep",
+            "anchor": "actor",
+            "options": {
+              "radius": 2.07,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "TailGrab": {
+        "asset": "konayak_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.45,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.609,
+            "to": 0.899,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.219,
+            "until": 0.609,
+            "effect": "warn_tail",
+            "anchor": "ground",
+            "options": {
+              "radius": 2.07
+            }
+          },
+          {
+            "at": 0.609,
+            "effect": "tail_sweep",
+            "anchor": "actor",
+            "options": {
+              "radius": 2.07,
+              "mirror": -1
+            }
+          }
+        ]
+      },
+      "Lunge": {
+        "asset": "konayak_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 0.99,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.396,
+            "to": 0.525,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.006,
+            "until": 0.396,
+            "effect": "warn_charge",
+            "anchor": "ground",
+            "options": {
+              "radius": 3.1
+            }
+          },
+          {
+            "at": 0.396,
+            "effect": "tail_sweep",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.36,
+              "mirror": 1
+            }
+          }
+        ]
+      }
+    },
+    "mystan_kempir": {
+      "Cast": {
+        "asset": "mystan_kempir_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.38,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.662,
+            "to": 0.911,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.272,
+            "until": 0.662,
+            "effect": "warn_disk",
+            "anchor": "target",
+            "options": {
+              "radius": 1.4
+            }
+          },
+          {
+            "at": 0.662,
+            "effect": "mystan_magic",
+            "anchor": "target",
+            "options": {
+              "radius": 1.4,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Throw": {
+        "asset": "mystan_kempir_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.02,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.459,
+            "to": 0.612,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.069,
+            "until": 0.459,
+            "effect": "warn_disk",
+            "anchor": "target",
+            "options": {
+              "radius": 1.1
+            }
+          },
+          {
+            "at": 0.459,
+            "effect": "mystan_magic",
+            "anchor": "target",
+            "options": {
+              "radius": 1.1,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "PoisonCloud": {
+        "asset": "mystan_kempir_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.78,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.765,
+            "to": 1.05,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.375,
+            "until": 0.765,
+            "effect": "warn_disk",
+            "anchor": "target",
+            "options": {
+              "radius": 1.9
+            }
+          },
+          {
+            "at": 0.765,
+            "effect": "mystan_poison",
+            "anchor": "target",
+            "options": {
+              "radius": 1.9,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "StaffSlam": {
+        "asset": "mystan_kempir_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.45,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.768,
+            "to": 0.899,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.378,
+            "until": 0.768,
+            "effect": "warn_disk",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.7
+            }
+          },
+          {
+            "at": 0.768,
+            "effect": "mystan_staff",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.7,
+              "mirror": 1
+            }
+          }
+        ]
+      }
+    },
+    "zheztyrnak": {
+      "Slash": {
+        "asset": "zheztyrnak_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 0.86,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.37,
+            "to": 0.499,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0,
+            "until": 0.37,
+            "effect": "warn_claw",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.64
+            }
+          },
+          {
+            "at": 0.37,
+            "effect": "copper_claw",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.64,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Slash_2": {
+        "asset": "zheztyrnak_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 0.84,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.361,
+            "to": 0.496,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0,
+            "until": 0.361,
+            "effect": "warn_claw",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.64
+            }
+          },
+          {
+            "at": 0.361,
+            "effect": "copper_claw",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.64,
+              "mirror": -1
+            }
+          }
+        ]
+      },
+      "TripleSlash": {
+        "asset": "zheztyrnak_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.65,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.363,
+            "to": 0.478,
+            "type": "suggested_attack"
+          },
+          {
+            "from": 0.66,
+            "to": 0.808,
+            "type": "suggested_attack"
+          },
+          {
+            "from": 1.105,
+            "to": 1.254,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0,
+            "until": 0.363,
+            "effect": "warn_claw",
+            "anchor": "ground",
+            "options": {
+              "offset_yaw": 0.3,
+              "radius": 1.93
+            }
+          },
+          {
+            "at": 0.363,
+            "effect": "copper_combo",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.93,
+              "mirror": 1
+            }
+          },
+          {
+            "at": 0.478,
+            "until": 0.66,
+            "effect": "warn_claw",
+            "anchor": "ground",
+            "options": {
+              "offset_yaw": -0.3,
+              "radius": 1.93
+            }
+          },
+          {
+            "at": 0.66,
+            "effect": "copper_combo",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.93,
+              "mirror": -1
+            }
+          },
+          {
+            "at": 0.808,
+            "until": 1.105,
+            "effect": "warn_claw",
+            "anchor": "ground",
+            "options": {
+              "offset_yaw": 0.3,
+              "radius": 1.93
+            }
+          },
+          {
+            "at": 1.105,
+            "effect": "copper_combo",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.93,
+              "mirror": 1
+            }
+          }
+        ]
+      }
+    },
+    "ubbe": {
+      "Cast": {
+        "asset": "ubbe_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.5,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.72,
+            "to": 0.99,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.33,
+            "until": 0.72,
+            "effect": "warn_charge",
+            "anchor": "ground",
+            "options": {
+              "radius": 4.558
+            }
+          },
+          {
+            "at": 0.72,
+            "effect": "ubbe_wave",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.72,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "WaterWave": {
+        "asset": "ubbe_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.6,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.688,
+            "to": 0.944,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.298,
+            "until": 0.688,
+            "effect": "warn_charge",
+            "anchor": "ground",
+            "options": {
+              "radius": 4.558
+            }
+          },
+          {
+            "at": 0.688,
+            "effect": "ubbe_wave",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.72,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Whirlpool": {
+        "asset": "ubbe_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 2.05,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.758,
+            "to": 1.476,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.368,
+            "until": 0.758,
+            "effect": "warn_disk",
+            "anchor": "target",
+            "options": {
+              "radius": 2.09
+            }
+          },
+          {
+            "at": 0.758,
+            "effect": "ubbe_whirlpool",
+            "anchor": "target",
+            "options": {
+              "radius": 2.09,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Pull": {
+        "asset": "ubbe_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.45,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.652,
+            "to": 0.913,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.262,
+            "until": 0.652,
+            "effect": "warn_disk",
+            "anchor": "target",
+            "options": {
+              "radius": 1.5
+            }
+          },
+          {
+            "at": 0.652,
+            "effect": "ubbe_whirlpool",
+            "anchor": "target",
+            "options": {
+              "radius": 1.5,
+              "mirror": 1
+            }
+          }
+        ]
+      }
+    },
+    "su_perisi": {
+      "WaterBolt": {
+        "asset": "su_perisi_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.28,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.55,
+            "to": 0.755,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.16,
+            "until": 0.55,
+            "effect": "warn_charge",
+            "anchor": "ground",
+            "options": {
+              "radius": 4.3
+            }
+          },
+          {
+            "at": 0.55,
+            "effect": "water_bolt",
+            "anchor": "socket",
+            "options": {
+              "radius": 0.51,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "SirenSong": {
+        "asset": "su_perisi_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 2.25,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.9,
+            "to": 1.62,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.51,
+            "until": 0.9,
+            "effect": "warn_disk",
+            "anchor": "ground",
+            "options": {
+              "radius": 2.47
+            }
+          },
+          {
+            "at": 0.9,
+            "effect": "siren_song",
+            "anchor": "ground",
+            "options": {
+              "radius": 2.47,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Charm": {
+        "asset": "su_perisi_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.55,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.698,
+            "to": 1.008,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.308,
+            "until": 0.698,
+            "effect": "warn_disk",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.75
+            }
+          },
+          {
+            "at": 0.698,
+            "effect": "siren_song",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.75,
+              "mirror": 1
+            }
+          }
+        ]
+      }
+    },
+    "albasty": {
+      "Curse": {
+        "asset": "albasty_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.35,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.608,
+            "to": 0.81,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.218,
+            "until": 0.608,
+            "effect": "warn_disk",
+            "anchor": "target",
+            "options": {
+              "radius": 1.58
+            }
+          },
+          {
+            "at": 0.608,
+            "effect": "albasty_curse",
+            "anchor": "target",
+            "options": {
+              "radius": 1.58,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Summon": {
+        "asset": "albasty_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.85,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.888,
+            "to": 1.165,
+            "type": "suggested_ability"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.498,
+            "until": 0.888,
+            "effect": "warn_disk",
+            "anchor": "target",
+            "options": {
+              "radius": 1.75
+            }
+          },
+          {
+            "at": 0.888,
+            "effect": "albasty_summon",
+            "anchor": "target",
+            "options": {
+              "radius": 1.75,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Slam": {
+        "asset": "albasty_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.55,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.698,
+            "to": 0.93,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.308,
+            "until": 0.698,
+            "effect": "warn_disk",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.9
+            }
+          },
+          {
+            "at": 0.698,
+            "effect": "albasty_pound",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.9,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "GroundPound": {
+        "asset": "albasty_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.75,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.945,
+            "to": 1.155,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.555,
+            "until": 0.945,
+            "effect": "warn_disk",
+            "anchor": "ground",
+            "options": {
+              "radius": 2.46
+            }
+          },
+          {
+            "at": 0.945,
+            "effect": "albasty_pound",
+            "anchor": "ground",
+            "options": {
+              "radius": 2.46,
+              "mirror": 1
+            }
+          }
+        ]
+      }
+    },
+    "kok_buka": {
+      "Charge": {
+        "asset": "kok_buka_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.35,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.472,
+            "to": 0.972,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.082,
+            "until": 0.472,
+            "effect": "warn_charge",
+            "anchor": "ground",
+            "options": {
+              "radius": 4.5
+            }
+          },
+          {
+            "at": 0.472,
+            "effect": "bull_charge",
+            "anchor": "rear",
+            "options": {
+              "radius": 1.19,
+              "mirror": 1
+            }
+          },
+          {
+            "at": 0.68,
+            "effect": "bull_charge",
+            "anchor": "rear",
+            "options": {}
+          },
+          {
+            "at": 0.87,
+            "effect": "bull_charge",
+            "anchor": "rear",
+            "options": {}
+          }
+        ]
+      },
+      "Charge_Loop": {
+        "asset": "kok_buka_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "authored_vfx_timing",
+        "duration_seconds": 0.66,
+        "loop": true,
+        "windows": [],
+        "cues": [
+          {
+            "at": 0.08,
+            "effect": "bull_charge",
+            "anchor": "rear",
+            "options": {
+              "radius": 1.19,
+              "mirror": 1
+            }
+          },
+          {
+            "at": 0.39,
+            "effect": "bull_charge",
+            "anchor": "rear",
+            "options": {}
+          }
+        ]
+      },
+      "Charge_End": {
+        "asset": "kok_buka_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.05,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.294,
+            "to": 0.452,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.294,
+            "effect": "bull_charge",
+            "anchor": "rear",
+            "options": {
+              "radius": 1.19,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "HornSweep": {
+        "asset": "kok_buka_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.38,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.704,
+            "to": 0.938,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.314,
+            "until": 0.704,
+            "effect": "warn_horn",
+            "anchor": "ground",
+            "options": {
+              "radius": 2.04
+            }
+          },
+          {
+            "at": 0.704,
+            "effect": "bull_horn",
+            "anchor": "actor",
+            "options": {
+              "radius": 2.04,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Stomp": {
+        "asset": "kok_buka_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.35,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.661,
+            "to": 0.864,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.271,
+            "until": 0.661,
+            "effect": "warn_disk",
+            "anchor": "ground",
+            "options": {
+              "radius": 2.26
+            }
+          },
+          {
+            "at": 0.661,
+            "effect": "bull_stomp",
+            "anchor": "ground",
+            "options": {
+              "radius": 2.26,
+              "mirror": 1
+            }
+          }
+        ]
+      }
+    },
+    "duley_zhyn": {
+      "FireWave": {
+        "asset": "duley_zhyn_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.8,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.792,
+            "to": 0.99,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.402,
+            "until": 0.792,
+            "effect": "warn_charge",
+            "anchor": "ground",
+            "options": {
+              "radius": 4.795
+            }
+          },
+          {
+            "at": 0.792,
+            "effect": "dulei_fire",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.83,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Summon": {
+        "asset": "duley_zhyn_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 2.0,
+        "loop": false,
+        "windows": [
+          {
+            "from": 1.04,
+            "to": 1.4,
+            "type": "suggested_ability"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.65,
+            "until": 1.04,
+            "effect": "warn_disk",
+            "anchor": "target",
+            "options": {
+              "radius": 1.65
+            }
+          },
+          {
+            "at": 1.04,
+            "effect": "dulei_summon",
+            "anchor": "target",
+            "options": {
+              "radius": 1.65,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Rage": {
+        "asset": "duley_zhyn_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "authored_vfx_timing",
+        "duration_seconds": 2.1,
+        "loop": false,
+        "windows": [],
+        "cues": [
+          {
+            "at": 0.79,
+            "effect": "dulei_rage",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.68,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "PhaseShift": {
+        "asset": "duley_zhyn_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.65,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.891,
+            "to": 1.089,
+            "type": "suggested_ability"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.501,
+            "until": 0.891,
+            "effect": "warn_disk",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.68
+            }
+          },
+          {
+            "at": 0.891,
+            "effect": "dulei_rage",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.68,
+              "mirror": 1
+            }
+          }
+        ]
+      }
+    },
+    "zhalmauyz_kempir": {
+      "Claw": {
+        "asset": "zhalmauyz_kempir_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.0,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.44,
+            "to": 0.6,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.05,
+            "until": 0.44,
+            "effect": "warn_claw",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.83
+            }
+          },
+          {
+            "at": 0.44,
+            "effect": "double_claw",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.83,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "DoubleClaw": {
+        "asset": "zhalmauyz_kempir_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.47,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.47,
+            "to": 0.603,
+            "type": "suggested_attack"
+          },
+          {
+            "from": 0.794,
+            "to": 0.956,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.08,
+            "until": 0.47,
+            "effect": "warn_claw",
+            "anchor": "ground",
+            "options": {
+              "offset_yaw": 0.3,
+              "radius": 1.83
+            }
+          },
+          {
+            "at": 0.47,
+            "effect": "double_claw",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.83,
+              "mirror": 1
+            }
+          },
+          {
+            "at": 0.603,
+            "until": 0.794,
+            "effect": "warn_claw",
+            "anchor": "ground",
+            "options": {
+              "offset_yaw": -0.3,
+              "radius": 1.83
+            }
+          },
+          {
+            "at": 0.794,
+            "effect": "double_claw",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.83,
+              "mirror": -1
+            }
+          }
+        ]
+      }
+    },
+    "kuldirgish": {
+      "Spin": {
+        "asset": "kuldirgish_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.45,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.522,
+            "to": 1.0,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.132,
+            "until": 0.522,
+            "effect": "warn_disk",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.95
+            }
+          },
+          {
+            "at": 0.522,
+            "effect": "ghost_spin",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.95,
+              "mirror": 1
+            }
+          },
+          {
+            "at": 0.69,
+            "effect": "ghost_spin",
+            "anchor": "actor",
+            "options": {
+              "mirror": -1
+            }
+          },
+          {
+            "at": 0.86,
+            "effect": "ghost_spin",
+            "anchor": "actor",
+            "options": {}
+          }
+        ]
+      },
+      "Lure": {
+        "asset": "kuldirgish_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.4,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.616,
+            "to": 0.952,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.226,
+            "until": 0.616,
+            "effect": "warn_disk",
+            "anchor": "target",
+            "options": {
+              "radius": 1.52
+            }
+          },
+          {
+            "at": 0.616,
+            "effect": "ghost_illusion",
+            "anchor": "target",
+            "options": {
+              "radius": 1.52,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Fade": {
+        "asset": "kuldirgish_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "authored_vfx_timing",
+        "duration_seconds": 1.36,
+        "loop": false,
+        "windows": [],
+        "cues": [
+          {
+            "at": 0.48,
+            "effect": "ghost_illusion",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.52,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Scare": {
+        "asset": "kuldirgish_animated.glb",
+        "timing_source": "Enemy_Combat_V3/manifest.json",
+        "timing_status": "source_windows",
+        "duration_seconds": 1.1,
+        "loop": false,
+        "windows": [
+          {
+            "from": 0.44,
+            "to": 0.605,
+            "type": "suggested_attack"
+          }
+        ],
+        "cues": [
+          {
+            "at": 0.05,
+            "until": 0.44,
+            "effect": "warn_disk",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.52
+            }
+          },
+          {
+            "at": 0.44,
+            "effect": "ghost_illusion",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.52,
+              "mirror": 1
+            }
+          }
+        ]
+      }
+    },
+    "koltausar": {
+      "WaterMagic": {
+        "asset": "koltausar_animated.glb",
+        "timing_source": "NPC_Animated_V2/manifest.json",
+        "timing_status": "authored_vfx_timing",
+        "duration_seconds": 2.0,
+        "loop": false,
+        "windows": [],
+        "cues": [
+          {
+            "at": 0.79,
+            "effect": "npc_water",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.28,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "DrinkWater": {
+        "asset": "koltausar_animated.glb",
+        "timing_source": "NPC_Animated_V2/manifest.json",
+        "timing_status": "authored_vfx_timing",
+        "duration_seconds": 2.0,
+        "loop": false,
+        "windows": [],
+        "cues": [
+          {
+            "at": 0.8,
+            "effect": "npc_water",
+            "anchor": "target",
+            "options": {
+              "radius": 0.73,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "WaterWave": {
+        "asset": "koltausar_animated.glb",
+        "timing_source": "NPC_Animated_V2/manifest.json",
+        "timing_status": "authored_vfx_timing",
+        "duration_seconds": 1.7,
+        "loop": false,
+        "windows": [],
+        "cues": [
+          {
+            "at": 0.78,
+            "effect": "npc_wave",
+            "anchor": "actor",
+            "options": {
+              "radius": 1.24,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Cast": {
+        "asset": "koltausar_animated.glb",
+        "timing_source": "NPC_Animated_V2/manifest.json",
+        "timing_status": "authored_vfx_timing",
+        "duration_seconds": 1.8,
+        "loop": false,
+        "windows": [],
+        "cues": [
+          {
+            "at": 0.76,
+            "effect": "npc_water",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.28,
+              "mirror": 1
+            }
+          }
+        ]
+      },
+      "Freed": {
+        "asset": "koltausar_animated.glb",
+        "timing_source": "NPC_Animated_V2/manifest.json",
+        "timing_status": "authored_vfx_timing",
+        "duration_seconds": 1.75,
+        "loop": false,
+        "windows": [],
+        "cues": [
+          {
+            "at": 0.44,
+            "effect": "npc_rescue",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.08,
+              "mirror": 1
+            }
+          }
+        ]
+      }
+    },
+    "zhelayak": {
+      "Freed": {
+        "asset": "zhelayak_animated.glb",
+        "timing_source": "NPC_Animated_V2/manifest.json",
+        "timing_status": "authored_vfx_timing",
+        "duration_seconds": 1.75,
+        "loop": false,
+        "windows": [],
+        "cues": [
+          {
+            "at": 0.44,
+            "effect": "npc_rescue",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.08,
+              "mirror": 1
+            }
+          }
+        ]
+      }
+    },
+    "sakkulak": {
+      "Freed": {
+        "asset": "sakkulak_animated.glb",
+        "timing_source": "NPC_Animated_V2/manifest.json",
+        "timing_status": "authored_vfx_timing",
+        "duration_seconds": 1.75,
+        "loop": false,
+        "windows": [],
+        "cues": [
+          {
+            "at": 0.44,
+            "effect": "npc_rescue",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.08,
+              "mirror": 1
+            }
+          }
+        ]
+      }
+    },
+    "tolagay": {
+      "Freed": {
+        "asset": "tolagay_animated.glb",
+        "timing_source": "NPC_Animated_V2/manifest.json",
+        "timing_status": "authored_vfx_timing",
+        "duration_seconds": 1.75,
+        "loop": false,
+        "windows": [],
+        "cues": [
+          {
+            "at": 0.44,
+            "effect": "npc_rescue",
+            "anchor": "ground",
+            "options": {
+              "radius": 1.08,
+              "mirror": 1
+            }
+          }
+        ]
+      }
+    }
+  }
+}

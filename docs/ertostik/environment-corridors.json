@@ -1,0 +1,6731 @@
+{
+  "format": "GLB 2.0",
+  "up_axis": "+Y",
+  "front_axis": "-Z",
+  "units": "meters",
+  "grid_m": 2,
+  "assets": [
+    {
+      "id": "corridor_straight",
+      "name_ru": "Прямой коридор",
+      "group": "00_modular",
+      "file": "assets/00_modular/corridor_straight.glb",
+      "dimensions_m": [
+        2.0,
+        1.31,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          1.12,
+          1.0
+        ]
+      ],
+      "triangles": 2028,
+      "materials": 4,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "corridor",
+      "theme": 0,
+      "footprint_m": [
+        2,
+        2
+      ],
+      "description": "Базовая ячейка, соединение север-юг.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            1.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -0.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            0.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -0.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          0.25
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "corridor_long",
+      "name_ru": "Длинный коридор",
+      "group": "00_modular",
+      "file": "assets/00_modular/corridor_long.glb",
+      "dimensions_m": [
+        2.0,
+        1.31,
+        4.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -2.0
+        ],
+        [
+          1.0,
+          1.12,
+          2.0
+        ]
+      ],
+      "triangles": 4056,
+      "materials": 4,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "corridor",
+      "theme": 0,
+      "footprint_m": [
+        2,
+        4
+      ],
+      "description": "Две ячейки по оси Z.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -2.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            2.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -0.89,
+            0.56,
+            -1.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -0.89,
+            0.56,
+            1.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            0.89,
+            0.56,
+            -1.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            0.89,
+            0.56,
+            1.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -1.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          1.25
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "corridor_corner",
+      "name_ru": "Поворот на 90°",
+      "group": "00_modular",
+      "file": "assets/00_modular/corridor_corner.glb",
+      "dimensions_m": [
+        2.0,
+        1.31,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          1.12,
+          1.0
+        ]
+      ],
+      "triangles": 2028,
+      "materials": 4,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "corridor",
+      "theme": 0,
+      "footprint_m": [
+        2,
+        2
+      ],
+      "description": "Поворот N → E.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        },
+        {
+          "side": "E",
+          "position": [
+            1.0,
+            0,
+            0.0
+          ],
+          "outward_normal": [
+            1,
+            0,
+            0
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            0.0,
+            0.56,
+            0.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -0.89,
+            0.56,
+            -0.10999999999999999
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.78
+          ]
+        }
+      ],
+      "props": [],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -0.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          0.25
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "corridor_t_junction",
+      "name_ru": "Т-образная развилка",
+      "group": "00_modular",
+      "file": "assets/00_modular/corridor_t_junction.glb",
+      "dimensions_m": [
+        2.0,
+        1.31,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          1.12,
+          1.0
+        ]
+      ],
+      "triangles": 1044,
+      "materials": 4,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "corridor",
+      "theme": 0,
+      "footprint_m": [
+        2,
+        2
+      ],
+      "description": "Три открытых стороны.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        },
+        {
+          "side": "E",
+          "position": [
+            1.0,
+            0,
+            0.0
+          ],
+          "outward_normal": [
+            1,
+            0,
+            0
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        },
+        {
+          "side": "W",
+          "position": [
+            -1.0,
+            0,
+            0.0
+          ],
+          "outward_normal": [
+            -1,
+            0,
+            0
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            0.0,
+            0.56,
+            0.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        }
+      ],
+      "props": [],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -0.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          0.25
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "corridor_crossroad",
+      "name_ru": "Перекрёсток",
+      "group": "00_modular",
+      "file": "assets/00_modular/corridor_crossroad.glb",
+      "dimensions_m": [
+        2.0,
+        0.248,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          0.058,
+          1.0
+        ]
+      ],
+      "triangles": 716,
+      "materials": 4,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "corridor",
+      "theme": 0,
+      "footprint_m": [
+        2,
+        2
+      ],
+      "description": "Открыты все четыре стороны; узор указывает центр.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        },
+        {
+          "side": "E",
+          "position": [
+            1.0,
+            0,
+            0.0
+          ],
+          "outward_normal": [
+            1,
+            0,
+            0
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            1.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        },
+        {
+          "side": "W",
+          "position": [
+            -1.0,
+            0,
+            0.0
+          ],
+          "outward_normal": [
+            -1,
+            0,
+            0
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        }
+      ],
+      "wall_colliders": [],
+      "props": [],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -0.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          0.25
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "corridor_dead_end",
+      "name_ru": "Тупик с печатью",
+      "group": "00_modular",
+      "file": "assets/00_modular/corridor_dead_end.glb",
+      "dimensions_m": [
+        2.0,
+        1.31,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          1.12,
+          1.0
+        ]
+      ],
+      "triangles": 3668,
+      "materials": 4,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "corridor",
+      "theme": 0,
+      "footprint_m": [
+        2,
+        2
+      ],
+      "description": "Закрытый конец с рельефом.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            0.0,
+            0.56,
+            0.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -0.89,
+            0.56,
+            -0.10999999999999999
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.78
+          ]
+        },
+        {
+          "center": [
+            0.89,
+            0.56,
+            -0.10999999999999999
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.78
+          ]
+        }
+      ],
+      "props": [],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -0.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          0.25
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "corridor_arch",
+      "name_ru": "Арочный проход",
+      "group": "00_modular",
+      "file": "assets/00_modular/corridor_arch.glb",
+      "dimensions_m": [
+        2.0,
+        2.67,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          2.48,
+          1.0
+        ]
+      ],
+      "triangles": 2196,
+      "materials": 4,
+      "collision_suggestion": "custom_static",
+      "notes": "Арка над проходом; проверьте камеру и габарит героя.",
+      "kind": "corridor",
+      "theme": 0,
+      "footprint_m": [
+        2,
+        2
+      ],
+      "description": "Арочный портал, повышенная высота в центре.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            1.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -0.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            0.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -0.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          0.25
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "corridor_stairs",
+      "name_ru": "Лестница",
+      "group": "00_modular",
+      "file": "assets/00_modular/corridor_stairs.glb",
+      "dimensions_m": [
+        2.0,
+        1.385,
+        3.999
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -2.0
+        ],
+        [
+          1.0,
+          1.195,
+          2.0
+        ]
+      ],
+      "triangles": 576,
+      "materials": 5,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "corridor",
+      "theme": 0,
+      "footprint_m": [
+        2,
+        4
+      ],
+      "description": "Подъём 0.8 м вдоль +Z; нужна наклонная коллизия.",
+      "grid_m": 2,
+      "floor_y": null,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -2.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0.8,
+            2.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        }
+      ],
+      "wall_colliders": [],
+      "props": [],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -1.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          1.25
+        ]
+      },
+      "hazard_regions": [],
+      "floor_profile": {
+        "type": "stair",
+        "rise_m": 0.8,
+        "direction": "+Z",
+        "step_count": 8
+      }
+    },
+    {
+      "id": "corridor_bridge",
+      "name_ru": "Каменный мост",
+      "group": "00_modular",
+      "file": "assets/00_modular/corridor_bridge.glb",
+      "dimensions_m": [
+        2.0,
+        0.885,
+        4.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.22,
+          -2.0
+        ],
+        [
+          1.0,
+          0.665,
+          2.0
+        ]
+      ],
+      "triangles": 336,
+      "materials": 4,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "corridor",
+      "theme": 0,
+      "footprint_m": [
+        2,
+        4
+      ],
+      "description": "Мост без дна вокруг настила; уровень настила Y=0.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -2.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            2.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        }
+      ],
+      "wall_colliders": [],
+      "props": [],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -1.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          1.25
+        ]
+      },
+      "hazard_regions": [],
+      "floor_profile": {
+        "type": "bridge",
+        "walkable_width_m": 1.66
+      }
+    },
+    {
+      "id": "corridor_trap",
+      "name_ru": "Коридор с ловушкой",
+      "group": "00_modular",
+      "file": "assets/00_modular/corridor_trap.glb",
+      "dimensions_m": [
+        2.0,
+        1.31,
+        2.0
+      ],
+      "bounds_m": [
+        [
+          -1.0,
+          -0.19,
+          -1.0
+        ],
+        [
+          1.0,
+          1.12,
+          1.0
+        ]
+      ],
+      "triangles": 2328,
+      "materials": 5,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "corridor",
+      "theme": 0,
+      "footprint_m": [
+        2,
+        2
+      ],
+      "description": "Плита с убранными шипами. Активное состояние из V1 или код Godot.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -1.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            1.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.5
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -0.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            0.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "spike_trap_retracted",
+          "position": [
+            0,
+            0.025,
+            0
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.79
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -0.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          0.25
+        ]
+      },
+      "hazard_regions": [
+        {
+          "type": "spikes",
+          "center": [
+            0,
+            0,
+            0
+          ],
+          "size_xz": [
+            1.5,
+            1.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serpent_corridor",
+      "name_ru": "Змеиный коридор",
+      "group": "01_caves",
+      "file": "assets/01_caves/serpent_corridor.glb",
+      "dimensions_m": [
+        4.0,
+        1.438,
+        6.0
+      ],
+      "bounds_m": [
+        [
+          -2.0,
+          -0.19,
+          -3.0
+        ],
+        [
+          2.0,
+          1.248,
+          3.0
+        ]
+      ],
+      "triangles": 11560,
+      "materials": 7,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "corridor",
+      "theme": 1,
+      "footprint_m": [
+        4,
+        6
+      ],
+      "description": "Бирюзовые кристаллы, змеиные рельефы, каменные глыбы.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -1.5,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.5,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.5,
+            0.56,
+            2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.5,
+            0.56,
+            2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "crystal_cluster",
+          "position": [
+            -1.35,
+            0,
+            -1.95
+          ],
+          "yaw_degrees": 10,
+          "scale": 0.65
+        },
+        {
+          "source": "serpent_totem",
+          "position": [
+            1.35,
+            0,
+            1.8
+          ],
+          "yaw_degrees": 180,
+          "scale": 0.65
+        },
+        {
+          "source": "rock_low",
+          "position": [
+            -1.34,
+            0,
+            1.2
+          ],
+          "yaw_degrees": 60,
+          "scale": 0.57
+        },
+        {
+          "source": "stalagmite_cluster",
+          "position": [
+            1.4,
+            0,
+            -1.5
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.46
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -2.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          2.25
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "cave_trap_room",
+      "name_ru": "Пещера с ловушками",
+      "group": "01_caves",
+      "file": "assets/01_caves/cave_trap_room.glb",
+      "dimensions_m": [
+        6.0,
+        1.63,
+        6.0
+      ],
+      "bounds_m": [
+        [
+          -3.0,
+          -0.19,
+          -3.0
+        ],
+        [
+          3.0,
+          1.44,
+          3.0
+        ]
+      ],
+      "triangles": 14812,
+      "materials": 9,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "room",
+      "theme": 1,
+      "footprint_m": [
+        6,
+        6
+      ],
+      "description": "Учебная комната: боковые кристаллы и полоса ловушек.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -2.0,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            2.0,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -2.0,
+            0.56,
+            2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            2.0,
+            0.56,
+            2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "serpent_totem",
+          "position": [
+            -2,
+            0,
+            2.12
+          ],
+          "yaw_degrees": 180,
+          "scale": 0.75
+        },
+        {
+          "source": "crystal_cluster",
+          "position": [
+            -2,
+            0,
+            -1.9
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.8
+        },
+        {
+          "source": "spike_trap_retracted",
+          "position": [
+            -2,
+            0.025,
+            0
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.78
+        },
+        {
+          "source": "serpent_totem",
+          "position": [
+            2,
+            0,
+            2.12
+          ],
+          "yaw_degrees": 180,
+          "scale": 0.75
+        },
+        {
+          "source": "crystal_cluster",
+          "position": [
+            2,
+            0,
+            -1.9
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.8
+        },
+        {
+          "source": "spike_trap_retracted",
+          "position": [
+            2,
+            0.025,
+            0
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.78
+        },
+        {
+          "source": "wind_vane",
+          "position": [
+            -1.32,
+            0,
+            1.47
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.62
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -2.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          2.25
+        ],
+        "puzzle": [
+          -1.32,
+          0,
+          1.47
+        ]
+      },
+      "hazard_regions": [
+        {
+          "type": "spikes",
+          "center": [
+            -2,
+            0,
+            0
+          ],
+          "size_xz": [
+            1.45,
+            1.45
+          ]
+        },
+        {
+          "type": "spikes",
+          "center": [
+            2,
+            0,
+            0
+          ],
+          "size_xz": [
+            1.45,
+            1.45
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cursed_root_corridor",
+      "name_ru": "Коридор проклятых корней",
+      "group": "02_cursed_grove",
+      "file": "assets/02_cursed_grove/cursed_root_corridor.glb",
+      "dimensions_m": [
+        4.006,
+        1.652,
+        6.0
+      ],
+      "bounds_m": [
+        [
+          -2.003,
+          -0.19,
+          -3.0
+        ],
+        [
+          2.003,
+          1.462,
+          3.0
+        ]
+      ],
+      "triangles": 11616,
+      "materials": 8,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "corridor",
+      "theme": 2,
+      "footprint_m": [
+        4,
+        6
+      ],
+      "description": "Корни ползут вдоль стен; зелёные капли и обереги.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -1.5,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.5,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.5,
+            0.56,
+            2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.5,
+            0.56,
+            2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "cursed_root_tree",
+          "position": [
+            -1.35,
+            0,
+            -1.5
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.68
+        },
+        {
+          "source": "hanging_charms",
+          "position": [
+            -1.46,
+            0,
+            2.2
+          ],
+          "yaw_degrees": 90,
+          "scale": 0.52
+        },
+        {
+          "source": "cursed_root_tree",
+          "position": [
+            1.35,
+            0,
+            1.6
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.68
+        },
+        {
+          "source": "hanging_charms",
+          "position": [
+            1.46,
+            0,
+            -2.2
+          ],
+          "yaw_degrees": 90,
+          "scale": 0.52
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -2.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          2.25
+        ]
+      },
+      "hazard_regions": [
+        {
+          "type": "curse",
+          "center": [
+            -1.32,
+            0,
+            0.2
+          ],
+          "size_xz": [
+            0.86,
+            1.24
+          ]
+        },
+        {
+          "type": "curse",
+          "center": [
+            1.32,
+            0,
+            0.2
+          ],
+          "size_xz": [
+            0.86,
+            1.24
+          ]
+        }
+      ]
+    },
+    {
+      "id": "witch_alchemy_room",
+      "name_ru": "Зельеварня Мыстан",
+      "group": "02_cursed_grove",
+      "file": "assets/02_cursed_grove/witch_alchemy_room.glb",
+      "dimensions_m": [
+        6.0,
+        1.781,
+        6.0
+      ],
+      "bounds_m": [
+        [
+          -3.0,
+          -0.19,
+          -3.0
+        ],
+        [
+          3.0,
+          1.591,
+          3.0
+        ]
+      ],
+      "triangles": 22596,
+      "materials": 12,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "room",
+      "theme": 2,
+      "footprint_m": [
+        6,
+        6
+      ],
+      "description": "Два боковых рабочих места, котлы, зелья, талисманы.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -2.0,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            2.0,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -2.0,
+            0.56,
+            2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            2.0,
+            0.56,
+            2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "cursed_root_tree",
+          "position": [
+            -2.28,
+            0,
+            2.03
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.74
+        },
+        {
+          "source": "witch_cauldron",
+          "position": [
+            -1.82,
+            0,
+            0.6
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.9
+        },
+        {
+          "source": "hanging_charms",
+          "position": [
+            -2.18,
+            0,
+            -2.58
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.58
+        },
+        {
+          "source": "cursed_root_tree",
+          "position": [
+            2.28,
+            0,
+            2.03
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.74
+        },
+        {
+          "source": "witch_cauldron",
+          "position": [
+            1.82,
+            0,
+            0.6
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.9
+        },
+        {
+          "source": "hanging_charms",
+          "position": [
+            2.18,
+            0,
+            -2.58
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.58
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -2.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          2.25
+        ],
+        "alchemy_station": [
+          -1.82,
+          0,
+          0.6
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "copper_mine_corridor",
+      "name_ru": "Медный шахтный тоннель",
+      "group": "03_copper_mines",
+      "file": "assets/03_copper_mines/copper_mine_corridor.glb",
+      "dimensions_m": [
+        4.0,
+        1.855,
+        6.0
+      ],
+      "bounds_m": [
+        [
+          -2.0,
+          -0.19,
+          -3.0
+        ],
+        [
+          2.0,
+          1.665,
+          3.0
+        ]
+      ],
+      "triangles": 11128,
+      "materials": 5,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "corridor",
+      "theme": 3,
+      "footprint_m": [
+        4,
+        6
+      ],
+      "description": "Шахтные рельсы сбоку, подпорки, залежи меди.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -1.5,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.5,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.5,
+            0.56,
+            2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.5,
+            0.56,
+            2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "mine_track_2m",
+          "position": [
+            -0.87,
+            0.006,
+            -2
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.93
+        },
+        {
+          "source": "mine_track_2m",
+          "position": [
+            -0.87,
+            0.006,
+            0
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.93
+        },
+        {
+          "source": "mine_track_2m",
+          "position": [
+            -0.87,
+            0.006,
+            2
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.93
+        },
+        {
+          "source": "copper_ore",
+          "position": [
+            1.35,
+            0,
+            -2
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.6
+        },
+        {
+          "source": "copper_ore",
+          "position": [
+            1.35,
+            0,
+            2
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.6
+        },
+        {
+          "source": "mine_cart",
+          "position": [
+            -0.87,
+            0.14,
+            1.45
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.72
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -2.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          2.25
+        ],
+        "rail": [
+          -0.87,
+          0,
+          0
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "copper_storage_room",
+      "name_ru": "Склад медной руды",
+      "group": "03_copper_mines",
+      "file": "assets/03_copper_mines/copper_storage_room.glb",
+      "dimensions_m": [
+        6.0,
+        1.652,
+        6.0
+      ],
+      "bounds_m": [
+        [
+          -3.0,
+          -0.19,
+          -3.0
+        ],
+        [
+          3.0,
+          1.462,
+          3.0
+        ]
+      ],
+      "triangles": 21496,
+      "materials": 10,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "room",
+      "theme": 3,
+      "footprint_m": [
+        6,
+        6
+      ],
+      "description": "Запасы руды, сундуки, вагонетка и низкие стеллажи.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -2.0,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            2.0,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -2.0,
+            0.56,
+            2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            2.0,
+            0.56,
+            2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "mine_track_2m",
+          "position": [
+            -1.58,
+            0.006,
+            -2
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.92
+        },
+        {
+          "source": "mine_track_2m",
+          "position": [
+            -1.58,
+            0.006,
+            0
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.92
+        },
+        {
+          "source": "mine_track_2m",
+          "position": [
+            -1.58,
+            0.006,
+            2
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.92
+        },
+        {
+          "source": "mine_cart",
+          "position": [
+            -1.58,
+            0.14,
+            0.6
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.85
+        },
+        {
+          "source": "claw_obelisk",
+          "position": [
+            2.04,
+            0,
+            2.02
+          ],
+          "yaw_degrees": 180,
+          "scale": 0.75
+        },
+        {
+          "source": "copper_ore",
+          "position": [
+            2,
+            0.49,
+            -2
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.55
+        },
+        {
+          "source": "copper_ore",
+          "position": [
+            2,
+            0.49,
+            0
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.55
+        },
+        {
+          "source": "sandyk_chest",
+          "position": [
+            -2.05,
+            0,
+            -2.02
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.66
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -2.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          2.25
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "flooded_corridor",
+      "name_ru": "Затопленный проход",
+      "group": "04_underground_lake",
+      "file": "assets/04_underground_lake/flooded_corridor.glb",
+      "dimensions_m": [
+        4.0,
+        1.68,
+        6.0
+      ],
+      "bounds_m": [
+        [
+          -2.0,
+          -0.56,
+          -3.0
+        ],
+        [
+          2.0,
+          1.12,
+          3.0
+        ]
+      ],
+      "triangles": 22044,
+      "materials": 8,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "corridor",
+      "theme": 4,
+      "footprint_m": [
+        4,
+        6
+      ],
+      "description": "Боковая водная полоса, каменный проход; вода — отдельная зона.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -1.5,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.5,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.5,
+            0.56,
+            2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.5,
+            0.56,
+            2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "wave_totem",
+          "position": [
+            -1.45,
+            -0.18,
+            -1.95
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.47
+        },
+        {
+          "source": "wave_totem",
+          "position": [
+            -1.45,
+            -0.18,
+            1.95
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.47
+        },
+        {
+          "source": "wave_totem",
+          "position": [
+            1.45,
+            -0.18,
+            -1.95
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.47
+        },
+        {
+          "source": "wave_totem",
+          "position": [
+            1.45,
+            -0.18,
+            1.95
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.47
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -2.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          2.25
+        ]
+      },
+      "hazard_regions": [
+        {
+          "type": "water",
+          "center": [
+            -1.5,
+            -0.18,
+            0
+          ],
+          "size_xz": [
+            1,
+            6
+          ]
+        },
+        {
+          "type": "water",
+          "center": [
+            1.5,
+            -0.18,
+            0
+          ],
+          "size_xz": [
+            1,
+            6
+          ]
+        }
+      ],
+      "floor_profile": {
+        "type": "water_channel",
+        "walkable_lane_center_x": 0,
+        "walkable_width_m": 2,
+        "water_surface_y": -0.18
+      }
+    },
+    {
+      "id": "water_shrine_room",
+      "name_ru": "Водное святилище",
+      "group": "04_underground_lake",
+      "file": "assets/04_underground_lake/water_shrine_room.glb",
+      "dimensions_m": [
+        6.0,
+        1.964,
+        6.0
+      ],
+      "bounds_m": [
+        [
+          -3.0,
+          -0.55,
+          -3.0
+        ],
+        [
+          3.0,
+          1.414,
+          3.0
+        ]
+      ],
+      "triangles": 22868,
+      "materials": 8,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "room",
+      "theme": 4,
+      "footprint_m": [
+        6,
+        6
+      ],
+      "description": "Каменная центральная дорожка с двумя боковыми бассейнами.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -2.0,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            2.0,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -2.0,
+            0.56,
+            2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            2.0,
+            0.56,
+            2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "water_basin",
+          "position": [
+            -2,
+            -0.18,
+            1.9
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.85
+        },
+        {
+          "source": "wave_totem",
+          "position": [
+            -2,
+            -0.18,
+            -1.9
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.7
+        },
+        {
+          "source": "water_bridge_2m",
+          "position": [
+            -2,
+            -0.24,
+            0
+          ],
+          "yaw_degrees": 90,
+          "scale": 0.86
+        },
+        {
+          "source": "water_basin",
+          "position": [
+            2,
+            -0.18,
+            1.9
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.85
+        },
+        {
+          "source": "wave_totem",
+          "position": [
+            2,
+            -0.18,
+            -1.9
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.7
+        },
+        {
+          "source": "water_bridge_2m",
+          "position": [
+            2,
+            -0.24,
+            0
+          ],
+          "yaw_degrees": 90,
+          "scale": 0.86
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -2.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          2.25
+        ],
+        "shrine": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hazard_regions": [
+        {
+          "type": "water",
+          "center": [
+            -2,
+            -0.18,
+            0
+          ],
+          "size_xz": [
+            2,
+            6
+          ]
+        },
+        {
+          "type": "water",
+          "center": [
+            2,
+            -0.18,
+            0
+          ],
+          "size_xz": [
+            2,
+            6
+          ]
+        }
+      ],
+      "floor_profile": {
+        "type": "water_channel",
+        "walkable_lane_center_x": 0,
+        "water_surface_y": -0.18
+      }
+    },
+    {
+      "id": "shadow_corridor",
+      "name_ru": "Коридор теней",
+      "group": "05_shadow_realm",
+      "file": "assets/05_shadow_realm/shadow_corridor.glb",
+      "dimensions_m": [
+        4.0,
+        1.789,
+        6.0
+      ],
+      "bounds_m": [
+        [
+          -2.0,
+          -0.19,
+          -3.0
+        ],
+        [
+          2.0,
+          1.599,
+          3.0
+        ]
+      ],
+      "triangles": 11960,
+      "materials": 4,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "corridor",
+      "theme": 5,
+      "footprint_m": [
+        4,
+        6
+      ],
+      "description": "Обсидиановые обелиски, фиолетовые печати и коконы.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -1.5,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.5,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.5,
+            0.56,
+            2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.5,
+            0.56,
+            2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "shadow_obelisk",
+          "position": [
+            -1.42,
+            0,
+            -1.85
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.65
+        },
+        {
+          "source": "monster_incubator",
+          "position": [
+            -1.4,
+            0,
+            1.85
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.56
+        },
+        {
+          "source": "shadow_obelisk",
+          "position": [
+            1.42,
+            0,
+            -1.85
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.65
+        },
+        {
+          "source": "monster_incubator",
+          "position": [
+            1.4,
+            0,
+            1.85
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.56
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -2.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          2.25
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "monster_incubator_room",
+      "name_ru": "Комната инкубаторов",
+      "group": "05_shadow_realm",
+      "file": "assets/05_shadow_realm/monster_incubator_room.glb",
+      "dimensions_m": [
+        6.0,
+        1.715,
+        6.0
+      ],
+      "bounds_m": [
+        [
+          -3.0,
+          -0.19,
+          -3.0
+        ],
+        [
+          3.0,
+          1.525,
+          3.0
+        ]
+      ],
+      "triangles": 22508,
+      "materials": 7,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "room",
+      "theme": 5,
+      "footprint_m": [
+        6,
+        6
+      ],
+      "description": "Четыре кокона, обелиск эха и рунический дешифратор.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -2.0,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            2.0,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -2.0,
+            0.56,
+            2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            2.0,
+            0.56,
+            2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "monster_incubator",
+          "position": [
+            -1.93,
+            0,
+            -1.72
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.85
+        },
+        {
+          "source": "monster_incubator",
+          "position": [
+            -1.93,
+            0,
+            1.72
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.85
+        },
+        {
+          "source": "shadow_obelisk",
+          "position": [
+            -2.2388,
+            0,
+            0
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.62
+        },
+        {
+          "source": "monster_incubator",
+          "position": [
+            1.93,
+            0,
+            -1.72
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.85
+        },
+        {
+          "source": "monster_incubator",
+          "position": [
+            1.93,
+            0,
+            1.72
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.85
+        },
+        {
+          "source": "rune_decoder",
+          "position": [
+            1.69,
+            0,
+            0
+          ],
+          "yaw_degrees": 90,
+          "scale": 0.68
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -2.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          2.25
+        ],
+        "decoder": [
+          1.69,
+          0,
+          0
+        ],
+        "enemy_spawn_left": [
+          -1.1,
+          0,
+          0
+        ],
+        "enemy_spawn_right": [
+          1.1,
+          0,
+          0
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "prison_corridor",
+      "name_ru": "Тюремный коридор",
+      "group": "06_ancient_prison",
+      "file": "assets/06_ancient_prison/prison_corridor.glb",
+      "dimensions_m": [
+        4.0,
+        1.31,
+        6.0
+      ],
+      "bounds_m": [
+        [
+          -2.0,
+          -0.19,
+          -3.0
+        ],
+        [
+          2.0,
+          1.12,
+          3.0
+        ]
+      ],
+      "triangles": 13784,
+      "materials": 7,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "corridor",
+      "theme": 6,
+      "footprint_m": [
+        4,
+        6
+      ],
+      "description": "Оковы, сломанные решётки и массивные печати.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -1.5,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.5,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.5,
+            0.56,
+            2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.5,
+            0.56,
+            2.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "chain_anchor",
+          "position": [
+            -1.45,
+            0,
+            -1.8
+          ],
+          "yaw_degrees": -90,
+          "scale": 0.72
+        },
+        {
+          "source": "broken_pillar",
+          "position": [
+            -1.35,
+            0,
+            1.7
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.69
+        },
+        {
+          "source": "chain_anchor",
+          "position": [
+            1.45,
+            0,
+            -1.8
+          ],
+          "yaw_degrees": 90,
+          "scale": 0.72
+        },
+        {
+          "source": "broken_pillar",
+          "position": [
+            1.35,
+            0,
+            1.7
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.69
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -2.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          2.25
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "destroyed_prison_room",
+      "name_ru": "Разрушенная темница",
+      "group": "06_ancient_prison",
+      "file": "assets/06_ancient_prison/destroyed_prison_room.glb",
+      "dimensions_m": [
+        8.0,
+        2.257,
+        8.0
+      ],
+      "bounds_m": [
+        [
+          -4.0,
+          -0.19,
+          -4.0
+        ],
+        [
+          4.0,
+          2.067,
+          4.0
+        ]
+      ],
+      "triangles": 39160,
+      "materials": 10,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "room",
+      "theme": 6,
+      "footprint_m": [
+        8,
+        8
+      ],
+      "description": "Таранные столбы, разбитые каменные блоки и клетка пленника.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -4.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            4.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -3.25,
+            0.56,
+            -3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.75,
+            0.56,
+            -3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.75,
+            0.56,
+            -3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            3.25,
+            0.56,
+            -3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -3.25,
+            0.56,
+            3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.75,
+            0.56,
+            3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.75,
+            0.56,
+            3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            3.25,
+            0.56,
+            3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -3.89,
+            0.56,
+            -3.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -3.89,
+            0.56,
+            -1.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -3.89,
+            0.56,
+            1.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -3.89,
+            0.56,
+            3.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            3.89,
+            0.56,
+            -3.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            3.89,
+            0.56,
+            -1.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            3.89,
+            0.56,
+            1.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            3.89,
+            0.56,
+            3.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "bull_totem",
+          "position": [
+            -2.92,
+            0,
+            2.8
+          ],
+          "yaw_degrees": 180,
+          "scale": 0.82
+        },
+        {
+          "source": "broken_pillar",
+          "position": [
+            -2.55,
+            0,
+            -1.85
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.95
+        },
+        {
+          "source": "chain_anchor",
+          "position": [
+            -2.83,
+            0,
+            -0.46
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.8
+        },
+        {
+          "source": "bull_totem",
+          "position": [
+            2.92,
+            0,
+            2.8
+          ],
+          "yaw_degrees": 180,
+          "scale": 0.82
+        },
+        {
+          "source": "broken_pillar",
+          "position": [
+            2.55,
+            0,
+            -1.85
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.95
+        },
+        {
+          "source": "chain_anchor",
+          "position": [
+            2.83,
+            0,
+            -0.46
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.8
+        },
+        {
+          "source": "prison_cage_open",
+          "position": [
+            2.45,
+            0,
+            1.63
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.76
+        },
+        {
+          "source": "prison_seal",
+          "position": [
+            0,
+            0.018,
+            -1.5
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.85
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -3.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          3.25
+        ],
+        "breakable_-1": [
+          -2.55,
+          0,
+          -1.85
+        ],
+        "breakable_1": [
+          2.55,
+          0,
+          -1.85
+        ],
+        "prisoner": [
+          2.45,
+          0,
+          1.63
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "mountain_passage",
+      "name_ru": "Горный переход",
+      "group": "07_steppe_arena",
+      "file": "assets/07_steppe_arena/mountain_passage.glb",
+      "dimensions_m": [
+        4.0,
+        1.751,
+        6.0
+      ],
+      "bounds_m": [
+        [
+          -2.0,
+          -0.19,
+          -3.0
+        ],
+        [
+          2.0,
+          1.561,
+          3.0
+        ]
+      ],
+      "triangles": 4280,
+      "materials": 11,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "corridor",
+      "theme": 7,
+      "footprint_m": [
+        4,
+        6
+      ],
+      "description": "Открытая степная тропа, без сплошных стен.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [],
+      "props": [
+        {
+          "source": "mountain_ridge",
+          "position": [
+            -1.48,
+            0,
+            -2.1
+          ],
+          "yaw_degrees": 90,
+          "scale": 0.42
+        },
+        {
+          "source": "mountain_ridge",
+          "position": [
+            -1.48,
+            0,
+            0.7
+          ],
+          "yaw_degrees": 90,
+          "scale": 0.42
+        },
+        {
+          "source": "steppe_menhir",
+          "position": [
+            -1.38,
+            0,
+            2.0
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.67
+        },
+        {
+          "source": "fire_brazier",
+          "position": [
+            -1.38,
+            0,
+            -0.55
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.55
+        },
+        {
+          "source": "mountain_ridge",
+          "position": [
+            1.48,
+            0,
+            -2.1
+          ],
+          "yaw_degrees": 90,
+          "scale": 0.42
+        },
+        {
+          "source": "mountain_ridge",
+          "position": [
+            1.48,
+            0,
+            0.7
+          ],
+          "yaw_degrees": 90,
+          "scale": 0.42
+        },
+        {
+          "source": "steppe_menhir",
+          "position": [
+            1.38,
+            0,
+            2.0
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.67
+        },
+        {
+          "source": "fire_brazier",
+          "position": [
+            1.38,
+            0,
+            -0.55
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.55
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -2.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          2.25
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "ancient_ritual_room",
+      "name_ru": "Древнее святилище",
+      "group": "07_steppe_arena",
+      "file": "assets/07_steppe_arena/ancient_ritual_room.glb",
+      "dimensions_m": [
+        8.0,
+        3.399,
+        8.0
+      ],
+      "bounds_m": [
+        [
+          -4.0,
+          -0.19,
+          -4.0
+        ],
+        [
+          4.0,
+          3.209,
+          4.0
+        ]
+      ],
+      "triangles": 26124,
+      "materials": 14,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "room",
+      "theme": 7,
+      "footprint_m": [
+        8,
+        8
+      ],
+      "description": "Степная ритуальная площадка перед финальным боссом; без стен.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -4.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            4.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [],
+      "props": [
+        {
+          "source": "steppe_menhir",
+          "position": [
+            -2.95,
+            0,
+            -2.9
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.95
+        },
+        {
+          "source": "steppe_menhir",
+          "position": [
+            -2.95,
+            0,
+            2.9
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.95
+        },
+        {
+          "source": "fire_brazier",
+          "position": [
+            -2.72,
+            0,
+            0
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.91
+        },
+        {
+          "source": "mountain_ridge",
+          "position": [
+            -3.1,
+            0,
+            -0.9
+          ],
+          "yaw_degrees": 90,
+          "scale": 0.52
+        },
+        {
+          "source": "steppe_menhir",
+          "position": [
+            2.95,
+            0,
+            -2.9
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.95
+        },
+        {
+          "source": "fire_brazier",
+          "position": [
+            2.72,
+            0,
+            0
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.91
+        },
+        {
+          "source": "mountain_ridge",
+          "position": [
+            3.1,
+            0,
+            -0.9
+          ],
+          "yaw_degrees": 90,
+          "scale": 0.52
+        },
+        {
+          "source": "ritual_circle",
+          "position": [
+            0,
+            0.012,
+            0
+          ],
+          "yaw_degrees": 0,
+          "scale": 1.13
+        },
+        {
+          "source": "final_sun_gate",
+          "position": [
+            2.26,
+            0,
+            2.75
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.78
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -3.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          3.25
+        ],
+        "ritual_center": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "treasure_room",
+      "name_ru": "Комната сокровищ",
+      "group": "08_special_rooms",
+      "file": "assets/08_special_rooms/treasure_room.glb",
+      "dimensions_m": [
+        6.0,
+        1.6,
+        6.0
+      ],
+      "bounds_m": [
+        [
+          -3.0,
+          -0.19,
+          -3.0
+        ],
+        [
+          3.0,
+          1.41,
+          3.0
+        ]
+      ],
+      "triangles": 27120,
+      "materials": 13,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "room",
+      "theme": 0,
+      "footprint_m": [
+        6,
+        6
+      ],
+      "description": "Сандық, монеты, орнаментальный ковёр, освещение.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -2.0,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            2.0,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -2.0,
+            0.56,
+            2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            0.0,
+            0.56,
+            2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            2.0,
+            0.56,
+            2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            -2.0366666666666666
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.9266666666666665
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            -0.11000000000000021
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.9266666666666665
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            1.8166666666666658
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.9266666666666654
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            -2.0366666666666666
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.9266666666666665
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            -0.11000000000000021
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.9266666666666665
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            1.8166666666666658
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.9266666666666654
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "sandyk_chest",
+          "position": [
+            -1.8,
+            0,
+            1.73
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.95
+        },
+        {
+          "source": "torch_stand",
+          "position": [
+            -1.8,
+            0,
+            -1.87
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.65
+        },
+        {
+          "source": "sandyk_chest",
+          "position": [
+            1.8,
+            0,
+            1.73
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.95
+        },
+        {
+          "source": "torch_stand",
+          "position": [
+            1.8,
+            0,
+            -1.87
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.65
+        },
+        {
+          "source": "auction_rug",
+          "position": [
+            0,
+            0.018,
+            0.75
+          ],
+          "yaw_degrees": 0,
+          "scale": 1.03
+        },
+        {
+          "source": "sandyk_chest_open",
+          "position": [
+            0,
+            0.05,
+            1.67
+          ],
+          "yaw_degrees": 0,
+          "scale": 1.12
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -2.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          2.25
+        ],
+        "loot": [
+          0,
+          0,
+          1.67
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "rescue_room",
+      "name_ru": "Комната спасения",
+      "group": "08_special_rooms",
+      "file": "assets/08_special_rooms/rescue_room.glb",
+      "dimensions_m": [
+        6.0,
+        2.257,
+        6.0
+      ],
+      "bounds_m": [
+        [
+          -3.0,
+          -0.19,
+          -3.0
+        ],
+        [
+          3.0,
+          2.067,
+          3.0
+        ]
+      ],
+      "triangles": 21752,
+      "materials": 10,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "room",
+      "theme": 0,
+      "footprint_m": [
+        6,
+        6
+      ],
+      "description": "Клетка, рунические замки и боковые обереги.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            3.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -2.0,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            2.0,
+            0.56,
+            -2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -2.0,
+            0.56,
+            2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            2.0,
+            0.56,
+            2.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -2.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            -2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            0.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            2.89,
+            0.56,
+            2.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "prison_cage",
+          "position": [
+            1.54,
+            0,
+            0.9
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.76
+        },
+        {
+          "source": "lever",
+          "position": [
+            1.55,
+            0,
+            -0.6
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.72
+        },
+        {
+          "source": "column_balbal",
+          "position": [
+            -2.12,
+            0,
+            2.12
+          ],
+          "yaw_degrees": 180,
+          "scale": 0.72
+        },
+        {
+          "source": "torch_stand",
+          "position": [
+            -2.12,
+            0,
+            -1.7
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.67
+        },
+        {
+          "source": "column_balbal",
+          "position": [
+            2.12,
+            0,
+            2.12
+          ],
+          "yaw_degrees": 180,
+          "scale": 0.72
+        },
+        {
+          "source": "torch_stand",
+          "position": [
+            2.12,
+            0,
+            -1.7
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.67
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -2.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          2.25
+        ],
+        "prisoner": [
+          1.54,
+          0,
+          0.9
+        ],
+        "lever": [
+          1.55,
+          0,
+          -0.6
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "combat_room",
+      "name_ru": "Боевая комната",
+      "group": "08_special_rooms",
+      "file": "assets/08_special_rooms/combat_room.glb",
+      "dimensions_m": [
+        8.0,
+        2.014,
+        8.0
+      ],
+      "bounds_m": [
+        [
+          -4.0,
+          -0.19,
+          -4.0
+        ],
+        [
+          4.0,
+          1.824,
+          4.0
+        ]
+      ],
+      "triangles": 37040,
+      "materials": 6,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "room",
+      "theme": 0,
+      "footprint_m": [
+        8,
+        8
+      ],
+      "description": "Четыре боковых укрытия, свободный центр для волн врагов.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -4.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            4.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "E",
+          "position": [
+            4.0,
+            0,
+            0.0
+          ],
+          "outward_normal": [
+            1,
+            0,
+            0
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "W",
+          "position": [
+            -4.0,
+            0,
+            0.0
+          ],
+          "outward_normal": [
+            -1,
+            0,
+            0
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -3.25,
+            0.56,
+            -3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.75,
+            0.56,
+            -3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.75,
+            0.56,
+            -3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            3.25,
+            0.56,
+            -3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -3.25,
+            0.56,
+            3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.75,
+            0.56,
+            3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.75,
+            0.56,
+            3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            3.25,
+            0.56,
+            3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -3.89,
+            0.56,
+            -3.25
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.5
+          ]
+        },
+        {
+          "center": [
+            -3.89,
+            0.56,
+            -1.75
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.5
+          ]
+        },
+        {
+          "center": [
+            -3.89,
+            0.56,
+            1.75
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.5
+          ]
+        },
+        {
+          "center": [
+            -3.89,
+            0.56,
+            3.25
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.5
+          ]
+        },
+        {
+          "center": [
+            3.89,
+            0.56,
+            -3.25
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.5
+          ]
+        },
+        {
+          "center": [
+            3.89,
+            0.56,
+            -1.75
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.5
+          ]
+        },
+        {
+          "center": [
+            3.89,
+            0.56,
+            1.75
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.5
+          ]
+        },
+        {
+          "center": [
+            3.89,
+            0.56,
+            3.25
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.5
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "column_balbal",
+          "position": [
+            -2.5,
+            0,
+            -2.5
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.8
+        },
+        {
+          "source": "rock_low",
+          "position": [
+            -2.2,
+            0,
+            -1.7000000000000002
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.51
+        },
+        {
+          "source": "column_balbal",
+          "position": [
+            -2.5,
+            0,
+            2.5
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.8
+        },
+        {
+          "source": "rock_low",
+          "position": [
+            -2.2,
+            0,
+            1.7000000000000002
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.51
+        },
+        {
+          "source": "column_balbal",
+          "position": [
+            2.5,
+            0,
+            -2.5
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.8
+        },
+        {
+          "source": "rock_low",
+          "position": [
+            2.2,
+            0,
+            -1.7000000000000002
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.51
+        },
+        {
+          "source": "column_balbal",
+          "position": [
+            2.5,
+            0,
+            2.5
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.8
+        },
+        {
+          "source": "rock_low",
+          "position": [
+            2.2,
+            0,
+            1.7000000000000002
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.51
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -3.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          3.25
+        ],
+        "enemy_spawn_1": [
+          -2,
+          0,
+          0
+        ],
+        "enemy_spawn_2": [
+          2,
+          0,
+          0
+        ],
+        "enemy_spawn_3": [
+          0,
+          0,
+          2.3
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "secret_room",
+      "name_ru": "Тайная комната",
+      "group": "08_special_rooms",
+      "file": "assets/08_special_rooms/secret_room.glb",
+      "dimensions_m": [
+        4.0,
+        1.477,
+        4.0
+      ],
+      "bounds_m": [
+        [
+          -2.0,
+          -0.19,
+          -2.0
+        ],
+        [
+          2.0,
+          1.287,
+          2.0
+        ]
+      ],
+      "triangles": 19024,
+      "materials": 12,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "room",
+      "theme": 0,
+      "footprint_m": [
+        4,
+        4
+      ],
+      "description": "Скрытый алтарь, тұмар и каменные печати.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -2.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -1.5,
+            0.56,
+            -1.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.5,
+            0.56,
+            -1.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.0,
+            0.56,
+            1.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.0,
+            0.56,
+            1.89
+          ],
+          "size": [
+            2.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            -1.055
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.8900000000000001
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            0.8350000000000002
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.8900000000000001
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            -1.055
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.8900000000000001
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            0.8350000000000002
+          ],
+          "size": [
+            0.22,
+            1.12,
+            1.8900000000000001
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "altar_tumar",
+          "position": [
+            0,
+            0,
+            1.15
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.82
+        },
+        {
+          "source": "rune_decoder",
+          "position": [
+            1.12,
+            0,
+            -0.02
+          ],
+          "yaw_degrees": 90,
+          "scale": 0.62
+        },
+        {
+          "source": "crystal_cluster",
+          "position": [
+            -1.25,
+            0,
+            0.8
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.65
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -1.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          1.25
+        ],
+        "secret": [
+          0,
+          0,
+          1.15
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "auction_market",
+      "name_ru": "Байдың аукционы",
+      "group": "08_special_rooms",
+      "file": "assets/08_special_rooms/auction_market.glb",
+      "dimensions_m": [
+        8.0,
+        2.278,
+        8.0
+      ],
+      "bounds_m": [
+        [
+          -4.0,
+          -0.19,
+          -4.0
+        ],
+        [
+          4.0,
+          2.088,
+          4.0
+        ]
+      ],
+      "triangles": 44592,
+      "materials": 15,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "room",
+      "theme": 0,
+      "footprint_m": [
+        8,
+        8
+      ],
+      "description": "Подземный базар: ковры, товары, стол и сандық.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -4.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            4.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -3.25,
+            0.56,
+            -3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.75,
+            0.56,
+            -3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.75,
+            0.56,
+            -3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            3.25,
+            0.56,
+            -3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -3.25,
+            0.56,
+            3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.75,
+            0.56,
+            3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.75,
+            0.56,
+            3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            3.25,
+            0.56,
+            3.89
+          ],
+          "size": [
+            1.5,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -3.89,
+            0.56,
+            -3.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -3.89,
+            0.56,
+            -1.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -3.89,
+            0.56,
+            1.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -3.89,
+            0.56,
+            3.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            3.89,
+            0.56,
+            -3.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            3.89,
+            0.56,
+            -1.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            3.89,
+            0.56,
+            1.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            3.89,
+            0.56,
+            3.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "auction_rug",
+          "position": [
+            0,
+            0.02,
+            0
+          ],
+          "yaw_degrees": 0,
+          "scale": 1.2
+        },
+        {
+          "source": "auction_table",
+          "position": [
+            -2.02,
+            0,
+            0.7
+          ],
+          "yaw_degrees": -90,
+          "scale": 0.98
+        },
+        {
+          "source": "auction_relics",
+          "position": [
+            -2.02,
+            0.87,
+            0.7
+          ],
+          "yaw_degrees": -90,
+          "scale": 0.98
+        },
+        {
+          "source": "auction_banner",
+          "position": [
+            -2.72,
+            0,
+            2.73
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.96
+        },
+        {
+          "source": "sandyk_chest",
+          "position": [
+            -2.53,
+            0,
+            -2.62
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.92
+        },
+        {
+          "source": "torch_stand",
+          "position": [
+            -2.95,
+            0,
+            -0.8
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.68
+        },
+        {
+          "source": "auction_table",
+          "position": [
+            2.02,
+            0,
+            0.7
+          ],
+          "yaw_degrees": 90,
+          "scale": 0.98
+        },
+        {
+          "source": "auction_relics",
+          "position": [
+            2.02,
+            0.87,
+            0.7
+          ],
+          "yaw_degrees": 90,
+          "scale": 0.98
+        },
+        {
+          "source": "auction_banner",
+          "position": [
+            2.72,
+            0,
+            2.73
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.96
+        },
+        {
+          "source": "sandyk_chest",
+          "position": [
+            2.53,
+            0,
+            -2.62
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.92
+        },
+        {
+          "source": "torch_stand",
+          "position": [
+            2.95,
+            0,
+            -0.8
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.68
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -3.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          3.25
+        ],
+        "aldar_kose": [
+          -1.75,
+          0,
+          2.05
+        ],
+        "bai": [
+          1.75,
+          0,
+          2.05
+        ],
+        "player_trade": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hazard_regions": []
+    },
+    {
+      "id": "checkpoint_shrine",
+      "name_ru": "Святилище отдыха",
+      "group": "08_special_rooms",
+      "file": "assets/08_special_rooms/checkpoint_shrine.glb",
+      "dimensions_m": [
+        4.0,
+        1.353,
+        4.0
+      ],
+      "bounds_m": [
+        [
+          -2.0,
+          -0.19,
+          -2.0
+        ],
+        [
+          2.0,
+          1.163,
+          2.0
+        ]
+      ],
+      "triangles": 19080,
+      "materials": 10,
+      "collision_suggestion": "custom_static",
+      "notes": "Visual module; use simple separate collision shapes.",
+      "kind": "room",
+      "theme": 0,
+      "footprint_m": [
+        4,
+        4
+      ],
+      "description": "Место восстановления и сохранения; обереги по бокам.",
+      "grid_m": 2,
+      "floor_y": 0,
+      "ports": [
+        {
+          "side": "N",
+          "position": [
+            0.0,
+            0,
+            -2.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            -1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        },
+        {
+          "side": "S",
+          "position": [
+            0.0,
+            0,
+            2.0
+          ],
+          "outward_normal": [
+            0,
+            0,
+            1
+          ],
+          "nominal_width_m": 2.0,
+          "recommended_min_clearance_m": 1.8
+        }
+      ],
+      "wall_colliders": [
+        {
+          "center": [
+            -1.5,
+            0.56,
+            -1.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.5,
+            0.56,
+            -1.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.5,
+            0.56,
+            1.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            1.5,
+            0.56,
+            1.89
+          ],
+          "size": [
+            1.0,
+            1.12,
+            0.22
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            -1.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            -1.89,
+            0.56,
+            1.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            -1.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        },
+        {
+          "center": [
+            1.89,
+            0.56,
+            1.0
+          ],
+          "size": [
+            0.22,
+            1.12,
+            2.0
+          ]
+        }
+      ],
+      "props": [
+        {
+          "source": "altar_tumar",
+          "position": [
+            -1.13,
+            0,
+            0.85
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.63
+        },
+        {
+          "source": "torch_stand",
+          "position": [
+            -1.25,
+            0,
+            -1.1
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.57
+        },
+        {
+          "source": "altar_tumar",
+          "position": [
+            1.13,
+            0,
+            0.85
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.63
+        },
+        {
+          "source": "torch_stand",
+          "position": [
+            1.25,
+            0,
+            -1.1
+          ],
+          "yaw_degrees": 0,
+          "scale": 0.57
+        }
+      ],
+      "markers": {
+        "player_entry": [
+          0,
+          0,
+          -1.25
+        ],
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "exit": [
+          0,
+          0,
+          1.25
+        ],
+        "checkpoint": [
+          0,
+          0,
+          0
+        ]
+      },
+      "hazard_regions": []
+    }
+  ]
+}

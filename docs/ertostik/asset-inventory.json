@@ -1,0 +1,554 @@
+{
+  "enemies": {
+    "archive": "ErTostik_Animated_Enemy_Pack_V3.zip",
+    "assets": [
+      {
+        "original": "albasty_animated.glb",
+        "resource": "art/characters/enemies/albasty_animated.glb"
+      },
+      {
+        "original": "duley_zhyn_animated.glb",
+        "resource": "art/characters/enemies/duley_zhyn_animated.glb"
+      },
+      {
+        "original": "kok_buka_animated.glb",
+        "resource": "art/characters/enemies/kok_buka_animated.glb"
+      },
+      {
+        "original": "konayak_animated.glb",
+        "resource": "art/characters/enemies/konayak_animated.glb"
+      },
+      {
+        "original": "kuldirgish_animated.glb",
+        "resource": "art/characters/enemies/kuldirgish_animated.glb"
+      },
+      {
+        "original": "mystan_kempir_animated.glb",
+        "resource": "art/characters/enemies/mystan_kempir_animated.glb"
+      },
+      {
+        "original": "su_perisi_animated.glb",
+        "resource": "art/characters/enemies/su_perisi_animated.glb"
+      },
+      {
+        "original": "ubbe_animated.glb",
+        "resource": "art/characters/enemies/ubbe_animated.glb"
+      },
+      {
+        "original": "zhalmauyz_kempir_animated.glb",
+        "resource": "art/characters/enemies/zhalmauyz_kempir_animated.glb"
+      },
+      {
+        "original": "zheztyrnak_animated.glb",
+        "resource": "art/characters/enemies/zheztyrnak_animated.glb"
+      }
+    ]
+  },
+  "npc": {
+    "archive": "ErTostik_Animated_NPC_Pack_V2.zip",
+    "assets": [
+      {
+        "original": "NPC_Animated_V2/aldar_kose_animated.glb",
+        "resource": "art/characters/npc/aldar_kose_animated.glb"
+      },
+      {
+        "original": "NPC_Animated_V2/bai_animated.glb",
+        "resource": "art/characters/npc/bai_animated.glb"
+      },
+      {
+        "original": "NPC_Animated_V2/koltausar_animated.glb",
+        "resource": "art/characters/npc/koltausar_animated.glb"
+      },
+      {
+        "original": "NPC_Animated_V2/marmot_animated.glb",
+        "resource": "art/characters/npc/marmot_animated.glb"
+      },
+      {
+        "original": "NPC_Animated_V2/mountain_fragment.glb",
+        "resource": "art/characters/npc/mountain_fragment.glb"
+      },
+      {
+        "original": "NPC_Animated_V2/sakkulak_animated.glb",
+        "resource": "art/characters/npc/sakkulak_animated.glb"
+      },
+      {
+        "original": "NPC_Animated_V2/tolagay_animated.glb",
+        "resource": "art/characters/npc/tolagay_animated.glb"
+      },
+      {
+        "original": "NPC_Animated_V2/wind_emblem.glb",
+        "resource": "art/characters/npc/wind_emblem.glb"
+      },
+      {
+        "original": "NPC_Animated_V2/zhelayak_animated.glb",
+        "resource": "art/characters/npc/zhelayak_animated.glb"
+      }
+    ]
+  },
+  "environment/tutorial": {
+    "archive": "ErTostik_Tutorial_Cave_Pack.zip",
+    "assets": [
+      {
+        "original": "assets/map/tutorial_cave.glb",
+        "resource": "art/environment/ertostik/tutorial/map/tutorial_cave.glb"
+      },
+      {
+        "original": "assets/natural/earth_floor_2m.glb",
+        "resource": "art/environment/ertostik/tutorial/natural/earth_floor_2m.glb"
+      },
+      {
+        "original": "assets/natural/natural_stalagmites.glb",
+        "resource": "art/environment/ertostik/tutorial/natural/natural_stalagmites.glb"
+      },
+      {
+        "original": "assets/natural/rock_boulder.glb",
+        "resource": "art/environment/ertostik/tutorial/natural/rock_boulder.glb"
+      },
+      {
+        "original": "assets/natural/rock_scree.glb",
+        "resource": "art/environment/ertostik/tutorial/natural/rock_scree.glb"
+      },
+      {
+        "original": "assets/natural/rock_wall_2m.glb",
+        "resource": "art/environment/ertostik/tutorial/natural/rock_wall_2m.glb"
+      },
+      {
+        "original": "assets/props/training_dummy.glb",
+        "resource": "art/environment/ertostik/tutorial/props/training_dummy.glb"
+      }
+    ]
+  },
+  "environment/corridors": {
+    "archive": "ErTostik_Kazakh_Dungeon_Corridors_Locations_V2.zip",
+    "assets": [
+      {
+        "original": "assets/00_modular/corridor_arch.glb",
+        "resource": "art/environment/ertostik/corridors/00_modular/corridor_arch.glb"
+      },
+      {
+        "original": "assets/00_modular/corridor_bridge.glb",
+        "resource": "art/environment/ertostik/corridors/00_modular/corridor_bridge.glb"
+      },
+      {
+        "original": "assets/00_modular/corridor_corner.glb",
+        "resource": "art/environment/ertostik/corridors/00_modular/corridor_corner.glb"
+      },
+      {
+        "original": "assets/00_modular/corridor_crossroad.glb",
+        "resource": "art/environment/ertostik/corridors/00_modular/corridor_crossroad.glb"
+      },
+      {
+        "original": "assets/00_modular/corridor_dead_end.glb",
+        "resource": "art/environment/ertostik/corridors/00_modular/corridor_dead_end.glb"
+      },
+      {
+        "original": "assets/00_modular/corridor_long.glb",
+        "resource": "art/environment/ertostik/corridors/00_modular/corridor_long.glb"
+      },
+      {
+        "original": "assets/00_modular/corridor_stairs.glb",
+        "resource": "art/environment/ertostik/corridors/00_modular/corridor_stairs.glb"
+      },
+      {
+        "original": "assets/00_modular/corridor_straight.glb",
+        "resource": "art/environment/ertostik/corridors/00_modular/corridor_straight.glb"
+      },
+      {
+        "original": "assets/00_modular/corridor_t_junction.glb",
+        "resource": "art/environment/ertostik/corridors/00_modular/corridor_t_junction.glb"
+      },
+      {
+        "original": "assets/00_modular/corridor_trap.glb",
+        "resource": "art/environment/ertostik/corridors/00_modular/corridor_trap.glb"
+      },
+      {
+        "original": "assets/01_caves/cave_trap_room.glb",
+        "resource": "art/environment/ertostik/corridors/01_caves/cave_trap_room.glb"
+      },
+      {
+        "original": "assets/01_caves/serpent_corridor.glb",
+        "resource": "art/environment/ertostik/corridors/01_caves/serpent_corridor.glb"
+      },
+      {
+        "original": "assets/02_cursed_grove/cursed_root_corridor.glb",
+        "resource": "art/environment/ertostik/corridors/02_cursed_grove/cursed_root_corridor.glb"
+      },
+      {
+        "original": "assets/02_cursed_grove/witch_alchemy_room.glb",
+        "resource": "art/environment/ertostik/corridors/02_cursed_grove/witch_alchemy_room.glb"
+      },
+      {
+        "original": "assets/03_copper_mines/copper_mine_corridor.glb",
+        "resource": "art/environment/ertostik/corridors/03_copper_mines/copper_mine_corridor.glb"
+      },
+      {
+        "original": "assets/03_copper_mines/copper_storage_room.glb",
+        "resource": "art/environment/ertostik/corridors/03_copper_mines/copper_storage_room.glb"
+      },
+      {
+        "original": "assets/04_underground_lake/flooded_corridor.glb",
+        "resource": "art/environment/ertostik/corridors/04_underground_lake/flooded_corridor.glb"
+      },
+      {
+        "original": "assets/04_underground_lake/water_shrine_room.glb",
+        "resource": "art/environment/ertostik/corridors/04_underground_lake/water_shrine_room.glb"
+      },
+      {
+        "original": "assets/05_shadow_realm/monster_incubator_room.glb",
+        "resource": "art/environment/ertostik/corridors/05_shadow_realm/monster_incubator_room.glb"
+      },
+      {
+        "original": "assets/05_shadow_realm/shadow_corridor.glb",
+        "resource": "art/environment/ertostik/corridors/05_shadow_realm/shadow_corridor.glb"
+      },
+      {
+        "original": "assets/06_ancient_prison/destroyed_prison_room.glb",
+        "resource": "art/environment/ertostik/corridors/06_ancient_prison/destroyed_prison_room.glb"
+      },
+      {
+        "original": "assets/06_ancient_prison/prison_corridor.glb",
+        "resource": "art/environment/ertostik/corridors/06_ancient_prison/prison_corridor.glb"
+      },
+      {
+        "original": "assets/07_steppe_arena/ancient_ritual_room.glb",
+        "resource": "art/environment/ertostik/corridors/07_steppe_arena/ancient_ritual_room.glb"
+      },
+      {
+        "original": "assets/07_steppe_arena/mountain_passage.glb",
+        "resource": "art/environment/ertostik/corridors/07_steppe_arena/mountain_passage.glb"
+      },
+      {
+        "original": "assets/08_special_rooms/auction_market.glb",
+        "resource": "art/environment/ertostik/corridors/08_special_rooms/auction_market.glb"
+      },
+      {
+        "original": "assets/08_special_rooms/checkpoint_shrine.glb",
+        "resource": "art/environment/ertostik/corridors/08_special_rooms/checkpoint_shrine.glb"
+      },
+      {
+        "original": "assets/08_special_rooms/combat_room.glb",
+        "resource": "art/environment/ertostik/corridors/08_special_rooms/combat_room.glb"
+      },
+      {
+        "original": "assets/08_special_rooms/rescue_room.glb",
+        "resource": "art/environment/ertostik/corridors/08_special_rooms/rescue_room.glb"
+      },
+      {
+        "original": "assets/08_special_rooms/secret_room.glb",
+        "resource": "art/environment/ertostik/corridors/08_special_rooms/secret_room.glb"
+      },
+      {
+        "original": "assets/08_special_rooms/treasure_room.glb",
+        "resource": "art/environment/ertostik/corridors/08_special_rooms/treasure_room.glb"
+      }
+    ]
+  },
+  "environment/common": {
+    "archive": "ErTostik_Kazakh_Dungeon_Environment_Pack.zip",
+    "assets": [
+      {
+        "original": "assets/00_common/altar_tumar.glb",
+        "resource": "art/environment/ertostik/common/00_common/altar_tumar.glb"
+      },
+      {
+        "original": "assets/00_common/arch_4m.glb",
+        "resource": "art/environment/ertostik/common/00_common/arch_4m.glb"
+      },
+      {
+        "original": "assets/00_common/column_balbal.glb",
+        "resource": "art/environment/ertostik/common/00_common/column_balbal.glb"
+      },
+      {
+        "original": "assets/00_common/crystal_cluster.glb",
+        "resource": "art/environment/ertostik/common/00_common/crystal_cluster.glb"
+      },
+      {
+        "original": "assets/00_common/floor_2m.glb",
+        "resource": "art/environment/ertostik/common/00_common/floor_2m.glb"
+      },
+      {
+        "original": "assets/00_common/floor_ornament_2m.glb",
+        "resource": "art/environment/ertostik/common/00_common/floor_ornament_2m.glb"
+      },
+      {
+        "original": "assets/00_common/ritual_circle.glb",
+        "resource": "art/environment/ertostik/common/00_common/ritual_circle.glb"
+      },
+      {
+        "original": "assets/00_common/rock_low.glb",
+        "resource": "art/environment/ertostik/common/00_common/rock_low.glb"
+      },
+      {
+        "original": "assets/00_common/torch_stand.glb",
+        "resource": "art/environment/ertostik/common/00_common/torch_stand.glb"
+      },
+      {
+        "original": "assets/00_common/wall_block_2m.glb",
+        "resource": "art/environment/ertostik/common/00_common/wall_block_2m.glb"
+      },
+      {
+        "original": "assets/00_common/wall_ornament_2m.glb",
+        "resource": "art/environment/ertostik/common/00_common/wall_ornament_2m.glb"
+      },
+      {
+        "original": "assets/01_caves/cave_gate_marker.glb",
+        "resource": "art/environment/ertostik/common/01_caves/cave_gate_marker.glb"
+      },
+      {
+        "original": "assets/01_caves/floor_01.glb",
+        "resource": "art/environment/ertostik/common/00_common/floor_ornament_2m.glb"
+      },
+      {
+        "original": "assets/01_caves/floor_plain_01.glb",
+        "resource": "art/environment/ertostik/common/00_common/floor_2m.glb"
+      },
+      {
+        "original": "assets/01_caves/serpent_totem.glb",
+        "resource": "art/environment/ertostik/common/01_caves/serpent_totem.glb"
+      },
+      {
+        "original": "assets/01_caves/stalagmite_cluster.glb",
+        "resource": "art/environment/ertostik/common/01_caves/stalagmite_cluster.glb"
+      },
+      {
+        "original": "assets/01_caves/wall_01.glb",
+        "resource": "art/environment/ertostik/common/00_common/wall_ornament_2m.glb"
+      },
+      {
+        "original": "assets/01_caves/wind_vane.glb",
+        "resource": "art/environment/ertostik/common/01_caves/wind_vane.glb"
+      },
+      {
+        "original": "assets/02_cursed_grove/cursed_root_tree.glb",
+        "resource": "art/environment/ertostik/common/02_cursed_grove/cursed_root_tree.glb"
+      },
+      {
+        "original": "assets/02_cursed_grove/floor_02.glb",
+        "resource": "art/environment/ertostik/common/02_cursed_grove/floor_02.glb"
+      },
+      {
+        "original": "assets/02_cursed_grove/floor_plain_02.glb",
+        "resource": "art/environment/ertostik/common/02_cursed_grove/floor_plain_02.glb"
+      },
+      {
+        "original": "assets/02_cursed_grove/hanging_charms.glb",
+        "resource": "art/environment/ertostik/common/02_cursed_grove/hanging_charms.glb"
+      },
+      {
+        "original": "assets/02_cursed_grove/wall_02.glb",
+        "resource": "art/environment/ertostik/common/02_cursed_grove/wall_02.glb"
+      },
+      {
+        "original": "assets/02_cursed_grove/witch_cauldron.glb",
+        "resource": "art/environment/ertostik/common/02_cursed_grove/witch_cauldron.glb"
+      },
+      {
+        "original": "assets/03_copper_mines/claw_obelisk.glb",
+        "resource": "art/environment/ertostik/common/03_copper_mines/claw_obelisk.glb"
+      },
+      {
+        "original": "assets/03_copper_mines/copper_ore.glb",
+        "resource": "art/environment/ertostik/common/03_copper_mines/copper_ore.glb"
+      },
+      {
+        "original": "assets/03_copper_mines/floor_03.glb",
+        "resource": "art/environment/ertostik/common/03_copper_mines/floor_03.glb"
+      },
+      {
+        "original": "assets/03_copper_mines/floor_plain_03.glb",
+        "resource": "art/environment/ertostik/common/03_copper_mines/floor_plain_03.glb"
+      },
+      {
+        "original": "assets/03_copper_mines/mine_cart.glb",
+        "resource": "art/environment/ertostik/common/03_copper_mines/mine_cart.glb"
+      },
+      {
+        "original": "assets/03_copper_mines/mine_track_2m.glb",
+        "resource": "art/environment/ertostik/common/03_copper_mines/mine_track_2m.glb"
+      },
+      {
+        "original": "assets/03_copper_mines/wall_03.glb",
+        "resource": "art/environment/ertostik/common/03_copper_mines/wall_03.glb"
+      },
+      {
+        "original": "assets/04_underground_lake/floor_04.glb",
+        "resource": "art/environment/ertostik/common/04_underground_lake/floor_04.glb"
+      },
+      {
+        "original": "assets/04_underground_lake/floor_plain_04.glb",
+        "resource": "art/environment/ertostik/common/04_underground_lake/floor_plain_04.glb"
+      },
+      {
+        "original": "assets/04_underground_lake/wall_04.glb",
+        "resource": "art/environment/ertostik/common/04_underground_lake/wall_04.glb"
+      },
+      {
+        "original": "assets/04_underground_lake/water_basin.glb",
+        "resource": "art/environment/ertostik/common/04_underground_lake/water_basin.glb"
+      },
+      {
+        "original": "assets/04_underground_lake/water_bridge_2m.glb",
+        "resource": "art/environment/ertostik/common/04_underground_lake/water_bridge_2m.glb"
+      },
+      {
+        "original": "assets/04_underground_lake/water_tile_2m.glb",
+        "resource": "art/environment/ertostik/common/04_underground_lake/water_tile_2m.glb"
+      },
+      {
+        "original": "assets/04_underground_lake/wave_totem.glb",
+        "resource": "art/environment/ertostik/common/04_underground_lake/wave_totem.glb"
+      },
+      {
+        "original": "assets/05_shadow_realm/echo_stone.glb",
+        "resource": "art/environment/ertostik/common/05_shadow_realm/echo_stone.glb"
+      },
+      {
+        "original": "assets/05_shadow_realm/floor_05.glb",
+        "resource": "art/environment/ertostik/common/05_shadow_realm/floor_05.glb"
+      },
+      {
+        "original": "assets/05_shadow_realm/floor_plain_05.glb",
+        "resource": "art/environment/ertostik/common/05_shadow_realm/floor_plain_05.glb"
+      },
+      {
+        "original": "assets/05_shadow_realm/monster_incubator.glb",
+        "resource": "art/environment/ertostik/common/05_shadow_realm/monster_incubator.glb"
+      },
+      {
+        "original": "assets/05_shadow_realm/rune_decoder.glb",
+        "resource": "art/environment/ertostik/common/05_shadow_realm/rune_decoder.glb"
+      },
+      {
+        "original": "assets/05_shadow_realm/shadow_obelisk.glb",
+        "resource": "art/environment/ertostik/common/05_shadow_realm/shadow_obelisk.glb"
+      },
+      {
+        "original": "assets/05_shadow_realm/wall_05.glb",
+        "resource": "art/environment/ertostik/common/05_shadow_realm/wall_05.glb"
+      },
+      {
+        "original": "assets/06_ancient_prison/broken_pillar.glb",
+        "resource": "art/environment/ertostik/common/06_ancient_prison/broken_pillar.glb"
+      },
+      {
+        "original": "assets/06_ancient_prison/bull_totem.glb",
+        "resource": "art/environment/ertostik/common/06_ancient_prison/bull_totem.glb"
+      },
+      {
+        "original": "assets/06_ancient_prison/chain_anchor.glb",
+        "resource": "art/environment/ertostik/common/06_ancient_prison/chain_anchor.glb"
+      },
+      {
+        "original": "assets/06_ancient_prison/floor_06.glb",
+        "resource": "art/environment/ertostik/common/06_ancient_prison/floor_06.glb"
+      },
+      {
+        "original": "assets/06_ancient_prison/floor_plain_06.glb",
+        "resource": "art/environment/ertostik/common/06_ancient_prison/floor_plain_06.glb"
+      },
+      {
+        "original": "assets/06_ancient_prison/prison_seal.glb",
+        "resource": "art/environment/ertostik/common/06_ancient_prison/prison_seal.glb"
+      },
+      {
+        "original": "assets/06_ancient_prison/wall_06.glb",
+        "resource": "art/environment/ertostik/common/06_ancient_prison/wall_06.glb"
+      },
+      {
+        "original": "assets/07_steppe_arena/final_sun_gate.glb",
+        "resource": "art/environment/ertostik/common/07_steppe_arena/final_sun_gate.glb"
+      },
+      {
+        "original": "assets/07_steppe_arena/fire_brazier.glb",
+        "resource": "art/environment/ertostik/common/07_steppe_arena/fire_brazier.glb"
+      },
+      {
+        "original": "assets/07_steppe_arena/floor_07.glb",
+        "resource": "art/environment/ertostik/common/07_steppe_arena/floor_07.glb"
+      },
+      {
+        "original": "assets/07_steppe_arena/floor_plain_07.glb",
+        "resource": "art/environment/ertostik/common/07_steppe_arena/floor_plain_07.glb"
+      },
+      {
+        "original": "assets/07_steppe_arena/mountain_ridge.glb",
+        "resource": "art/environment/ertostik/common/07_steppe_arena/mountain_ridge.glb"
+      },
+      {
+        "original": "assets/07_steppe_arena/steppe_menhir.glb",
+        "resource": "art/environment/ertostik/common/07_steppe_arena/steppe_menhir.glb"
+      },
+      {
+        "original": "assets/07_steppe_arena/wall_07.glb",
+        "resource": "art/environment/ertostik/common/07_steppe_arena/wall_07.glb"
+      },
+      {
+        "original": "assets/08_auction/auction_banner.glb",
+        "resource": "art/environment/ertostik/common/08_auction/auction_banner.glb"
+      },
+      {
+        "original": "assets/08_auction/auction_relics.glb",
+        "resource": "art/environment/ertostik/common/08_auction/auction_relics.glb"
+      },
+      {
+        "original": "assets/08_auction/auction_rug.glb",
+        "resource": "art/environment/ertostik/common/08_auction/auction_rug.glb"
+      },
+      {
+        "original": "assets/08_auction/auction_table.glb",
+        "resource": "art/environment/ertostik/common/08_auction/auction_table.glb"
+      },
+      {
+        "original": "assets/samples/arena_01.glb",
+        "resource": "art/environment/ertostik/common/samples/arena_01.glb"
+      },
+      {
+        "original": "assets/samples/arena_02.glb",
+        "resource": "art/environment/ertostik/common/samples/arena_02.glb"
+      },
+      {
+        "original": "assets/samples/arena_03.glb",
+        "resource": "art/environment/ertostik/common/samples/arena_03.glb"
+      },
+      {
+        "original": "assets/samples/arena_04.glb",
+        "resource": "art/environment/ertostik/common/samples/arena_04.glb"
+      },
+      {
+        "original": "assets/samples/arena_05.glb",
+        "resource": "art/environment/ertostik/common/samples/arena_05.glb"
+      },
+      {
+        "original": "assets/samples/arena_06.glb",
+        "resource": "art/environment/ertostik/common/samples/arena_06.glb"
+      },
+      {
+        "original": "assets/samples/arena_07.glb",
+        "resource": "art/environment/ertostik/common/samples/arena_07.glb"
+      },
+      {
+        "original": "assets/samples/auction_sample.glb",
+        "resource": "art/environment/ertostik/common/samples/auction_sample.glb"
+      }
+    ],
+    "scene_replacements": {
+      "assets/00_common/door_stone.glb": "art/environment/ertostik/interactives/stone_doors.tscn",
+      "assets/00_common/lever.glb": "art/environment/ertostik/interactives/lever.tscn",
+      "assets/00_common/portal_shanyrak.glb": "art/environment/ertostik/interactives/shanyrak_portal.tscn",
+      "assets/00_common/prison_cage.glb": "art/environment/ertostik/interactives/prisoner_cage.tscn",
+      "assets/00_common/prison_cage_open.glb": "art/environment/ertostik/interactives/prisoner_cage.tscn",
+      "assets/00_common/sandyk_chest.glb": "art/environment/ertostik/interactives/sandyk.tscn",
+      "assets/00_common/sandyk_chest_open.glb": "art/environment/ertostik/interactives/sandyk.tscn",
+      "assets/00_common/spike_trap.glb": "art/environment/ertostik/interactives/spike_trap.tscn",
+      "assets/00_common/spike_trap_retracted.glb": "art/environment/ertostik/interactives/spike_trap.tscn"
+    }
+  },
+  "player": {
+    "source": "ErTostik_Combat/er_tostik_combat.glb",
+    "assets": [
+      {
+        "resource": "art/characters/player/er_tostik_combat.glb"
+      }
+    ]
+  }
+}

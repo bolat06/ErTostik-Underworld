@@ -1,0 +1,335 @@
+{
+  "title": "Байдың аукционы",
+  "currency": {
+    "name": "алтын",
+    "icon": "res://art/ui/auction/icon_coin.png"
+  },
+  "bargaining": {
+    "discount_percent": 30,
+    "max_uses_per_visit": 1
+  },
+  "ui_text": {
+    "buy": "Сатып алу",
+    "bargain": "Саудаласу",
+    "close": "Шығу",
+    "sold": "Сатылды",
+    "insufficient_gold": "Алтын жеткіліксіз",
+    "bargain_used": "Саудаласу аяқталды",
+    "minigame": "Арик-марик-шарик"
+  },
+  "items": [
+    {
+      "id": "weathervane",
+      "name": "Желбағар",
+      "description": "Желдің бағытын сезіп, тастың жолын өзгертетін көне жәдігер.",
+      "price": 100,
+      "image": "res://art/ui/items/item_weathervane.png",
+      "effect_text": "Рикошет саны +1",
+      "effect": {
+        "type": "ricochet_bonus",
+        "value": 1
+      },
+      "consumable": false,
+      "bai_line": "Мына желбағардың сыры көп, батыр! Тасың да жолынан жаңылмайды.",
+      "aldar_line": "Желдің өзі тегін ғой, Байеке! Желбағарды арзандатсаңыз қайтеді?"
+    },
+    {
+      "id": "amulet",
+      "name": "Киелі тұмар",
+      "description": "Иесін қара күштерден қорғайтын қасиетті күміс тұмар.",
+      "price": 80,
+      "image": "res://art/ui/items/item_amulet.png",
+      "effect_text": "Ең жоғары денсаулық +25%",
+      "effect": {
+        "type": "max_health_percent",
+        "value": 25
+      },
+      "consumable": false,
+      "bai_line": "Мына тұмар барда қара күштерден қаймықпайсың!",
+      "aldar_line": "Батырдың амандығы алтыннан қымбат емес пе, Байеке?"
+    },
+    {
+      "id": "horn",
+      "name": "Қуат мүйізі",
+      "description": "Алып батырлардың қуатын бойына жинаған көне мүйіз.",
+      "price": 60,
+      "image": "res://art/ui/items/item_horn.png",
+      "effect_text": "Шабуыл күші +20%",
+      "effect": {
+        "type": "attack_damage_percent",
+        "value": 20
+      },
+      "consumable": false,
+      "bai_line": "Бұл мүйіздің қуаты қара тасты да қақ жарады!",
+      "aldar_line": "Мүйіздің күші мықты екен, бағасы да тым мықты болмасын!"
+    },
+    {
+      "id": "boots",
+      "name": "Жел етік",
+      "description": "Желаяқтың шапшаңдығы дарыған жеңіл етік.",
+      "price": 70,
+      "image": "res://art/ui/items/item_boots.png",
+      "effect_text": "Қозғалыс жылдамдығы +15%",
+      "effect": {
+        "type": "move_speed_percent",
+        "value": 15
+      },
+      "consumable": false,
+      "bai_line": "Осы етікті кисең, желмен жарысасың!",
+      "aldar_line": "Етік жеңіл екен. Бағасын да жеңілдетейік, Байеке!"
+    },
+    {
+      "id": "asyk",
+      "name": "Сиқырлы асық",
+      "description": "Иесіне сәттілік пен қосымша алтын әкелетін ерекше асық.",
+      "price": 50,
+      "image": "res://art/ui/items/item_asyk.png",
+      "effect_text": "Жау жеңілгенде 20% ықтималдықпен +5 алтын",
+      "effect": {
+        "type": "bonus_gold_on_enemy_defeated",
+        "chance_percent": 20,
+        "bonus_gold": 5
+      },
+      "consumable": false,
+      "bai_line": "Асығың алшысынан түссе, қалтаң алтынға толады!",
+      "aldar_line": "Бір асыққа бір уыс алтын сұрайсыз ба, Байеке?"
+    },
+    {
+      "id": "key",
+      "name": "Алтын кілт",
+      "description": "Жер астындағы жасырын сандықтың құлпын ашатын кілт.",
+      "price": 90,
+      "image": "res://art/ui/items/item_key.png",
+      "effect_text": "Бір құпия сандықты ашады",
+      "effect": {
+        "type": "unlock_secret_chest",
+        "uses": 1
+      },
+      "consumable": true,
+      "bai_line": "Бұл кілт ашатын сандықтың ішінде не барын ешкім білмейді!",
+      "aldar_line": "Қазына әлі табылған жоқ қой. Кілттің бағасын түсіріңіз!"
+    }
+  ],
+  "dialogues": {
+    "welcome": [
+      {
+        "speaker_id": "bai",
+        "speaker": "Бай",
+        "text": "Қош келдің, батыр! Жер астынан жиналған ең бағалы жәдігерлер менде!"
+      },
+      {
+        "speaker_id": "aldar",
+        "speaker": "Алдар Көсе",
+        "text": "Асықпа, Ер Төстік. Алтынды санап жұмса. Бағасын түсіріп көрейік."
+      }
+    ],
+    "bargain": [
+      {
+        "speaker_id": "aldar",
+        "speaker": "Алдар Көсе",
+        "text": "Байеке, мына батыр Толағайды құтқарғалы жүр. Ел үшін жеңілдік жасамайсыз ба?"
+      },
+      {
+        "speaker_id": "bai",
+        "speaker": "Бай",
+        "text": "Ойпырмай, Алдар! Тағы да саудаласуға келдің бе?"
+      },
+      {
+        "speaker_id": "aldar",
+        "speaker": "Алдар Көсе",
+        "text": "Жомарттың аты қалады, сараңның заты қалады. Қайсысын таңдайсыз, Байеке?"
+      },
+      {
+        "speaker_id": "bai",
+        "speaker": "Бай",
+        "text": "Жарайды, жарайды! Осы жолы барлық заттың бағасын отыз пайызға түсіремін!"
+      }
+    ],
+    "bargain_already_used": [
+      {
+        "speaker_id": "bai",
+        "speaker": "Бай",
+        "text": "Жетер, Алдар! Бұл жолы бағамды бір рет түсірдім ғой."
+      }
+    ],
+    "purchase_success": [
+      {
+        "speaker_id": "bai",
+        "speaker": "Бай",
+        "text": "Сауда сәтті болды! Жәдігеріңді ал, батыр."
+      },
+      {
+        "speaker_id": "aldar",
+        "speaker": "Алдар Көсе",
+        "text": "Жақсы таңдау! Жолыңда пайдасы тисін."
+      }
+    ],
+    "insufficient_gold": [
+      {
+        "speaker_id": "bai",
+        "speaker": "Бай",
+        "text": "Алтының жетпейді, батыр. Қарызға бере алмаймын!"
+      },
+      {
+        "speaker_id": "aldar",
+        "speaker": "Алдар Көсе",
+        "text": "Ендеше, қолымыздағы алтынға лайық зат таңдайық."
+      }
+    ],
+    "sold_out": [
+      {
+        "speaker_id": "bai",
+        "speaker": "Бай",
+        "text": "Бұл жәдігер сатылып кетті, батыр!"
+      }
+    ],
+    "farewell": [
+      {
+        "speaker_id": "aldar",
+        "speaker": "Алдар Көсе",
+        "text": "Сапарың сәтті болсын, Ер Төстік! Алтыннан бұрын ақылға сен."
+      },
+      {
+        "speaker_id": "bai",
+        "speaker": "Бай",
+        "text": "Жолың болсын! Алтын тапсаң, қайта кел!"
+      }
+    ],
+    "minigame_intro": [
+      {
+        "speaker_id": "bai",
+        "speaker": "Бай",
+        "text": "Кәнекей, келіңіздер, ойнаңыздар! Қызыл — тапқандікі, ешкі — баққандікі! Кәнекей, елу берсең — жүз аласың, кемпір берсең — қыз аласың!"
+      },
+      {
+        "speaker_id": "aldar",
+        "speaker": "Алдар Көсе",
+        "text": "Байеке, қоржындарды әділ араластырыңыз! Батыр, біреуін таңдасаң болды."
+      }
+    ],
+    "minigame_shuffle": [
+      {
+        "speaker_id": "bai",
+        "speaker": "Бай",
+        "text": "Арик-марик-шарик! Қай қоржында қандай шарик?"
+      }
+    ],
+    "minigame_gold_win": [
+      {
+        "speaker_id": "bai",
+        "speaker": "Бай",
+        "text": "Ойпырмай! Қызылды таптың! Міне, жүз алтының!"
+      },
+      {
+        "speaker_id": "aldar",
+        "speaker": "Алдар Көсе",
+        "text": "Айтқан сөзіңізде тұрыңыз, Байеке! Жарайсың, батыр!"
+      }
+    ],
+    "minigame_item_win": [
+      {
+        "speaker_id": "bai",
+        "speaker": "Бай",
+        "text": "Мынау да бос емес екен! Жәдігеріңді ал, батыр."
+      },
+      {
+        "speaker_id": "aldar",
+        "speaker": "Алдар Көсе",
+        "text": "Сәттілік серік болды! Жолыңда пайдасы тисін."
+      }
+    ],
+    "minigame_empty": [
+      {
+        "speaker_id": "bai",
+        "speaker": "Бай",
+        "text": "Әттеген-ай! Бұл қоржын бос екен."
+      },
+      {
+        "speaker_id": "aldar",
+        "speaker": "Алдар Көсе",
+        "text": "Ер Төстік, жолымызды жалғастырайық. Алтынды үнемдеген жөн."
+      }
+    ],
+    "minigame_refund": [
+      {
+        "speaker_id": "bai",
+        "speaker": "Бай",
+        "text": "Жәдігер қалмапты. Міне, елу алтыныңды қайтарып берейін."
+      }
+    ]
+  },
+  "minigame": {
+    "id": "arik_marik_sharik",
+    "title": "Арик-марик-шарик",
+    "entry_price": 50,
+    "currency": "алтын",
+    "max_rounds_per_visit": 1,
+    "bargaining_discount_applies": false,
+    "cup_count": 3,
+    "shuffle_duration_seconds": 1.5,
+    "shuffle_each_round": true,
+    "reward_slots": [
+      {
+        "id": "red",
+        "color": "#C8372D",
+        "label": "Қызыл шарик",
+        "reward": {
+          "type": "gold",
+          "amount": 100
+        }
+      },
+      {
+        "id": "turquoise",
+        "color": "#3FD0C9",
+        "label": "Сиқырлы шарик",
+        "reward": {
+          "type": "random_item",
+          "item_ids": [
+            "weathervane",
+            "amulet",
+            "horn",
+            "boots",
+            "asyk",
+            "key"
+          ],
+          "selection": "uniform_available",
+          "exclude_sold_or_owned": true,
+          "fallback": {
+            "type": "gold",
+            "amount": 50
+          }
+        }
+      },
+      {
+        "id": "empty",
+        "label": "Бос қоржын",
+        "reward": {
+          "type": "none"
+        }
+      }
+    ],
+    "ui_text": {
+      "start": "Ойнау · 50 алтын",
+      "choose": "Бір қоржынды таңда!",
+      "shuffle": "Араластырып жатыр...",
+      "gold_win": "100 алтын ұтып алдың!",
+      "item_win": "Жәдігер ұтып алдың!",
+      "empty": "Бұл жолы сәттілік серік болмады.",
+      "refund": "50 алтын қайтарылды.",
+      "round_used": "Осы жолғы ойын аяқталды.",
+      "insufficient_gold": "Ойнау үшін 50 алтын қажет.",
+      "back": "Аукционға оралу"
+    },
+    "dialogue_keys": {
+      "intro": "minigame_intro",
+      "shuffle": "minigame_shuffle",
+      "gold": "minigame_gold_win",
+      "item": "minigame_item_win",
+      "empty": "minigame_empty",
+      "refund": "minigame_refund"
+    },
+    "container_asset": "res://art/ui/auction/korzhyn.png",
+    "container_label": "Қоржын"
+  },
+  "schema_version": 1
+}

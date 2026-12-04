@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dh6eip0x2yv8v"
+path="res://.godot/imported/ch1_cave.dialogue-ee660a387309ec7c30d6b29d5efa1ec2.tres"
+
+[deps]
+
+source_file="res://narrative/dialogue/ch1_cave.dialogue"
+dest_files=["res://.godot/imported/ch1_cave.dialogue-ee660a387309ec7c30d6b29d5efa1ec2.tres"]
+
+[params]
+
+defaults=true
