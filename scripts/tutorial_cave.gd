@@ -134,6 +134,10 @@ var combo_time := 0.0
 var queued_attack := false
 var queued_aim := Vector3.ZERO
 var aim_point := Vector2.INF
+# Isaac-style controls: WASD walk, arrows swing the sword that way, mouse aim only while the mouse is in use
+var mouse_recent := 0.0
+var arrow_repeat := 0.0
+const TURN_RATE := 20.0
 var practice_time := -1.0
 var practice_target := Vector3.ZERO
 var practice_dashed := false
@@ -388,7 +392,18 @@ func _physics_process(delta: float) -> void:
 	inv = maxf(0, inv - delta)
 	combo_time = maxf(0, combo_time - delta)
 	var mv := movement_input() if not reading and hp > 0 else Vector3.ZERO
-	var aim := cursor_aim() if not reading and hp > 0 else Vector3.ZERO
+	mouse_recent = maxf(0.0, mouse_recent - delta)
+	var arrows := arrow_input() if not reading and hp > 0 else Vector3.ZERO
+	var aim := Vector3.ZERO
+	if not arrows.is_zero_approx():
+		aim = arrows
+	elif mouse_recent > 0.0 and not reading and hp > 0:
+		aim = cursor_aim()
+	# holding an arrow keeps swinging, like holding fire
+	arrow_repeat = maxf(0.0, arrow_repeat - delta)
+	if not arrows.is_zero_approx() and arrow_repeat <= 0.0 and action.is_empty():
+		arrow_repeat = .05
+		start_attack(arrows)
 	step_player(delta, mv, Input.is_physical_key_pressed(KEY_SHIFT), aim)
 	update_blade(delta)
 	if hp > 0:
@@ -404,6 +419,8 @@ func _physics_process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouse:
+		if event is InputEventMouseButton or not aim_point.is_finite() or event.position.distance_squared_to(aim_point) > 4.0:
+			mouse_recent = 2.5
 		aim_point = event.position
 
 
@@ -420,11 +437,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.physical_keycode if event.physical_keycode != 0 else event.keycode:
 			KEY_ESCAPE: exit(false)
-			KEY_F: interact()
+			KEY_E, KEY_F: interact()
 			KEY_SPACE:
 				if not reading:
 					var direction := movement_input()
-					start_dash(direction if not direction.is_zero_approx() else cursor_aim())
+					start_dash(direction if not direction.is_zero_approx() else facing_aim())
 			KEY_V:
 				if expanded_story and not reading and hp > 0 and hp < MAX_HP and dressings > 0:
 					dressings -= 1
@@ -432,8 +449,10 @@ func _unhandled_input(event: InputEvent) -> void:
 					Vfx.spawn(effects, "healing", hero.global_transform)
 					Sfx.play("heal")
 					update_hud()
-			KEY_Q:
-				use_heavy(cursor_aim())
+			KEY_C:
+				use_heavy(facing_aim())
+			KEY_R:
+				cast_magic()
 			_: return
 	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT and not reading:
 		start_attack(mouse_floor(event.position) - hero.position)
@@ -446,11 +465,24 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func movement_input() -> Vector3:
 	return Vector3(
-		float(Input.is_physical_key_pressed(KEY_D) or Input.is_physical_key_pressed(KEY_RIGHT)) -
-			float(Input.is_physical_key_pressed(KEY_A) or Input.is_physical_key_pressed(KEY_LEFT)),
+		float(Input.is_physical_key_pressed(KEY_D)) - float(Input.is_physical_key_pressed(KEY_A)),
 		0,
-		float(Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN)) -
-			float(Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP))).normalized()
+		float(Input.is_physical_key_pressed(KEY_S)) - float(Input.is_physical_key_pressed(KEY_W))).normalized()
+
+
+func arrow_input() -> Vector3:
+	return Vector3(
+		float(Input.is_physical_key_pressed(KEY_RIGHT)) - float(Input.is_physical_key_pressed(KEY_LEFT)),
+		0,
+		float(Input.is_physical_key_pressed(KEY_DOWN)) - float(Input.is_physical_key_pressed(KEY_UP))).normalized()
+
+
+## where a keyboard action goes: arrows first, then the mouse if it was just used, else the way Er Tostik faces
+func facing_aim() -> Vector3:
+	var arrows := arrow_input()
+	if not arrows.is_zero_approx():
+		return arrows
+	return cursor_aim() if mouse_recent > 0.0 else -hero.basis.z
 
 
 func mouse_floor(point: Vector2) -> Vector3:
@@ -542,7 +574,10 @@ func step_player(delta: float, movement: Vector3, sprinting: bool, aim := Vector
 		cues.sample(action_time, false, action_rate)
 		if damage_from >= 0 and previous_time < damage_to and action_time >= damage_from:
 			if previous_time < damage_from:
-				Sfx.play("magic" if action == "Special_Ability" else ("quake" if action == "Heavy_Attack" else "slash"))
+				if action.begins_with("Attack"):
+					Sfx.play("slash", -2.0, 1.0 + saved_combo * .09)  # each combo step a little higher
+				else:
+					Sfx.play("magic" if action == "Special_Ability" else "quake")
 				if action == "Special_Ability":
 					Vfx.spawn(effects, "heavy_shock", hero.global_transform, {"radius": MAGIC_RADIUS})
 				swing_zone.tint(attack_color(), true)
@@ -556,11 +591,11 @@ func step_player(delta: float, movement: Vector3, sprinting: bool, aim := Vector
 				start_attack(aim if aim.length_squared() > .0001 else queued_aim)
 		return
 	if aim.length_squared() > .0001:
-		face(hero, aim)
+		turn_toward(hero, aim, delta)
 	elif not movement.is_zero_approx():
-		face(hero, movement)
+		turn_toward(hero, movement, delta)
 	var target := movement * (RUN_SPEED if sprinting else WALK_SPEED) * speed_bonus()
-	var response := 58.0 if target.is_zero_approx() or motion_velocity.dot(target) < 0.0 else 42.0
+	var response := 70.0 if target.is_zero_approx() or motion_velocity.dot(target) < 0.0 else 52.0
 	motion_velocity = motion_velocity.move_toward(target, response * delta)
 	if motion_velocity.length_squared() > .025:
 		var moved := move_body(hero, motion_velocity * delta, .32)
@@ -689,6 +724,16 @@ func hit_foe(foe: Foe) -> void:
 	foe.hp = maxi(0, foe.hp - damage)
 	impact(foe.body.position)
 	Juice.flash(foe.body, 1.6 if critical_swing else 1.0)
+	var heavy := critical_swing or action == "Heavy_Attack" or action == "Special_Ability"
+	Juice.hitstop(self, .09 if heavy else .045)
+	if foe != get("foe"):
+		# ordinary monsters are shoved back and flinch; bosses stand their ground
+		var push := foe.body.position - hero.position
+		push.y = 0
+		if push.length_squared() > .001:
+			move_body(foe.body, push.normalized() * (1.1 if heavy else .55), .3)
+		if foe.hp > 0 and foe.player and foe.player.has_animation("Hit"):
+			foe.player.play("Hit", .05)
 	if critical_swing or action == "Heavy_Attack" or action == "Special_Ability":
 		Juice.kick(camera, .16 if critical_swing else .1)
 	var caption := Game.T("combat_critical_damage", [damage]) if critical_swing else str(damage)
@@ -1200,6 +1245,12 @@ static func play(player: AnimationPlayer, clip: String, speed := 1.0) -> bool:
 	if player.current_animation != clip:
 		player.play(clip, .09, speed)
 	return true
+
+
+## smooth turn for the hero (enemies still snap with face())
+static func turn_toward(body: Node3D, direction: Vector3, delta: float) -> void:
+	if direction.length_squared() > .0001:
+		body.rotation.y = lerp_angle(body.rotation.y, atan2(-direction.x, -direction.z), minf(1.0, delta * TURN_RATE))
 
 
 static func face(body: Node3D, direction: Vector3) -> void:

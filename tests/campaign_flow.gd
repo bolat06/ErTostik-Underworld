@@ -331,10 +331,10 @@ func _defeat_patrol(stage: Node3D, group: int) -> void:
 	var members: Array = stage.approach.groups[group].duplicate()
 	for member in members:
 		var enemy = member.actor
-		_go(stage, enemy.body.position, 1.58)
 		for _j in 5:
 			if enemy.hp <= 0:
 				break
+			_go(stage, enemy.body.position, 1.58)  # hits knock ordinary enemies back, so step in again
 			stage.face(stage.hero, enemy.body.position - stage.hero.position)
 			stage.clear_player_action()
 			stage.begin_action("Heavy_Attack", 1.0)

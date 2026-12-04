@@ -43,12 +43,13 @@ func _ready() -> void:
 	add_child(fade_out)
 	stinger = AudioStreamPlayer.new()
 	add_child(stinger)
-	streams.slash = tone(700, 180, .13, "noise", .32, .55, .004, 2.0)
+	# sword: a soft airy whoosh, and a short bright "ting" with a warm body when it connects
+	streams.slash = whoosh(.2, .3)
 	streams.shoot = tone(1300, 500, .12, "tri", .3, .1, .002, 1.5)
 	streams.magic = tone(300, 900, .35, "sine", .32, .15, .03, 1.2)
 	streams.boom = tone(160, 40, .45, "noise", .5, .7, .003, 1.4)
-	streams.hit = tone(320, 120, .08, "square", .22, .4, .001, 2.0)
-	streams.crit = tone(900, 300, .14, "square", .26, .3, .001, 1.6)
+	streams.hit = blade_hit(740.0, .26, .22)
+	streams.crit = blade_hit(990.0, .42, .3)
 	streams.kill = tone(220, 60, .25, "saw", .3, .45, .002, 1.8)
 	streams.hurt = tone(180, 90, .2, "square", .32, .3, .002, 1.5)
 	streams.down = tone(400, 60, .7, "saw", .3, .2, .01, 1.0)
@@ -232,6 +233,38 @@ func set_enabled(on: bool) -> void:
 		stinger.stop()
 
 # ------------------------------------------------------------ synthesis helpers
+## swing: low-passed noise whose cutoff sweeps up then down, bell-shaped envelope — no harsh hiss
+func whoosh(dur: float, vol: float) -> AudioStreamWAV:
+	var n := int(dur * RATE)
+	var buf := PackedFloat32Array()
+	buf.resize(n)
+	var low := 0.0
+	var low2 := 0.0
+	for i in n:
+		var t := float(i) / n
+		var cutoff := lerpf(.04, .22, sin(t * PI))  # one-pole coefficient: brighter mid-swing
+		low += (randf() * 2.0 - 1.0 - low) * cutoff
+		low2 += (low - low2) * cutoff
+		var env := pow(sin(t * PI), 1.6)
+		buf[i] = low2 * env * vol * 3.2
+	return to_wav(buf)
+
+
+## blade contact: a soft low thump plus a few inharmonic bell partials that ring out quickly
+func blade_hit(pitch: float, dur: float, vol: float) -> AudioStreamWAV:
+	var n := int(dur * RATE)
+	var buf := PackedFloat32Array()
+	buf.resize(n)
+	var partials := [[1.0, .5, 9.0], [2.76, .25, 14.0], [5.40, .12, 22.0], [.5, .35, 18.0]]
+	for i in n:
+		var sec := float(i) / RATE
+		var attack := minf(1.0, sec / .002)
+		var v := sin(TAU * 150.0 * sec) * exp(-sec * 38.0) * .55  # thump
+		for p in partials:
+			v += sin(TAU * pitch * p[0] * sec) * p[1] * exp(-sec * p[2])
+		buf[i] = v * attack * vol * .7
+	return to_wav(buf)
+
 func osc(wave: String, ph: float) -> float:
 	match wave:
 		"sine": return sin(ph * TAU)

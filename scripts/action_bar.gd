@@ -9,12 +9,13 @@ const DARK := Color("#141b22e6")
 const READY := Color("#f2dfb4")
 const SLOTS := [
 	# key label, icon, name key, cooldown field, mana cost field
-	["ЛКМ", "sword", "bar_attack", "", ""],
-	["Q", "strike", "bar_strike", "heavy_cd", "HEAVY_COST"],
-	["ПКМ", "magic", "bar_magic", "magic_cd", "MAGIC_COST"],
+	["↑←↓→", "sword", "bar_attack", "", ""],
+	["C", "strike", "bar_strike", "heavy_cd", "HEAVY_COST"],
+	["R", "magic", "bar_magic", "magic_cd", "MAGIC_COST"],
 	["Space", "roll", "bar_roll", "roll_cd", ""],
+	["Q", "ally", "bar_ally", "", ""],
 	["V", "bandage", "bar_bandage", "", ""],
-	["F", "hand", "bar_use", "", ""],
+	["E", "hand", "bar_use", "", ""],
 ]
 
 var host: Node
@@ -75,10 +76,21 @@ func _draw() -> void:
 		var at := Vector2(i * (SLOT.x + GAP), 0)
 		var box := Rect2(at, SLOT)
 		var cd := _cooldown(info[3])
+		var ally := ""
+		if info[1] == "ally":
+			ally = String(host.call("chosen_ally")) if host.has_method("chosen_ally") and bool(host.get("expanded_story")) else ""
+			cd = float(host.call("ally_cooldown", ally)) if not ally.is_empty() else 0.0
+			var key := "ally_" + ally
+			if cd > float(peak.get(key, 0.0)) + .01:
+				peak[key] = cd
+			info = info.duplicate()
+			info[3] = key
 		var cost: float = float(costs.get(info[4], 0.0)) if not String(info[4]).is_empty() else 0.0
 		var usable := cd <= 0.0 and mana >= cost
 		if info[1] == "bandage":
 			usable = int(host.get("dressings")) > 0 and bool(host.get("expanded_story"))
+		elif info[1] == "ally":
+			usable = not ally.is_empty() and cd <= 0.0
 		var tint := READY if usable else Color("#7c8790")
 		draw_rect(box, DARK)
 		draw_rect(box, FRAME if usable else Color("#56606a"), false, 2.0)
@@ -111,8 +123,11 @@ func _draw() -> void:
 			draw_string(font, at + Vector2(0, SLOT.y - 6), "×%d" % int(host.get("dressings")), HORIZONTAL_ALIGNMENT_RIGHT, SLOT.x - 6, 13, tint)
 		if cost > 0.0:
 			draw_string(font, at + Vector2(6, SLOT.y - 6), str(int(cost)), HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#8fd4ff") if mana >= cost else Color("#ff8a80"))
-		# name under the slot
-		draw_string(font, at + Vector2(-6, SLOT.y + 17), Game.T(info[2]), HORIZONTAL_ALIGNMENT_CENTER, SLOT.x + 12, 13, tint)
+		# name under the slot (the ally slot names the chosen batyr)
+		var caption := Game.T(info[2])
+		if info[1] == "ally" and not ally.is_empty():
+			caption = Game.T("ally_short_" + ally)
+		draw_string(font, at + Vector2(-6, SLOT.y + 17), caption, HORIZONTAL_ALIGNMENT_CENTER, SLOT.x + 12, 13, tint)
 
 
 func _clip_poly(points: PackedVector2Array, box: Rect2) -> void:
@@ -145,6 +160,14 @@ func _icon(kind: String, c: Vector2, tint: Color) -> void:
 		"bandage":
 			draw_rect(Rect2(c - Vector2(15, 6), Vector2(30, 12)), tint)
 			draw_rect(Rect2(c - Vector2(4, 13), Vector2(8, 26)), Color("#d9534f") if tint == READY else tint)
+		"ally":
+			# a small figure with a raised arm: "call a friend"
+			draw_circle(c + Vector2(0, -10), 6.0, tint)
+			draw_line(c + Vector2(0, -4), c + Vector2(0, 10), tint, 4.0)
+			draw_line(c + Vector2(0, 0), c + Vector2(-10, 6), tint, 3.0)
+			draw_line(c + Vector2(0, 0), c + Vector2(11, -11), tint, 3.0)
+			draw_line(c + Vector2(0, 10), c + Vector2(-7, 18), tint, 3.0)
+			draw_line(c + Vector2(0, 10), c + Vector2(7, 18), tint, 3.0)
 		"hand":
 			draw_circle(c + Vector2(0, 4), 9.0, tint)
 			for k in 4:

@@ -356,9 +356,9 @@ func _boss(index: int) -> void:
 					break
 				await physics_frame
 			_aim(anchor)
-			_key(KEY_Q)
+			_key(KEY_C)
 			await _wait(.84)
-		_require(rules.used.count(true) == 2, "Chain anchors broken with Q")
+		_require(rules.used.count(true) == 2, "Chain anchors broken with C")
 	var cleared_ward := false
 	while stage.foe.hp > 0 and stage.hp > 0 and age - started < 112.0 and not fail:
 		if index == 3 and rules.tide_returned and tide_cycles == 1:
@@ -465,6 +465,7 @@ func _attack(target, boss := false) -> void:
 		for i in 4:
 			if stage.ally_state(stage.SUMMON_IDS[i]) == "ready":
 				_key(KEY_1+i)
+				_key(KEY_Q)
 	_aim(pos)
 	if stage.action.is_empty():
 		if boss and stage.foe.attack_time >= .0 and stage.roll_cd <= .0 and _expect_hit() and distance < 3.5:
@@ -483,7 +484,7 @@ func _attack(target, boss := false) -> void:
 			await _wait(.22)
 			return
 		if distance <= 2.18 and stage.heavy_cd <= 0 and stage.mana >= stage.HEAVY_COST and (not learning or not boss):
-			_key(KEY_Q)
+			_key(KEY_C)
 			await _wait(.16)
 			return
 		if distance <= 1.92:

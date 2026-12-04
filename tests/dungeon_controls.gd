@@ -41,6 +41,7 @@ func _run() -> void:
 	check(not route.chart.large,"Tab returns to the minimap")
 	check(stage.allies.is_empty(),"No stationary party around the final boss")
 	key(KEY_1)
+	key(KEY_Q)
 	check(stage.wind_time==0,"Unrescued ally is locked")
 	game.data.freed.assign(stage.SUMMON_IDS)
 	stage.hero.position=Vector3(0,0,2)
@@ -75,17 +76,21 @@ func _run() -> void:
 	var before: int=stage.foe.hp
 	stage.hero.position=stage.foe.body.position+Vector3.BACK*1.2
 	key(KEY_2)
-	check(stage.foe.hp<before and stage.summon_cd[1]>0,"Key 2 casts the allied wave")
+	key(KEY_Q)
+	check(stage.foe.hp<before and stage.summon_cd[1]>0,"Key 2 + Q casts the allied wave")
 	before=stage.foe.hp
 	key(KEY_2)
+	key(KEY_Q)
 	check(stage.foe.hp==before,"Wave cannot be cast twice during cooldown")
 	key(KEY_3)
+	key(KEY_Q)
 	before=stage.hp
 	stage.take_arena_damage(22)
-	check(stage.hp==before and stage.echo_guard==0 and stage.summon_cd[2]>0,"Key 3 protects against one hit")
+	check(stage.hp==before and stage.echo_guard==0 and stage.summon_cd[2]>0,"Key 3 + Q protects against one hit")
 	before=stage.foe.hp
 	key(KEY_4)
-	check(stage.foe.hp<before and stage.summon_cd[3]>0,"Key 4 calls Tolagay")
+	key(KEY_Q)
+	check(stage.foe.hp<before and stage.summon_cd[3]>0,"Key 4 + Q calls Tolagay")
 	var rules=stage.boss_rules
 	check(rules.choose_attack(1,1.1)!=rules.choose_attack(1,4.5),"Boss chooses different attacks at different distances")
 	check(not rules.clear_lane(Vector3(-7,0,2),Vector3(5,0,2)),"Final arena breaks line of sight over the chasm")

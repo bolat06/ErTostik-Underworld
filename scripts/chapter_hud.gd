@@ -10,7 +10,7 @@ const ALLIES := [
 	{"id": "zhelayak", "icon": "res://art/ui/icon_ability_zhelayak.png", "key": ""},
 	{"id": "koltausar", "icon": "res://art/ui/icon_ability_koltausar.png", "key": ""},
 	{"id": "sakkulak", "icon": "res://art/ui/icon_ability_saqqulaq.png", "key": ""},
-	{"id": "tolagay", "icon": "res://art/ui/icon_ability_tolagai.png", "key": "E"},
+	{"id": "tolagay", "icon": "res://art/ui/icon_ability_tolagai.png", "key": "Q"},
 ]
 ## Dialogue speaker names (as written in the lines) → portrait ids from the dialogue pack.
 const SPEAKERS := {
@@ -98,6 +98,16 @@ func set_slot(id: String, state: String, seconds := 0.0) -> void:
 		s.label.text = str(ceili(seconds)) if seconds > 0.0 else "✓"
 	else:
 		s.label.text = s.key if state == "ready" else ""
+
+
+## gold frame around the ally that Q will call
+func set_selected(id: String) -> void:
+	for key in slots:
+		var frame: PanelContainer = slots[key].frame
+		var chosen: bool = key == id
+		frame.add_theme_stylebox_override("panel", Style.flat(Color("#151c29ec"), Color("#f2c46a") if chosen else Color("#805B35"), 10, 3 if chosen else 1))
+		frame.scale = Vector2.ONE * (1.12 if chosen else 1.0)
+		frame.pivot_offset = frame.size * .5
 
 
 func set_gold(amount: int) -> void:

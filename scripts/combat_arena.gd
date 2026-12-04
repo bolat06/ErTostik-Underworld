@@ -144,6 +144,34 @@ var summon_cd := [0.0,0.0,0.0,0.0]
 var wind_time := 0.0
 var echo_guard := 0.0
 
+var selected_ally := ""
+
+
+## the ally Q will call: the one picked with 1–4, else the first freed one
+func chosen_ally() -> String:
+	if Game.data.freed.has(selected_ally):
+		return selected_ally
+	for id: String in SUMMON_IDS:
+		if Game.data.freed.has(id):
+			return id
+	return ""
+
+
+func select_ally(id: String) -> void:
+	if not Game.data.freed.has(id):
+		Sfx.play("click", -8.0, .7)
+		return
+	selected_ally = id
+	Sfx.play("click")
+	refresh_bar()
+
+
+func refresh_bar() -> void:
+	super.refresh_bar()
+	if bar and bar.has_method("set_selected"):
+		bar.set_selected(chosen_ally() if expanded_story else "")
+
+
 func summon_ally(id: String) -> bool:
 	var slot := SUMMON_IDS.find(id)
 	if slot < 0 or not expanded_story or not Game.data.freed.has(id) or hp <= 0 or finished or reading or summon_cd[slot] > 0:
@@ -197,14 +225,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.physical_keycode if event.physical_keycode != 0 else event.keycode:
 			KEY_1, KEY_2, KEY_3, KEY_4:
+				# 1–4 choose the ally, Q calls the chosen one
 				if expanded_story:
 					var key: int = event.physical_keycode if event.physical_keycode else event.keycode
-					summon_ally(SUMMON_IDS[key-KEY_1])
+					select_ally(SUMMON_IDS[key-KEY_1])
 					get_viewport().set_input_as_handled()
 					return
-			KEY_E:
+			KEY_Q:
 				if expanded_story:
-					summon_ally("tolagay")
+					if not summon_ally(chosen_ally()):
+						Sfx.play("click", -8.0, .7)
 				else:
 					tolagay_strike()
 				get_viewport().set_input_as_handled()
@@ -212,8 +242,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			KEY_R:
 				if not expanded_story or hp <= 0:
 					retry_fight()
-				get_viewport().set_input_as_handled()
-				return
+					get_viewport().set_input_as_handled()
+					return
 	super._unhandled_input(event)
 
 

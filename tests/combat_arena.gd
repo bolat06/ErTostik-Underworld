@@ -187,11 +187,11 @@ func test_combat() -> void:
 	root.push_input(motion, true)
 	effects.clear()
 	var heavy := InputEventKey.new()
-	heavy.physical_keycode = KEY_Q
+	heavy.physical_keycode = KEY_C
 	heavy.pressed = true
 	root.push_input(heavy, true)
 	check(arena.action == "Heavy_Attack" and arena.swing_zone == arena.heavy_zone,
-		"Q did not start the heavy attack with its circular zone")
+		"C did not start the heavy attack with its circular zone")
 	run_player_action()
 	check(arena.foe.hp == 20 and "hit_sparks" in effects and "heavy_shock" in effects,
 		"Heavy attack did not hit behind the hero with synchronized VFX")

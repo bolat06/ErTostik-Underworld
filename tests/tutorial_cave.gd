@@ -112,7 +112,7 @@ func run() -> void:
 	await process_frame
 	key(KEY_F)
 	await process_frame
-	expect(cave.lesson == cave.Lesson.RUN, "Dialogue did not unlock movement lesson")
+	expect(cave.lesson == cave.Lesson.RUN, "Dialogue did not unlock movement lesson (lesson %s, reading %s)" % [cave.lesson, cave.reading])
 	walk(cave.RUN_MARK)
 	expect(cave.lesson == cave.Lesson.RUN, "Walking falsely completed sprint training")
 	walk(cave.RUN_MARK + Vector3(.35, 0, 0), true)
@@ -312,7 +312,8 @@ func check_visual_facing(chapter: Node3D) -> void:
 	# The medallion is model geometry on the chest, so it catches an inverted GLB.
 	for heading: Vector3 in [Vector3.FORWARD, Vector3.BACK, Vector3.LEFT, Vector3.RIGHT]:
 		var before: Vector3 = chapter.hero.position
-		chapter.step_player(.035, heading, false)
+		for i in 6:  # the hero now turns smoothly instead of snapping
+			chapter.step_player(.035, heading, false)
 		var movement: Vector3 = chapter.hero.position - before
 		var front: Vector3 = model_front.to_global(model_front.get_aabb().get_center()) - chapter.hero.global_position
 		front.y = 0.0

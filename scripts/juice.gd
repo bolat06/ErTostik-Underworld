@@ -104,3 +104,13 @@ static func death(parent: Node3D, body: Node3D, tint := Color("#8ff0e0"), sink_b
 	var sink := body.create_tween()
 	sink.tween_interval(.75)
 	sink.tween_property(body, "position:y", body.position.y - 1.1, .35).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+
+## a few frames of near-freeze so a hit lands with weight; never stacks with slow-motion already running
+static func hitstop(node: Node, seconds: float) -> void:
+	if not Game.data.get("hitstop", true) or not is_equal_approx(Engine.time_scale, 1.0) or not node.is_inside_tree():
+		return
+	Engine.time_scale = .06
+	node.get_tree().create_timer(seconds, true, false, true).timeout.connect(func():
+		if is_equal_approx(Engine.time_scale, .06):
+			Engine.time_scale = 1.0)
