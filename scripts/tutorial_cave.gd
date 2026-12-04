@@ -6,6 +6,7 @@ const Models = preload("res://scripts/models.gd")
 const Enemies = preload("res://scripts/enemies.gd")
 const Vfx = preload("res://art/vfx/pack.gd")
 const CombatFeedback = preload("res://scripts/combat_feedback.gd")
+const Juice = preload("res://scripts/juice.gd")
 const CueScene = preload("res://art/vfx/animation_cues.tscn")
 const MAP := "res://art/environment/ertostik/tutorial/map/tutorial_cave.glb"
 const Props = preload("res://art/environment/ertostik/interactives/interactive_prop.gd")
@@ -686,6 +687,9 @@ func hit_foe(foe: Foe) -> void:
 		mana = minf(MAX_MANA, mana + 5.0)
 	foe.hp = maxi(0, foe.hp - damage)
 	impact(foe.body.position)
+	Juice.flash(foe.body, 1.6 if critical_swing else 1.0)
+	if critical_swing or action == "Heavy_Attack" or action == "Special_Ability":
+		Juice.kick(camera, .16 if critical_swing else .1)
 	var caption := Game.T("combat_critical_damage", [damage]) if critical_swing else str(damage)
 	CombatFeedback.show_damage(effects, foe.body.position, caption, attack_color() if critical_swing else Color.WHITE, critical_swing)
 	if foe.hp == 0 and not side_enemy_defeated(foe):
@@ -894,6 +898,7 @@ func resolve_enemy_strike(foe: Foe) -> void:
 
 func remove_foe(foe: Foe) -> void:
 	foes.erase(foe)
+	Juice.death(effects, foe.body)
 	if is_instance_valid(foe.warning):
 		foe.warning.hide()
 		foe.warning.queue_free()

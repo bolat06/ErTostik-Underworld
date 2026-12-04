@@ -584,6 +584,8 @@ func remove_foe(opponent: Foe) -> void:
 	if boss_rules and opponent == foe:
 		boss_rules.finish()
 	foes.erase(opponent)
+	Juice.death(effects, opponent.body, Color("#ffd27a"), false)
+	Juice.kick(camera, .25)
 	enemy_cues.cancel()
 	contact_checks.clear()
 	play(opponent.player, "Death")

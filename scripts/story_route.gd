@@ -1,5 +1,7 @@
 extends RefCounted
 
+const JUICE = preload("res://scripts/juice.gd")
+
 const LAYOUTS = preload("res://scripts/chapter_layouts.gd")
 const SPACE = preload("res://scripts/dungeon_space.gd")
 const MODELS = preload("res://scripts/models.gd")
@@ -580,6 +582,7 @@ func defeat_guard(target: RefCounted) -> bool:
 			groups[group].erase(patrol)
 			host.foes.erase(target)
 			host.play(target.player, "Death")
+			JUICE.death(host.effects, target.body)
 			var timer: Tween = target.body.create_tween()
 			timer.tween_interval(1.05)
 			timer.tween_callback(target.body.queue_free)
