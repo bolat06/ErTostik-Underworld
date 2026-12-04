@@ -414,9 +414,43 @@ func _physics_process(delta: float) -> void:
 	update_camera(minf(1.0, delta * 8.0))
 	highlight_prompts(delta)
 	update_danger(delta)
+	update_wayfinding()
 	refresh_bar()
 	if tile(hero.position) != last_tile:
 		refresh_route()
+
+
+const WAYFINDING = preload("res://scripts/wayfinding.gd")
+var wayfinder: Node3D
+
+
+## the objective the arrows lead to: {id, at, label, key?, reach?, marker?}; {} hides the guide
+func wayfinding_goal() -> Dictionary:
+	if lesson == Lesson.FIGHT:
+		return {}
+	var at := goal()
+	var label := "way_train"
+	if lesson == Lesson.TALK_TO_MARMOT:
+		label = "way_talk"
+	elif lesson == Lesson.OPEN_CHEST:
+		label = "way_chest"
+	elif lesson == Lesson.EXIT_CAVE:
+		label = "way_exit"
+	return {"id": "lesson%d" % lesson, "at": at, "label": Game.T(label), "marker": false}
+
+
+## arrow trail on the floor + top card pointing at the current objective (ported from Expeditions V4)
+func update_wayfinding() -> void:
+	if not is_instance_valid(wayfinder):
+		wayfinder = WAYFINDING.new()
+		wayfinder.name = "Wayfinding"
+		add_child(wayfinder)
+	var target: Dictionary = {} if reading or hp <= 0 else wayfinding_goal()
+	if not target.is_empty() and not target.has("reach"):
+		target.reach = 1.2
+	wayfinder.update_goal(camera, hero.position, target, walkable, ground_height, "")
+	for crumb in crumbs:
+		crumb.visible = false
 
 
 var step_clock := 0.0

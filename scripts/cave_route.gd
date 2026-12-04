@@ -456,6 +456,45 @@ func _tick_patrol(patrol: Patrol, delta: float) -> void:
 	else:
 		host.play(guard.player, "Idle")
 
+func next_goal() -> Dictionary:
+	if reading_guide:
+		return {}
+	var at: Vector3 = host.hero.position
+	if not found_guide and at.z > 40.0:
+		return {"id": "guide", "at": NPC_AT, "label": Game.T("way_talk"), "key": "E"}
+	if charged[0] or charged[1]:
+		return {"id": "boss", "at": BOSS_CALL, "label": Game.T("way_boss"), "key": "E"}
+	var goals: Array = []
+	for side in 2:
+		if not cleared[side]:
+			goals.append(_foe_goal(side))
+		else:
+			goals.append({"id": "seal%d" % side, "at": seals[side].position, "label": Game.T("way_seal"), "key": "E"})
+	return _closest(at, goals)
+
+
+## nearest living guard of a group, as a wayfinding goal
+func _foe_goal(group: int) -> Dictionary:
+	var at: Vector3 = host.hero.position
+	var best := Vector3.INF
+	for patrol in groups[group]:
+		var body: Node3D = patrol.actor.body
+		if is_instance_valid(body) and body.visible and body.position.distance_squared_to(at) < best.distance_squared_to(at):
+			best = body.position
+	if best == Vector3.INF:
+		return {}
+	return {"id": "foes%d" % group, "at": best, "label": Game.T("way_foes"), "reach": 2.4, "marker": false}
+
+static func _closest(at: Vector3, goals: Array) -> Dictionary:
+	var pick: Dictionary = {}
+	for goal: Dictionary in goals:
+		if goal.is_empty():
+			continue
+		if pick.is_empty() or Vector3(goal.at).distance_squared_to(at) < Vector3(pick.at).distance_squared_to(at):
+			pick = goal
+	return pick
+
+
 func update_prompt() -> void:
 	if reading_guide or host.hp <= 0 or host.finished:
 		last_prompt = ""

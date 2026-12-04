@@ -55,6 +55,14 @@ func remove_foe(opponent: Foe) -> void:
 	exit_marker.position = RESCUE_MARK + Vector3.UP * .075
 
 
+func wayfinding_goal() -> Dictionary:
+	if gate_open and (not approach or approach.boss_ready):
+		if rescued:
+			return {"id": "exit", "at": RESCUE_MARK, "label": Game.T("way_portal"), "key": "E"}
+		return {"id": "cage", "at": RESCUE_MARK, "label": Game.T("way_cage"), "key": "E"}
+	return super.wayfinding_goal()
+
+
 func interact() -> void:
 	if boss_rules and boss_rules.interact(hero_contact):
 		return

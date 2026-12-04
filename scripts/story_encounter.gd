@@ -172,6 +172,14 @@ func speed_bonus() -> float:
 	return super.speed_bonus() * (approach.speed_factor(hero.position) if approach and hero else 1.0)
 
 
+func wayfinding_goal() -> Dictionary:
+	if approach and not approach.boss_ready:
+		return approach.next_goal()
+	if gate_open or bool(get("victory")):
+		return {"id": "exit", "at": EXIT_MARK, "label": Game.T("way_portal"), "key": "E"}
+	return {}
+
+
 func ground_height(at: Vector3) -> float:
 	return ROUTE.height(at.z) if approach else 0.0
 

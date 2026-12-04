@@ -253,6 +253,18 @@ func place_module(file: String, point: Vector3, floor_size: Vector3) -> void:
 		Models.box(geometry, point - Vector3.UP * .16, floor_size, Color("#455552"))
 
 
+func wayfinding_goal() -> Dictionary:
+	if approach and not approach.boss_ready:
+		return approach.next_goal()
+	if portal.is_active():
+		return {"id": "portal", "at": portal_site(), "label": Game.T("way_portal"), "key": "E"}
+	if rescued:
+		return {"id": "lever", "at": winch_site(), "label": Game.T("way_lever"), "key": "E"}
+	if gate_open:
+		return {"id": "cage", "at": captive_site(), "label": Game.T("way_cage"), "key": "E"}
+	return {}
+
+
 func ground_height(at: Vector3) -> float:
 	return ROUTE.height(at.z) if approach else 0.0
 

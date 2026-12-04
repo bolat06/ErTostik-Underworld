@@ -702,6 +702,63 @@ func _tick_patrol(patrol: Patrol, delta: float) -> void:
 	else:
 		host.play(guard.player, "Idle")
 
+func next_goal() -> Dictionary:
+	if speaking:
+		return {}
+	var at: Vector3 = host.hero.position
+	if not guide_seen and at.z > 40.0:
+		return {"id": "guide", "at": GUIDE_AT, "label": Game.T("way_talk"), "key": "E"}
+	if objective_complete:
+		return {"id": "boss", "at": BOSS_CALL, "label": Game.T("way_boss"), "key": "E"}
+	var label: String = {"mine": "way_cart", "lake": "way_sluice", "shadow": "way_echo", "prison": "way_cage", "surface": "way_fire"}[style_name]
+	var goals: Array = []
+	match style_name:
+		"mine":
+			if not cleared[0]:
+				return _foe_goal(0)
+			if cart_started:
+				return {}
+			return {"id": "site0", "at": _point(data.controls[0]), "label": Game.T(label), "key": "E"}
+		"surface":
+			if wave_index >= 0:
+				return _foe_goal(0)
+		"shadow":
+			if echo_count == lamps.size():
+				for g in groups.size():
+					goals.append(_foe_goal(g))
+				return _closest(at, goals)
+	for i in data.controls.size():
+		if lit[i]:
+			continue
+		if style_name in ["lake", "prison"] and i < cleared.size() and not cleared[i]:
+			goals.append(_foe_goal(i))
+		else:
+			goals.append({"id": "site%d" % i, "at": _point(data.controls[i]), "label": Game.T(label), "key": "E"})
+	return _closest(at, goals)
+
+
+## nearest living guard of a group, as a wayfinding goal
+func _foe_goal(group: int) -> Dictionary:
+	var at: Vector3 = host.hero.position
+	var best := Vector3.INF
+	for patrol in groups[group]:
+		var body: Node3D = patrol.actor.body
+		if is_instance_valid(body) and body.visible and body.position.distance_squared_to(at) < best.distance_squared_to(at):
+			best = body.position
+	if best == Vector3.INF:
+		return {}
+	return {"id": "foes%d" % group, "at": best, "label": Game.T("way_foes"), "reach": 2.4, "marker": false}
+
+static func _closest(at: Vector3, goals: Array) -> Dictionary:
+	var pick: Dictionary = {}
+	for goal: Dictionary in goals:
+		if goal.is_empty():
+			continue
+		if pick.is_empty() or Vector3(goal.at).distance_squared_to(at) < Vector3(pick.at).distance_squared_to(at):
+			pick = goal
+	return pick
+
+
 func update_prompt() -> void:
 	if speaking or host.hp <= 0 or host.finished:
 		return
