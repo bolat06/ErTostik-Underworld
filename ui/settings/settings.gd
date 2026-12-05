@@ -15,6 +15,11 @@ const RESOLUTIONS = [Vector2i(1280,720),Vector2i(1366,768),Vector2i(1600,900),Ve
 const SECTIONS := {"sound": Rect2(0.290,0.176,0.632,0.226), "graphics": Rect2(0.290,0.420,0.632,0.222), "controls": Rect2(0.290,0.660,0.632,0.082)}
 const SIDEBAR := {"sound": Rect2(0.079,0.202,0.196,0.080), "graphics": Rect2(0.079,0.294,0.196,0.080), "controls": Rect2(0.079,0.385,0.196,0.080)}
 const QUALITIES = ["Төмен", "Орташа", "Жоғары"]
+const MODES_TR = [["Терезе", "Окно", "Window"], ["Толық экран", "Полный экран", "Fullscreen"]]
+const QUALITIES_TR = [["Төмен", "Низкое", "Low"], ["Орташа", "Среднее", "Medium"], ["Жоғары", "Высокое", "High"]]
+
+static func _tr(words: Array) -> String:
+	return str(words[clampi(int(Game.data.lang), 0, 2)])
 var values := {"music":70,"sfx":100,"voice":80,"mode":0,"resolution":0,"quality":2}
 var sliders: Dictionary = {}
 var number_labels: Dictionary = {}
@@ -36,6 +41,25 @@ func _ready() -> void:
 	patch_font = preload("res://ui/fonts/ui_serif.tres")
 	hit_radius = 40
 	build_surface(ART)
+	for c in [
+			[Rect2(0.395,0.045,0.21,0.075), ["Баптаулар", "Настройки", "Settings"]],
+			[Rect2(0.158,0.215,0.10,0.05), ["Дыбыс", "Звук", "Sound"]],
+			[Rect2(0.158,0.305,0.10,0.05), ["Графика", "Графика", "Graphics"]],
+			[Rect2(0.158,0.397,0.10,0.05), ["Басқару", "Управление", "Controls"]],
+			[Rect2(0.160,0.488,0.10,0.05), ["Жалпы", "Общие", "General"]],
+			[Rect2(0.366,0.180,0.13,0.048), ["Дыбыс", "Звук", "Sound"]],
+			[Rect2(0.366,0.423,0.13,0.05), ["Графика", "Графика", "Graphics"]],
+			[Rect2(0.366,0.668,0.13,0.052), ["Басқару", "Управление", "Controls"]],
+			[Rect2(0.366,0.250,0.15,0.038), ["Музыка", "Музыка", "Music"]],
+			[Rect2(0.366,0.300,0.15,0.038), ["Дыбыс әсерлері", "Звуковые эффекты", "Sound effects"]],
+			[Rect2(0.366,0.350,0.15,0.038), ["Диалог дауысы", "Голос диалогов", "Dialogue voice"]],
+			[Rect2(0.338,0.492,0.16,0.038), ["Экран режимі", "Режим экрана", "Screen mode"]],
+			[Rect2(0.338,0.541,0.16,0.038), ["Ажыратымдылық", "Разрешение", "Resolution"]],
+			[Rect2(0.338,0.591,0.16,0.038), ["Графика сапасы", "Качество графики", "Graphics quality"]],
+			[Rect2(0.683,0.683,0.17,0.042), ["Пернелерді баптау", "Клавиши", "Key bindings"]],
+			[Rect2(0.232,0.822,0.09,0.05), ["Артқа", "Назад", "Back"]],
+			[Rect2(0.712,0.818,0.095,0.06), ["Сақтау", "Сохранить", "Save"]]]:
+		preload("res://ui/integration/loc_patch.gd").patch(page, ART, c[0], c[1], .78)
 	_add_slider("music",0.270)
 	_add_slider("sfx",0.320)
 	_add_slider("voice",0.370)
@@ -175,10 +199,10 @@ func _refresh() -> void:
 	for key in sliders:
 		sliders[key].set_value_no_signal(values[key])
 		number_labels[key].text = "%d%%" % values[key]
-	option_labels["mode"].text = MODES[int(values["mode"])]
+	option_labels["mode"].text = _tr(MODES_TR[int(values["mode"])])
 	var res: Vector2i = RESOLUTIONS[int(values["resolution"])]
 	option_labels["resolution"].text = "%d × %d" % [res.x,res.y]
-	option_labels["quality"].text = QUALITIES[int(values["quality"])]
+	option_labels["quality"].text = _tr(QUALITIES_TR[int(values["quality"])])
 	# Window size only matters in windowed mode.
 	var fullscreen := int(values["mode"]) == 1
 	option_labels["resolution"].modulate = Color(1, 1, 1, 0.45 if fullscreen else 1.0)

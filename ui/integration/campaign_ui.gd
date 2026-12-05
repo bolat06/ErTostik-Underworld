@@ -1,4 +1,5 @@
 extends "res://scripts/campaign.gd"
+const UiTr = preload("res://ui/integration/ui_tr.gd")
 ## Qara Qaqpa design layer for the Er Tostik campaign.
 ## Only the screens around the game change: launch sequence, main menu, map, settings and
 ## information pages. Starting, continuing, restarting and finishing chapters, the auction,
@@ -43,6 +44,7 @@ func _ready() -> void:
 	gameplay_skin = GameplaySkin.new()
 	gameplay_skin.name = "GameplaySkin"
 	add_child(gameplay_skin)
+	get_tree().node_added.connect(func(n: Node) -> void: if n is Label or n is Button: UiTr.translate_node.call_deferred(n))
 	show_menu()
 
 ## Labels across the game read Game.font: give them PT Sans (full Kazakh alphabet).
@@ -247,7 +249,7 @@ func _map_navigation(section: String) -> void:
 		"collection", "gems": _show_collection()
 		"quests", "mail": _show_quests()
 		"achievements": _show_achievements()
-		"gold": _info("Алтын", "Сізде %d алтын бар. Алтынды сапарда тауып, Байдың базарында жұмсай аласыз." % int(Game.data.gold))
+		"gold": _info("Алтын", UiTr.t("Сізде %d алтын бар. Алтынды сапарда тауып, Байдың базарында жұмсай аласыз.") % int(Game.data.gold))
 
 # ------------------------------------------------------------------ settings
 
@@ -423,7 +425,7 @@ func _show_achievements() -> void:
 			secrets += 1
 	var rows := [
 		["Алғашқы сапар", int(Game.data.chapter) >= 1, "icon_portal", "Жер асты қақпасынан өту"],
-		["Құпия сандықтар", secrets >= 5, "icon_chest", "Бес құпия сандықты табу (%d / 5)" % secrets],
+		["Құпия сандықтар", secrets >= 5, "icon_chest", UiTr.t("Бес құпия сандықты табу (%d / 5)") % secrets],
 		["Базардан өту", Game.data.items.has("auction"), "icon_auction", "Байдың аукционына қатысу"],
 		["Төрт одақтас", Game.data.freed.size() >= 4, "icon_dialogue", "Барлық батырларды босату"],
 		["Толағайды құтқару", Game.data.freed.has("tolagay"), "icon_ability_tolagai", "Түрмеден алып батырды шығару"],
@@ -433,7 +435,7 @@ func _show_achievements() -> void:
 	for entry in rows:
 		if entry[1]:
 			unlocked_count += 1
-	column.add_child(UiStyle.chip("%d / %d ашылды" % [unlocked_count, rows.size()], UiStyle.LIME, 22))
+	column.add_child(UiStyle.chip(UiTr.t("%d / %d ашылды") % [unlocked_count, rows.size()], UiStyle.LIME, 22))
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 20)

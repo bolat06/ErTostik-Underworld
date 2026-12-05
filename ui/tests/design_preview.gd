@@ -33,6 +33,9 @@ func _run() -> void:
 	game.save_path = "user://save_design_preview.json"
 	game.data = game.defaults()
 	game.data.sound = false
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--lang="):
+			game.data.lang = int(arg.substr(7))
 	game.data.chapter = 3
 	game.data.gold = 140
 	game.data.freed = ["zhelayak", "koltausar"]

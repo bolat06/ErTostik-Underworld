@@ -10,6 +10,7 @@ signal progress_requested
 signal menu_shown
 
 const MENU = preload("res://ui/menu/assets/main_menu.png")
+const LocPatch = preload("res://ui/integration/loc_patch.gd")
 const EXIT = preload("res://ui/menu/assets/exit_confirm.png")
 const TITLE = preload("res://ui/menu/assets/title_language.png")
 const STUDIO_LOGO = preload("res://ui/startup/art/baursak_overflow_splash.png")
@@ -413,6 +414,17 @@ func show_menu() -> void:
 	_hit("Баптаулар", Rect2(0.305,0.584,0.39,0.084), func(): settings_requested.emit())
 	_hit("Прогресс", Rect2(0.305,0.670,0.39,0.084), func(): progress_requested.emit())
 	_hit("Шығу", Rect2(0.305,0.761,0.39,0.089), show_exit)
+	var captions := [
+		[Rect2(0.303,0.390,0.394,0.090), ["Бастау", "Начать", "Start"]],
+		[Rect2(0.307,0.493,0.386,0.083), ["Жалғастыру", "Продолжить", "Continue"]],
+		[Rect2(0.305,0.584,0.39,0.084), ["Баптаулар", "Настройки", "Settings"]],
+		[Rect2(0.305,0.670,0.39,0.084), ["Прогресс", "Прогресс", "Progress"]],
+		[Rect2(0.305,0.761,0.39,0.089), ["Шығу", "Выход", "Quit"]]]
+	for c in captions:
+		var r: Rect2 = c[0]
+		LocPatch.patch(_page, MENU, Rect2(r.position.x + r.size.x * .345, r.position.y + r.size.y * .2, r.size.x * .45, r.size.y * .6), c[1], .7)
+	for b in _buttons:
+		_page.move_child(b, -1)
 	set_locale(_locale)
 	set_save_state(_has_save, _percent)
 	_focus(start)
@@ -422,6 +434,11 @@ func show_exit() -> void:
 	_surface(EXIT, 1671.0 / 941.0, "exit")
 	_hit("Иә", Rect2(0.211,0.575,0.271,0.103), func(): exit_requested.emit(), "pill")
 	var no := _hit("Жоқ", Rect2(0.519,0.575,0.270,0.103), show_menu, "pill")
+	LocPatch.patch(_page, EXIT, Rect2(0.225,0.335,0.55,0.105), ["Ойыннан шығасыз ба?", "Выйти из игры?", "Quit the game?"], .72)
+	LocPatch.patch(_page, EXIT, Rect2(0.338,0.592,0.085,0.07), ["Иә", "Да", "Yes"], .75)
+	LocPatch.patch(_page, EXIT, Rect2(0.640,0.592,0.085,0.07), ["Жоқ", "Нет", "No"], .75)
+	for b in _buttons:
+		_page.move_child(b, -1)
 	_focus(no, true)
 
 func _input(event: InputEvent) -> void:

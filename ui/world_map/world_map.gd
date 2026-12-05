@@ -1,4 +1,5 @@
 extends "res://ui/common/art_screen.gd"
+const UiTr = preload("res://ui/integration/ui_tr.gd")
 ## Production campaign view. Artwork stays unchanged; progression is supplied by the game.
 ## chapter is the next/current chapter, 0..6, or 7 when the campaign is complete.
 
@@ -191,15 +192,15 @@ func set_level_state(level_id: String, available: bool, _rating: int = 0) -> voi
 
 func _refresh_stats() -> void:
 	_gold.text = str(_stats.gold)
-	_gold.tooltip_text = "%d алтын" % int(_stats.gold)
-	_allies_button.text = "Одақтастар · %d/4" % _allies
+	_gold.tooltip_text = UiTr.t("%d алтын") % int(_stats.gold)
+	_allies_button.text = UiTr.t("Одақтастар · %d/4") % _allies
 	if _campaign_mode:
-		_level.text = "%d / 7 тарау" % mini(_chapter+1,7)
+		_level.text = UiTr.t("%d / 7 тарау") % mini(_chapter+1,7)
 		_xp_bar.max_value = 7
 		_xp_bar.value = _chapter
-		_xp.text = "%d / 7 өтілді" % _chapter
+		_xp.text = UiTr.t("%d / 7 өтілді") % _chapter
 	else:
-		_level.text = "%d-деңгей" % int(_stats.level)
+		_level.text = UiTr.t("%d-деңгей") % int(_stats.level)
 		_xp_bar.max_value = int(_stats.max_xp)
 		_xp_bar.value = clampi(int(_stats.xp),0,int(_stats.max_xp))
 		_xp.text = "%d / %d" % [int(_stats.xp),int(_stats.max_xp)]
@@ -218,7 +219,7 @@ func _refresh() -> void:
 		_statuses[i].text = "✓ Өтілді" if completed[i] else ("Ағымдағы" if unlocked[i] else "Жабық")
 		_statuses[i].add_theme_color_override("font_color",lime if unlocked[i] else Color("8da59c"))
 		_node_buttons[i].tooltip_text = "%d-тарау · %s · %s" % [i+1,str(_chapter_names[i]),_statuses[i].text]
-	_summary.text = "Кампания аяқталды · 7 / 7 тарау" if _chapter >= IDS.size() else "Өтілді: %d / 7 · Ашық тарауды таңдаңыз" % _chapter
+	_summary.text = "Кампания аяқталды · 7 / 7 тарау" if _chapter >= IDS.size() else UiTr.t("Өтілді: %d / 7 · Ашық тарауды таңдаңыз") % _chapter
 
 func _select_level(index: int) -> void:
 	if unlocked[index]:
