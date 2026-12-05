@@ -273,13 +273,74 @@ func shoot_bow(direction: Vector3) -> bool:
 	mana_pause = .8
 	bow_cd = BOW.DRAW
 	face(hero, direction)
+	note_style("Bow")
+	show_held_bow()
 	bow.shoot(hero.global_position, direction)
 	refresh_resources()
 	return true
 
 
+## The bow appears in Er Tostik's left hand when he shoots (the sword is sheathed meanwhile),
+## its string snaps forward on release, then it hangs ready for a moment before he puts it away.
+const BOW_HOLD := 1.6
+var held_bow: Node3D
+var bow_show := 0.0
+
+
+func attach_held_bow() -> void:
+	if is_instance_valid(held_bow) or not is_instance_valid(hero):
+		return
+	# Held upright in front of the chest in a shooting stance (the actor's -Z is forward),
+	# so it reads from the iso camera whatever the idle arms are doing.
+	held_bow = BOW.held_bow()
+	held_bow.name = "HeldBow"
+	held_bow.position = BOW_GRIP_OFFSET
+	held_bow.rotation_degrees = BOW_GRIP_TURN
+	hero.add_child(held_bow)
+	held_bow.hide()
+
+
+const BOW_GRIP_OFFSET := Vector3(-.10, .92, -.40)
+const BOW_GRIP_TURN := Vector3(0, 0, -12)
+const BOW_SCALE := 1.25
+
+
+func show_held_bow() -> void:
+	attach_held_bow()
+	if not is_instance_valid(held_bow):
+		return
+	bow_show = BOW_HOLD
+	held_bow.show()
+	held_bow.scale = Vector3.ONE * BOW_SCALE * .6
+	var t := held_bow.create_tween()
+	t.tween_property(held_bow, "scale", Vector3.ONE * BOW_SCALE, .08).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	# quick draw, snap release, a small quiver of the string
+	t.tween_method(func(v: float) -> void: BOW.set_draw(held_bow, v), 1.0, 1.0, .01)
+	t.tween_method(func(v: float) -> void: BOW.set_draw(held_bow, v), 1.0, -.12, .06)
+	t.tween_method(func(v: float) -> void: BOW.set_draw(held_bow, v), -.12, .05, .07)
+	t.tween_method(func(v: float) -> void: BOW.set_draw(held_bow, v), .05, 0.0, .08)
+
+
+func update_blade(delta: float) -> void:
+	super.update_blade(delta)
+	if bow_show <= 0.0:
+		return
+	bow_show = maxf(0.0, bow_show - delta)
+	if not action.is_empty() and action != "bow":
+		bow_show = 0.0  # a sword swing puts the bow away at once
+	if is_instance_valid(hero_blade):
+		hero_blade.visible = false
+	if bow_show <= 0.0 and is_instance_valid(held_bow):
+		held_bow.hide()
+
+
+var bow_hitting := false
+
+
 func bow_hit(target: Foe, at: Vector3) -> void:
+	bow_hitting = true
 	var damage := filtered_foe_damage(target, hero_damage(BOW.DAMAGE))
+	bow_hitting = false
 	if is_instance_valid(target.common) and target.common.blocks(hero.position):
 		damage = 0
 	if damage <= 0:
@@ -598,7 +659,7 @@ func start_enemy_strike(_opponent: Foe) -> void:
 	enemy_rate = boss_rules.playback_rate() if boss_rules else 1.0
 	foe.attack_time = 0.0
 	charge_remaining = 0.0
-	locked_target = hero.position
+	locked_target = strike_target()
 	face(foe.body, locked_target - foe.body.position)
 	enemy_cues.begin(enemy_id, active_clip, effects, enemy_anchor)
 	play(foe.player, active_clip, enemy_rate)
@@ -606,6 +667,21 @@ func start_enemy_strike(_opponent: Foe) -> void:
 	if boss_rules:
 		boss_rules.attack_started(active_clip)
 	update_hud()
+
+
+## Where a targeted boss attack lands; the final boss leads the hero's habitual roll.
+func strike_target() -> Vector3:
+	return hero.position
+
+
+## Which weapon is dealing the current hit (for bosses that learn the player's style).
+func hit_source() -> String:
+	if bow_hitting:
+		return "bow"
+	match action:
+		"Heavy_Attack": return "heavy"
+		"Special_Ability": return "magic"
+	return "sword"
 
 
 func opening_range(clip: String) -> float:
@@ -717,6 +793,11 @@ func take_arena_damage(amount: int) -> void:
 		return
 	if Game.data.items.has("amulet"):
 		amount = maxi(1, roundi(amount * .8))
+	amount = soak_armor(amount)
+	if amount <= 0:
+		inv = .64 if expanded_story else .12
+		update_hud()
+		return
 	hp = maxi(0, hp - amount)
 	CombatFeedback.show_damage(effects, hero.position, str(amount), Color("#ff8980"))
 	# Combo windows can land independently. This short grace period only prevents frame overlap.
@@ -942,7 +1023,7 @@ func build_ui() -> void:
 
 
 func update_hud() -> void:
-	hp_text.text = Game.T("cave_hp", [hp, MAX_HP])
+	hp_text.text = hp_line()
 	hp_bar.value = hp
 	update_crit_hud()
 	foe_label.text = Game.T("arena_enemy_hp", [foe.hp, OPPONENT_HP])

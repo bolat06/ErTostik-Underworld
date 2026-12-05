@@ -158,5 +158,5 @@ func update_hud() -> void:
 		hint.text = text.get_slice("\n", 1) if boss_rules else text
 	else:
 		hint.text = Game.T(key + "_entry")
-	hp_text.text = Game.T("cave_hp", [hp, MAX_HP])
+	hp_text.text = hp_line()
 	hp_bar.value = hp

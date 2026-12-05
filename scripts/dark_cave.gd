@@ -281,9 +281,15 @@ func ground_height(at: Vector3) -> float:
 
 
 func side_enemy_defeated(target: Foe) -> bool:
+	var at: Vector3 = target.body.global_position if is_instance_valid(target.body) else hero.position
+	var handled := false
 	if is_instance_valid(expedition) and expedition.defeat(target):
-		return true
-	return approach.defeat_guard(target) if approach else false
+		handled = true
+	elif approach:
+		handled = approach.defeat_guard(target)
+	if handled and expanded_story:
+		drop_loot(at)
+	return handled
 
 
 func walkable(at: Vector3, radius: float) -> bool:
@@ -347,6 +353,6 @@ func update_hud() -> void:
 		hint.text = text.get_slice("\n", 1) if boss_rules else text
 	else:
 		hint.text = Game.T("dark_cave_entry")
-	hp_text.text = Game.T("cave_hp", [hp, MAX_HP])
+	hp_text.text = hp_line()
 	hp_bar.value = hp
 	update_crit_hud()

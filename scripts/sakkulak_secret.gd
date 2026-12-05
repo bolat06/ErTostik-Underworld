@@ -194,7 +194,7 @@ func walkable(at: Vector3, radius: float) -> bool:
 func update_hud() -> void:
 	if puzzle_active and hp > 0:
 		hint.text = Game.T("sakkulak_runes", [rune_input.size(), RUNE_ORDER.size()])
-		hp_text.text = Game.T("cave_hp", [hp, MAX_HP])
+		hp_text.text = hp_line()
 		hp_bar.value = hp
 		return
 	super.update_hud()

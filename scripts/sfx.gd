@@ -76,6 +76,8 @@ func _ready() -> void:
 	streams.step = footstep()
 	streams.blip = tone(520, 470, .05, "tri", .16, 0.0, .004, 2.2)
 	streams.heal = arp([660, 880, 1100], .08, .22)
+	streams.bow = bow_release()
+	streams.armor = blade_hit(520.0, .3, .2)
 	call_deferred("_make_music")
 
 func _make_music() -> void:
@@ -268,6 +270,35 @@ func whoosh(dur: float, vol: float) -> AudioStreamWAV:
 		low2 += (low - low2) * cutoff
 		var env := pow(sin(t * PI), 1.6)
 		buf[i] = low2 * env * vol * 3.2
+	return to_wav(buf)
+
+
+## bow: a warm, damped string "thrum" (falling a little in pitch), a soft wooden knock,
+## and an airy arrow whoosh that trails after — round, not a harsh beep
+func bow_release() -> AudioStreamWAV:
+	var dur := .46
+	var n := int(dur * RATE)
+	var buf := PackedFloat32Array()
+	buf.resize(n)
+	var ph := 0.0
+	var low := 0.0
+	var low2 := 0.0
+	for i in n:
+		var sec := float(i) / RATE
+		var f := lerpf(196.0, 168.0, minf(1.0, sec / .12))
+		ph += f / RATE
+		# string: fundamental + soft 2nd/3rd partials, quick decay, slight vibrato
+		var wob := 1.0 + sin(TAU * 31.0 * sec) * .25 * exp(-sec * 12.0)
+		var string := (sin(TAU * ph) + sin(TAU * ph * 2.0) * .32 * wob + sin(TAU * ph * 3.0) * .12) * exp(-sec * 13.0)
+		# the limb's knock
+		var knock := sin(TAU * 92.0 * sec) * exp(-sec * 60.0) * .9
+		# the arrow leaving: filtered noise swelling after ~40 ms
+		var cutoff := .05 + .12 * exp(-pow((sec - .12) / .09, 2.0))
+		low += (randf() * 2.0 - 1.0 - low) * cutoff
+		low2 += (low - low2) * cutoff
+		var air := low2 * 3.0 * clampf((sec - .02) / .05, 0.0, 1.0) * exp(-sec * 7.0)
+		var attack := minf(1.0, sec / .003)
+		buf[i] = (string * .55 + knock * .35 + air * .5) * attack * .62
 	return to_wav(buf)
 
 

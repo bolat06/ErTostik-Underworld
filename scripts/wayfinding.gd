@@ -3,11 +3,14 @@ extends Node3D
 
 const GRID := .8
 const STEPS := [Vector2i.UP, Vector2i.LEFT, Vector2i.RIGHT, Vector2i.DOWN]
-const TRAIL_INK := Color("#9bf7e6")
+const TRAIL_INK := Color("#ff5236")
+const TRAIL_GLOW := Color("#ffb08a")
 const GOAL_INK := Color("#ffd384")
 const OUTLINE := Color("#16272b")
 const ARROWS := ["→", "↘", "↓", "↙", "←", "↖", "↑", "↗"]
-const TRAIL_COUNT := 6
+const TRAIL_COUNT := 5
+const SPACING := 1.75
+var pulse_clock := 0.0
 
 var goal: Dictionary = {}
 var trail: Array[Vector3] = []
@@ -17,6 +20,18 @@ var route_goal := ""
 var planned_from := Vector3.INF
 var active_map := false
 var glyphs: Array[MeshInstance3D] = []
+## One compass arrow that circles the hero's feet and turns smoothly (any of 360°)
+## toward the next bend of the walkable path, not straight through walls.
+const ORBIT := 1.25
+const TURN_RATE := 11.0
+var pointer: Node3D
+var pointer_yaw := 0.0
+var pointer_goal_yaw := 0.0
+var pointer_wanted := false
+var pointer_fresh := true
+var pointer_floor := 0.0
+var hero_at := Vector3.ZERO
+var hero: Node3D  # followed every rendered frame so the arrow never lags behind
 var marker: Node3D
 var plaque: Label3D
 var header: PanelContainer
@@ -32,6 +47,15 @@ func _ready() -> void:
 		item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(item)
 		glyphs.append(item)
+	pointer = Node3D.new()
+	pointer.name = "CompassArrow"
+	add_child(pointer)
+	var blade := MeshInstance3D.new()
+	blade.mesh = arrow_mesh(true)
+	blade.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	blade.scale = Vector3(1.15, 1, 1.15)
+	pointer.add_child(blade)
+	pointer.hide()
 	marker = Node3D.new()
 	marker.name = "ObjectiveMarker"
 	add_child(marker)
@@ -82,6 +106,10 @@ func clear() -> void:
 	marker.hide()
 	for item in glyphs:
 		item.hide()
+	pointer_wanted = false
+	pointer_fresh = true
+	if is_instance_valid(pointer):
+		pointer.hide()
 	for sign in signs:
 		sign.label.hide()
 
@@ -125,7 +153,7 @@ func draw_route(camera: Camera3D, at: Vector3, target_at: Vector3, height: Calla
 		guidance = str(goal.key) + "  ·  "
 	var forward_point := at
 	var previous := at
-	var remaining := 1.0
+	var remaining := 1.1
 	var index := 0
 	for end in along:
 		var segment := flat(end - previous)
@@ -138,17 +166,25 @@ func draw_route(camera: Camera3D, at: Vector3, target_at: Vector3, height: Calla
 			if flat(where - target_at).length() < .70:
 				break
 			if walkable.is_valid() and not walkable.call(where, .21):
-				remaining += 1.37
+				remaining += SPACING
 				continue
 			var item := glyphs[index]
 			var y := float(height.call(where)) if height.is_valid() else where.y
-			item.global_position = Vector3(where.x, y + .24, where.z)
+			# no arrows painted on stair steps: from the iso camera they stack on each other
+			if height.is_valid() and absf(float(height.call(where + direction * .45)) - float(height.call(where - direction * .45))) > .12:
+				remaining += .4
+				continue
+			# on stairs two arrows can land almost on top of each other: keep them apart
+			if index > 0 and glyphs[index - 1].global_position.distance_to(Vector3(where.x, y + .06, where.z)) < SPACING * .8:
+				remaining += .4
+				continue
+			item.global_position = Vector3(where.x, y + .06, where.z)
 			item.rotation.y = atan2(-direction.x, -direction.z)
 			item.show()
 			if index == 0:
 				forward_point = item.global_position
 			index += 1
-			remaining += 1.37
+			remaining += SPACING
 		if index >= glyphs.size():
 			break
 		if remaining > length:
@@ -156,6 +192,10 @@ func draw_route(camera: Camera3D, at: Vector3, target_at: Vector3, height: Calla
 		previous = end
 	for i in range(index, glyphs.size()):
 		glyphs[i].hide()
+	# the floor trail is replaced by the single compass arrow below
+	for item in glyphs:
+		item.hide()
+	aim_pointer(at, target_at, along, near_use, height)
 	if not near_use:
 		if index > 0:
 			guidance = screen_arrow(camera, at, forward_point) + "  "
@@ -165,6 +205,36 @@ func draw_route(camera: Camera3D, at: Vector3, target_at: Vector3, height: Calla
 	header.show()
 	for sign in signs:
 		sign.label.visible = sign.key != goal.id and flat(sign.at - at).length_squared() <= 38.0
+
+## Heading = a point ~1.8 m ahead along the planned path (so it bends round corners),
+## or straight at the goal once it is close or the path is short.
+func aim_pointer(at: Vector3, target_at: Vector3, along: Array[Vector3], near_use: bool, height: Callable) -> void:
+	hero_at = at
+	pointer_floor = float(height.call(at)) if height.is_valid() else at.y
+	var to_goal := flat(target_at - at)
+	if near_use or to_goal.length() < 1.3:
+		pointer_wanted = false
+		return
+	var ahead := target_at
+	var walked := 0.0
+	var previous := at
+	for turn in along:
+		var step := flat(turn - previous).length()
+		if walked + step >= 1.8:
+			ahead = previous.lerp(turn, (1.8 - walked) / maxf(step, .001))
+			break
+		walked += step
+		previous = turn
+		ahead = turn
+	var dir := flat(ahead - at)
+	if dir.length() < .2:
+		dir = to_goal
+	pointer_goal_yaw = atan2(-dir.x, -dir.z)
+	if pointer_fresh:
+		pointer_yaw = pointer_goal_yaw
+		pointer_fresh = false
+	pointer_wanted = true
+
 
 func trimmed(at: Vector3) -> Array[Vector3]:
 	if trail.size() < 2:
@@ -275,8 +345,12 @@ func add_plate(root_node: Node3D, mesh: Mesh, color: Color, where: Vector3) -> v
 	root_node.add_child(part)
 	part.position = where
 
-func ink(color: Color) -> StandardMaterial3D:
+func ink(color: Color, on_top := false, order := 0) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
+	if on_top:
+		# drawn over bodies and props so the compass is never hidden behind the hero
+		mat.no_depth_test = true
+		mat.render_priority = 10 + order
 	mat.albedo_color = color
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
@@ -292,21 +366,57 @@ func ring_mesh(inner: float, outer: float) -> ArrayMesh:
 			tool.add_vertex(v)
 	return tool.commit()
 
-func arrow_mesh() -> ArrayMesh:
+## A bold floor arrow (shaft + head, tip toward -Z) with a dark rim, like a painted road sign.
+func arrow_mesh(on_top := false) -> ArrayMesh:
 	var result := ArrayMesh.new()
-	for layer in 2:
+	for layer in 3:
 		var tool := SurfaceTool.new()
 		tool.begin(Mesh.PRIMITIVE_TRIANGLES)
-		tool.set_material(ink(OUTLINE if layer == 0 else TRAIL_INK))
-		var wide := .317 if layer == 0 else .232
-		var bottom := .195 if layer == 0 else .125
-		var tip := -.309 if layer == 0 else -.230
-		var center := -.028 if layer == 0 else -.064
-		var y := float(layer) * .009
-		for position in [
-			Vector3(0, y, tip), Vector3(wide, y, bottom), Vector3(0, y, center),
-			Vector3(0, y, tip), Vector3(0, y, center), Vector3(-wide, y, bottom)]:
-			tool.add_vertex(position)
+		var color: Color = [OUTLINE, TRAIL_INK, TRAIL_GLOW][layer]
+		tool.set_material(ink(color, on_top, layer))
+		var grow: float = [.07, 0.0, -.0][layer]
+		var y := float(layer) * .008
+		var head_w := .34 + grow
+		var shaft_w := .13 + grow * .8
+		var tip := -.42 - grow * 1.3
+		var neck := -.06 + grow * .2
+		var tail := .36 + grow
+		var tris: Array[Vector3] = []
+		if layer < 2:
+			tris = [
+				Vector3(0, y, tip), Vector3(head_w, y, neck), Vector3(-head_w, y, neck),
+				Vector3(-shaft_w, y, neck), Vector3(shaft_w, y, neck), Vector3(shaft_w, y, tail),
+				Vector3(-shaft_w, y, neck), Vector3(shaft_w, y, tail), Vector3(-shaft_w, y, tail)]
+		else:
+			# a lighter highlight on the head so it reads as glowing paint
+			tris = [Vector3(0, y, tip + .1), Vector3(.13, y, neck - .04), Vector3(-.13, y, neck - .04)]
+		for v in tris:
+			tool.add_vertex(v)
 		tool.commit(result)
 	return result
 
+
+## Arrows light up one after another toward the goal, so the trail reads as motion.
+func _process(delta: float) -> void:
+	pulse_clock += delta
+	if is_instance_valid(pointer):
+		pointer.visible = pointer_wanted
+		if pointer_wanted:
+			# frame-rate independent ease: always the short way round, no snapping
+			pointer_yaw = lerp_angle(pointer_yaw, pointer_goal_yaw, 1.0 - exp(-TURN_RATE * delta))
+			var facing := Vector3(-sin(pointer_yaw), 0, -cos(pointer_yaw))
+			var breathe := sin(pulse_clock * 3.6) * .07
+			if is_instance_valid(hero):
+				hero_at = hero.global_position
+			# an egg-shaped orbit: farther out when pointing away from the camera so the
+			# floor arrow clears the hero's head, closer when pointing toward the camera
+			var reach := ORBIT - .4 * facing.z + 1.5 * pow(maxf(0.0, -facing.z), 2.0)
+			pointer.global_position = Vector3(hero_at.x, pointer_floor + .07, hero_at.z) + facing * (reach + breathe)
+			pointer.rotation = Vector3(0, pointer_yaw, 0)
+	for i in glyphs.size():
+		var item := glyphs[i]
+		if not item.visible:
+			continue
+		var wave := maxf(0.0, sin(pulse_clock * 4.2 - i * 1.1))
+		var size := 1.0 + wave * .22
+		item.scale = Vector3(size, 1, size)

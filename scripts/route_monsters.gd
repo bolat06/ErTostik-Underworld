@@ -243,14 +243,7 @@ func defeat(target: RefCounted) -> bool:
 			flip.parallel().tween_property(beast.rig, "position:y", .5, .35)
 			flip.tween_interval(.4)
 			flip.tween_property(beast.rig, "position:y", -1.4, .5)
-		var bounty := 6 + tier
-		Game.data.gold += bounty
-		FEEDBACK.show_damage(host.effects, body.position + Vector3.UP * .6, "+%d ◆" % bounty, Color("#ffd56b"))
-		# a fallen monster's spirit restores a little strength
-		if host.hp > 0 and host.hp < host.MAX_HP:
-			host.hp = mini(host.MAX_HP, host.hp + 8)
-			Vfx.spawn(host.effects, "healing", host.hero.global_transform, {"radius": .9})
-			FEEDBACK.show_damage(host.effects, host.hero.position + Vector3.UP * .9, "+8", Color("#8dffa8"))
+		# the reward is a pickup on the floor now: heart, shield or coin (loot_drops.gd)
 		var timer := body.create_tween()
 		timer.tween_interval(1.4)
 		timer.tween_callback(body.queue_free)

@@ -280,16 +280,7 @@ func _beasts(level: float) -> void:
 		var enemy = _nearest(targets)
 		if enemy == null:
 			break
-		var threat = null
-		for beast in route.pack.beasts:
-			if beast.state == "wind" and (beast.mark.distance_to(stage.hero.position) < 2.1 or beast.actor.body.position.distance_to(stage.hero.position) < 2.4):
-				threat = beast
-		if threat and stage.roll_cd <= .0 and stage.action.is_empty():
-			var away: Vector3 = (stage.hero.position - threat.actor.body.position).cross(Vector3.UP).normalized() * 2.2
-			var roll_at: Vector3 = stage.hero.position + away if stage.walkable(stage.hero.position + away, .34) else stage.hero.position - away
-			_aim(roll_at)
-			_key(KEY_SPACE)
-			await _wait(.5)
+		if await _dodge_pack():
 			continue
 		if not snapped and age - started > 3.5 and stage.hero.position.distance_to(enemy.body.position) < 5.0:
 			snapped = true
@@ -300,12 +291,46 @@ func _beasts(level: float) -> void:
 			await _attack(enemy)
 		count = route.pack.slain.size()
 	print("MONSTERS | slain %d | %.1fs | hp %d" % [count, age - started, stage.hp])
+	for beast in route.pack.beasts:
+		if beast.actor.hp > 0 and absf(beast.home.y - level) < .5:
+			print("  left ", beast.key, " ", beast.kind, " hp ", beast.actor.hp, " asleep ", beast.asleep, " at ", beast.actor.body.position, " hero ", stage.hero.position)
 	_require(stage.hp > 0, "route monsters defeated")
+
+## Roll sideways out of a telegraphed pack attack (built monsters and Common Pack brains).
+func _dodge_pack() -> bool:
+	var route = stage.approach
+	if not route or route.get("pack") == null or stage.roll_cd > .0 or not stage.action.is_empty():
+		return false
+	var threat = null
+	for beast in route.pack.beasts:
+		if beast.actor.hp <= 0 or not is_instance_valid(beast.actor.body):
+			continue
+		var gap: float = beast.actor.body.position.distance_to(stage.hero.position)
+		if beast.state == "wind" and (beast.mark.distance_to(stage.hero.position) < 2.1 or gap < 2.4):
+			threat = beast
+		elif is_instance_valid(beast.brain) and beast.awake and beast.brain.warned 				and gap < float(beast.brain.tuning.special_range) * beast.actor.body.scale.x + 1.0:
+			threat = beast
+	if threat == null:
+		return false
+	var away: Vector3 = (stage.hero.position - threat.actor.body.position).cross(Vector3.UP).normalized() * 2.2
+	var roll_at: Vector3 = stage.hero.position + away if stage.walkable(stage.hero.position + away, .34) else stage.hero.position - away
+	_aim(roll_at)
+	_key(KEY_SPACE)
+	escape_count += 1
+	await _wait(.5)
+	return true
 
 func _patrol(group: int) -> void:
 	var route = stage.approach
 	var stop := age + 36.0
 	while not route.groups[group].is_empty() and age < stop and stage.hp > 0 and not fail:
+		if await _dodge_pack():
+			continue
+		# pack monsters from the extra rooms can join a patrol fight: deal with them first
+		var adds: Array = route.pack.alive_near(stage.hero.position, 3.6) if route.get("pack") else []
+		if not adds.is_empty():
+			await _attack(_nearest(adds))
+			continue
 		var targets: Array = []
 		for patrol in route.groups[group]:
 			targets.append(patrol.actor)
@@ -316,6 +341,13 @@ func _patrol(group: int) -> void:
 			await _go(enemy.body.position, 2.8)
 		else:
 			await _attack(enemy)
+	if not route.groups[group].is_empty() or stage.hp <= 0:
+		print("PATROL LEFT hp ", stage.hp, " hero ", stage.hero.position)
+		for patrol in route.groups[group]:
+			print("  patrol hp ", patrol.actor.hp, " at ", patrol.actor.body.position)
+		if route.get("pack"):
+			for beast in route.pack.beasts:
+				print("  pack ", beast.key, " ", beast.kind, " hp ", beast.actor.hp, " awake ", beast.awake, " at ", beast.actor.body.position)
 	_require(route.groups[group].is_empty() and stage.hp > 0, "regular enemies cleared in group %d" % group)
 
 func _boss(index: int) -> void:
@@ -411,6 +443,8 @@ func _boss(index: int) -> void:
 			await _wait(1.2)
 			await _shot("rage-%d" % index)
 		if not adds.is_empty():
+			if await _dodge_pack():
+				continue
 			await _attack(_nearest(adds))
 			continue
 		await _attack(stage.foe, true)

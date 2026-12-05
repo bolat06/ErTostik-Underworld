@@ -149,6 +149,16 @@ var reading := false
 var fetching := false
 var hint: Label
 var hp_text: Label
+## Armor from monster drops soaks damage before health (see loot_drops.gd).
+var armor := 0
+
+
+func hp_line() -> String:
+	var line := Game.T("cave_hp", [hp, MAX_HP])
+	if armor > 0:
+		line += "   ·   %s %d" % [Game.T("armor_short"), armor]
+	return line
+
 var hp_bar: ProgressBar
 var crit_text: Label
 var crit_bar: ProgressBar
@@ -407,6 +417,7 @@ func _physics_process(delta: float) -> void:
 		start_attack(arrows)
 	step_player(delta, mv, Input.is_physical_key_pressed(KEY_SHIFT), aim)
 	update_blade(delta)
+	watch_death(delta)
 	if hp > 0:
 		if lesson == Lesson.DODGE:
 			step_practice(delta)
@@ -447,6 +458,7 @@ func ensure_wayfinder() -> Node3D:
 		wayfinder = WAYFINDING.new()
 		wayfinder.name = "Wayfinding"
 		add_child(wayfinder)
+	wayfinder.hero = hero
 	return wayfinder
 
 
@@ -822,7 +834,55 @@ func start_dash(direction: Vector3) -> void:
 			practice_dashed = true
 
 
+## «Жын ақылы»: every fighting action in a story fight is counted (boss_mind.gd).
+const BOSS_MIND = preload("res://scripts/boss_mind.gd")
+
+
+func note_style(clip: String) -> void:
+	if not expanded_story or not is_instance_valid(hero):
+		return
+	var target: Foe = null
+	var best := INF
+	for other in foes:
+		if other.hp > 0 and is_instance_valid(other.body) and other.body.visible:
+			var d := hero.position.distance_to(other.body.position)
+			if d < best:
+				best = d
+				target = other
+	if target == null or best > 12.0:
+		return  # only real fights teach the demon
+	var kind := ""
+	if clip.begins_with("Attack"):
+		kind = "sword"
+	elif clip == "Heavy_Attack":
+		kind = "heavy"
+	elif clip == "Special_Ability":
+		kind = "magic"
+	elif clip == "Bow":
+		kind = "bow"
+	elif clip == "Dodge_Roll":
+		var to: Vector3 = target.body.position - hero.position
+		to.y = 0
+		var dir := -hero.basis.z
+		dir.y = 0
+		if to.length() > .1 and absf(to.normalized().dot(dir.normalized())) < .75:
+			learn("roll_left" if to.cross(dir).y > 0.0 else "roll_right")
+		return
+	if kind.is_empty():
+		return
+	learn(kind)
+	if best < 2.6:
+		learn("near")
+	elif best > 4.0:
+		learn("far")
+
+
+func learn(kind: String) -> void:
+	BOSS_MIND.record(kind)
+
+
 func begin_action(clip: String, rate: float) -> void:
+	note_style(clip)
 	var track := Vfx.binding("er_tostik", clip)
 	motion_velocity = Vector3.ZERO
 	action = clip
@@ -1112,8 +1172,10 @@ func resolve_enemy_strike(foe: Foe) -> void:
 		update_hud()
 	if in_range and not evading() and inv <= 0:
 		var damage := (9 if foe.guard else 7) if expanded_story else (28 if foe.guard else 18)
+		damage = soak_armor(damage)
 		hp = maxi(0, hp - damage)
-		CombatFeedback.show_damage(effects, hero.position, str(damage), Color("#ff8980"))
+		if damage > 0:
+			CombatFeedback.show_damage(effects, hero.position, str(damage), Color("#ff8980"))
 		inv = .48
 		impact(hero.position)
 		Sfx.play("hurt")
@@ -1125,6 +1187,8 @@ func resolve_enemy_strike(foe: Foe) -> void:
 
 func remove_foe(foe: Foe) -> void:
 	foes.erase(foe)
+	if expanded_story and is_instance_valid(foe.body):
+		drop_loot(foe.body.global_position)
 	Juice.death(effects, foe.body)
 	if is_instance_valid(foe.warning):
 		foe.warning.hide()
@@ -1204,6 +1268,53 @@ func finish_talk() -> void:
 	dialogue_line = null
 	play(marmot_player, "Idle")
 	set_lesson(Lesson.RUN)
+
+
+## Every regular monster leaves a heart, a shield or a coin (loot_drops.gd), in all chapters.
+const LOOT = preload("res://scripts/loot_drops.gd")
+var loot: Node3D
+
+
+func drop_loot(at: Vector3, kind := "") -> void:
+	if not is_instance_valid(loot):
+		loot = LOOT.new()
+		loot.name = "Loot"
+		loot.chapter = self
+		effects.add_child(loot)
+	loot.drop(at, kind)
+
+
+## Armor from drops soaks a hit first; returns what is left for health.
+func soak_armor(amount: int) -> int:
+	if armor <= 0 or amount <= 0:
+		return amount
+	var soaked := mini(armor, amount)
+	armor -= soaked
+	Sfx.play("armor", -9.0, 1.3)
+	if soaked >= amount:
+		CombatFeedback.show_damage(effects, hero.position, "-%d %s" % [soaked, Game.T("armor_short")], Color("#9fcbff"))
+	return amount - soaked
+
+
+## After the fall animation a death menu offers Restart (checkpoint) or Exit (main menu).
+var death_menu: CanvasLayer
+var dead_time := 0.0
+
+
+func watch_death(delta: float) -> void:
+	if hp > 0:
+		dead_time = 0.0
+		if is_instance_valid(death_menu):
+			death_menu.queue_free()
+		return
+	if not expanded_story or is_instance_valid(death_menu):
+		return
+	dead_time += delta
+	if dead_time >= 1.3:
+		death_menu = preload("res://scripts/pause_menu.gd").new()
+		death_menu.mode = "death"
+		death_menu.chapter = self
+		add_child(death_menu)
 
 
 func retry_fight() -> void:
@@ -1603,6 +1714,6 @@ func update_hud() -> void:
 			hint.text = Game.T("boss_open", [foes[0].exposed])
 	else:
 		hint.text = Game.T(keys[lesson])
-	hp_text.text = Game.T("cave_hp", [hp, MAX_HP])
+	hp_text.text = hp_line()
 	hp_bar.value = hp
 	update_crit_hud()

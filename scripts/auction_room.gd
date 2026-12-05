@@ -219,5 +219,5 @@ func update_hud() -> void:
 	hint.text = Game.T("auction_entry")
 	if not notice.is_empty():
 		hint.text = notice + "\n" + hint.text
-	hp_text.text = Game.T("cave_hp", [hp, MAX_HP])
+	hp_text.text = hp_line()
 	hp_bar.value = hp

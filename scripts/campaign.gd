@@ -296,6 +296,18 @@ func open_chapter(index: int, follow_story := true) -> void:
 	stage.closed.connect(_stage_closed)
 	add_child(stage)
 
+## Pause menu "Restart": the current chapter opens again from its start.
+func restart_chapter() -> void:
+	if not is_instance_valid(stage) or closing:
+		return
+	var index := selection
+	var old := stage
+	stage = null
+	old.hide()
+	old.queue_free()
+	open_chapter.call_deferred(index, false)
+
+
 func _open_auction_replay() -> void:
 	if is_instance_valid(stage):
 		return

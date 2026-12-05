@@ -40,7 +40,7 @@ func interact() -> void:
 func update_hud() -> void:
 	if rescued and gate_open and talk_index >= 0 and talk_index < TALK_LINES:
 		hint.text = Game.T("tolagay_talk_%d" % (talk_index + 1)) + "\n" + Game.T("cave_dialogue_next")
-		hp_text.text = Game.T("cave_hp", [hp, MAX_HP])
+		hp_text.text = hp_line()
 		hp_bar.value = hp
 		if bar:
 			bar.say(Game.T("tolagay_talk_%d" % (talk_index + 1)))
