@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Ер Төстік: Жер асты әлемі"
-run/main_scene="res://scenes/campaign.tscn"
+run/main_scene="res://ui/integration/campaign_ui.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="ErTostik"
 config/icon="res://art/ui/portraits/portrait_tostik.png"
@@ -30,6 +30,10 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[gui]
+
+theme/custom_font="res://ui/fonts/ui_sans.tres"
 
 [editor_plugins]
 

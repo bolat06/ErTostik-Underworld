@@ -226,13 +226,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.physical_keycode if event.physical_keycode != 0 else event.keycode:
 			KEY_1, KEY_2, KEY_3, KEY_4:
-				# 1–4 choose the ally, Q calls the chosen one
+				# 1–4 choose the ally, T calls the chosen one
 				if expanded_story:
 					var key: int = event.physical_keycode if event.physical_keycode else event.keycode
 					select_ally(SUMMON_IDS[key-KEY_1])
 					get_viewport().set_input_as_handled()
 					return
-			KEY_Q:
+			KEY_T:
+				# Expeditions V4 controls: T calls the ally (Tolagay's strike in V4).
 				if expanded_story:
 					if not summon_ally(chosen_ally()):
 						Sfx.play("click", -8.0, .7)

@@ -1,0 +1,79 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.4.335 - Forward+ - Using Device #0: Unknown - llvmpipe (LLVM 20.1.2, 256 bits)
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:97)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio/audio_server.cpp:258)
+
+PASS Menu · Баптаулар opens settings
+PASS Menu · Прогресс opens the map
+PASS Menu · Шығу asks for confirmation
+PASS Exit · Жоқ returns to the menu
+PASS Menu · Бастау with progress asks before a new journey
+PASS Menu · Жалғастыру opens the saved chapter
+PASS Leaving the chapter returns to the menu
+PASS Map · Квест opens quests
+PASS quests · Картаға оралу returns to the map
+PASS Map · Жетістіктер opens achievements
+PASS achievements · Картаға оралу returns to the map
+PASS Map · Кейіпкерлер opens collection
+PASS collection · Картаға оралу returns to the map
+PASS Map · Баптаулар (left) opens settings
+PASS Settings opened from the map returns to the map
+PASS Map · gear (top right) opens settings
+PASS Map · gold shows the gold info
+PASS Map · allies counter opens the collection
+PASS Map · Квест (top) opens quests
+PASS Quests · Байдың базары is available after chapter 4
+PASS Quests · Байдың базары opens the auction
+PASS Map · locked chapter shows a hint and stays closed
+PASS Map · finished chapter asks before replaying
+PASS Map · replay opens that chapter
+PASS Map · ← Артқа returns to the menu
+PASS Settings · Графика highlights its section
+PASS Settings · Басқару highlights its section
+PASS Settings · Дыбыс highlights its section
+PASS Settings · Пернелерді баптау opens the key list
+PASS Keys · Артқа returns to settings
+PASS Settings · Жалпы opens general settings
+PASS General · Русский switches the game language
+PASS General · Қазақша switches back
+PASS General · camera shake toggles
+PASS General · sound on/off toggles
+PASS General · Артқа returns to settings
+PASS Slider · Жалпы дыбыс changes the master volume at once
+PASS Slider · Музыка changes the music bus at once
+PASS Slider · Дыбыс әсерлері changes the effects bus at once
+PASS Unsaved-changes marker appears
+PASS Resolution · → resizes the real window to 1366×768 ((1366, 768))
+PASS Resolution · → again: 1600×900 ((1600, 900))
+PASS Resolution · ← goes back to 1366×768
+PASS Quality · → wraps to Төмен and lowers the 3D scale
+PASS Quality · ← back to Жоғары
+PASS Screen mode · → goes fullscreen
+PASS Resolution arrows are off in fullscreen
+PASS Screen mode · ← back to the chosen window
+PASS Артқа discards every unsaved change
+PASS Артқа restores the saved window size
+PASS Артқа restores the saved master volume
+PASS Сақтау stores and confirms
+PASS Saved resolution stays applied ((1600, 900))
+PASS After restart: volumes come back from disk
+PASS After restart: screen and quality come back from disk
+PASS Settings screen shows the saved values
+PASS Title · Тіл opens the languages
+PASS Title · English is chosen and the list folds back
+PASS Title · Қазақша is chosen
+SETTINGS_FULL: 59 checks, 0 failures
+WARNING: 52 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

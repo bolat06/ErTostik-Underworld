@@ -61,7 +61,8 @@ static func slabs(parent: Node3D, at: Vector3, size: Vector2, style: String, gra
 	material.set_shader_parameter("joint", seams)
 	var floor_node := MeshInstance3D.new()
 	floor_node.mesh = mesh
-	floor_node.material_override = material
+	# Expeditions V4 chapter-map look (visual only; see scripts/v4_look.gd).
+	floor_node.material_override = preload("res://scripts/v4_look.gd").floor_material(style, natural)
 	floor_node.position = at
 	floor_node.rotation.x = -atan(grade)
 	floor_node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

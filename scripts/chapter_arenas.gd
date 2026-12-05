@@ -91,8 +91,8 @@ static func build(host: Node3D, style: String) -> void:
 			edge_blocks.append(Transform3D(b.scaled_local(Vector3(.98,height+1.7,.34)),center+Vector3.UP*(height-1.7)*.5))
 			coping.append(Transform3D(b.scaled_local(Vector3(.99,.13,.48)),center+Vector3.UP*(height+.055)))
 	var stone := Color(THEME[style][2])
-	_blocks(host.geometry,edge_blocks,stone.darkened(.36))
-	_blocks(host.geometry,coping,stone.lightened(.15))
+	_blocks(host.geometry,edge_blocks,stone.darkened(.36),style)
+	_blocks(host.geometry,coping,stone.lightened(.15),style,true)
 	# Outcrops below the walkable rim catch the light and show the drop.
 	var natural := "res://art/environment/ertostik/tutorial/natural/"
 	for cell: Vector2i in floor_cells:
@@ -180,15 +180,19 @@ static func gallery_edges(host: Node3D, rooms: Array, style: String) -> void:
 			base.append(Transform3D(rot * Basis.from_scale(Vector3(.99,high+1.4,.25)),pos+Vector3.UP*(high-1.4)*.5))
 			caps.append(Transform3D(rot * Basis.from_scale(Vector3(.98,.12,.34)),pos+Vector3.UP*(high+.04)))
 	var tint := Color(THEME[style][2])
-	_blocks(host.geometry,base,tint.darkened(.34))
-	_blocks(host.geometry,caps,tint.lightened(.13))
+	_blocks(host.geometry,base,tint.darkened(.34),style)
+	_blocks(host.geometry,caps,tint.lightened(.13),style,true)
 
-static func _blocks(parent: Node3D, transforms: Array[Transform3D], tint: Color) -> void:
+static func _blocks(parent: Node3D, transforms: Array[Transform3D], tint: Color, style := "", lighter := false) -> void:
 	var mesh := BoxMesh.new()
-	var material := StandardMaterial3D.new()
-	material.albedo_color = tint
-	material.roughness = .9
-	mesh.material = material
+	if style.is_empty():
+		var material := StandardMaterial3D.new()
+		material.albedo_color = tint
+		material.roughness = .9
+		mesh.material = material
+	else:
+		# Expeditions V4 chapter rock (visual only; see scripts/v4_look.gd).
+		mesh.material = preload("res://scripts/v4_look.gd").wall_material(style, lighter)
 	var pieces := MultiMesh.new()
 	pieces.transform_format = MultiMesh.TRANSFORM_3D
 	pieces.mesh = mesh

@@ -188,7 +188,7 @@ func test_combat() -> void:
 	root.push_input(motion, true)
 	effects.clear()
 	var heavy := InputEventKey.new()
-	heavy.physical_keycode = KEY_C
+	heavy.physical_keycode = KEY_Q
 	heavy.pressed = true
 	root.push_input(heavy, true)
 	check(arena.action == "Heavy_Attack" and arena.swing_zone == arena.heavy_zone,

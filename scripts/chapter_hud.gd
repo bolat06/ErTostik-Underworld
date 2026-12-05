@@ -10,7 +10,7 @@ const ALLIES := [
 	{"id": "zhelayak", "icon": "res://art/ui/icon_ability_zhelayak.png", "key": ""},
 	{"id": "koltausar", "icon": "res://art/ui/icon_ability_koltausar.png", "key": ""},
 	{"id": "sakkulak", "icon": "res://art/ui/icon_ability_saqqulaq.png", "key": ""},
-	{"id": "tolagay", "icon": "res://art/ui/icon_ability_tolagai.png", "key": "Q"},
+	{"id": "tolagay", "icon": "res://art/ui/icon_ability_tolagai.png", "key": "T"},
 ]
 ## Dialogue speaker names (as written in the lines) → portrait ids from the dialogue pack.
 const SPEAKERS := {

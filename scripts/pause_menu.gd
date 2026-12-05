@@ -5,8 +5,14 @@ extends CanvasLayer
 ##   mode "death":       Restart (from the last checkpoint) · Exit (to the main menu).
 ## Arrow keys / W S move between buttons, Enter or Space presses, Esc = Continue (pause only).
 
-const GOLD := Color("#d8b46a")
-const INK := Color("#f6dfa4")
+# Qara Qaqpa palette (visual only; actions below are unchanged)
+const GOLD := Color("#b7ff37")
+const INK := Color("#f4e8c8")
+const DEEP := Color("#041a1b")
+const PANEL := Color("#073532")
+const LINE := Color("#28635b")
+const RED := Color("#e5484d")
+const UiStyle = preload("res://ui/integration/palette.gd")
 
 var chapter: Node
 var mode := "pause"
@@ -28,32 +34,39 @@ func _ready() -> void:
 	add_child(center)
 	panel = PanelContainer.new()
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#10171cf4")
-	style.border_color = Color("#9c3b33") if mode == "death" else GOLD
+	style.bg_color = Color(DEEP, .97)
+	style.border_color = Color(RED, .8) if mode == "death" else Color(GOLD, .6)
 	style.set_border_width_all(2)
-	style.set_corner_radius_all(12)
-	style.shadow_color = Color(0, 0, 0, .55)
-	style.shadow_size = 18
-	style.content_margin_left = 38
-	style.content_margin_right = 38
+	style.set_corner_radius_all(22)
+	style.anti_aliasing = true
+	style.shadow_color = Color(0, 0, 0, .6)
+	style.shadow_size = 22
+	style.shadow_offset = Vector2(0, 8)
+	style.content_margin_left = 40
+	style.content_margin_right = 40
 	style.content_margin_top = 26
-	style.content_margin_bottom = 28
+	style.content_margin_bottom = 30
 	panel.add_theme_stylebox_override("panel", style)
 	center.add_child(panel)
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 11)
-	column.custom_minimum_size.x = 380
+	column.custom_minimum_size.x = 400
 	panel.add_child(column)
+	var kicker := Label.new()
+	kicker.text = "QARA QAQPA · ЕР ТӨСТІК"
+	kicker.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	kicker.add_theme_font_size_override("font_size", 12)
+	kicker.add_theme_color_override("font_color", Color(RED, .9) if mode == "death" else Color("#8fcf3a"))
+	column.add_child(kicker)
 
 	var title := Label.new()
 	title.text = Game.T("death_title" if mode == "death" else "pause_title")
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 42)
+	title.add_theme_font_size_override("font_size", 44)
 	title.add_theme_color_override("font_color", Color("#ff8a78") if mode == "death" else INK)
-	title.add_theme_color_override("font_outline_color", Color("#0b0f12"))
-	title.add_theme_constant_override("outline_size", 8)
-	if Game.font:
-		title.add_theme_font_override("font", Game.font)
+	title.add_theme_color_override("font_shadow_color", Color(0, 0, 0, .65))
+	title.add_theme_constant_override("shadow_offset_y", 3)
+	title.add_theme_font_override("font", UiStyle.SERIF)
 	column.add_child(title)
 	if mode == "death":
 		var sub := Label.new()
@@ -61,7 +74,7 @@ func _ready() -> void:
 		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		sub.add_theme_font_size_override("font_size", 14)
-		sub.add_theme_color_override("font_color", Color("#c9b9a6"))
+		sub.add_theme_color_override("font_color", Color("#c8d6cf"))
 		column.add_child(sub)
 	_ornament(column)
 
@@ -98,9 +111,10 @@ func _settings(column: VBoxContainer) -> void:
 		caption.text = Game.T(entry[0])
 		caption.custom_minimum_size.x = 110
 		caption.add_theme_font_size_override("font_size", 14)
-		caption.add_theme_color_override("font_color", Color("#b9cdc3"))
+		caption.add_theme_color_override("font_color", Color("#a3bfb2"))
 		row.add_child(caption)
 		var slider := HSlider.new()
+		_style_slider(slider)
 		slider.focus_mode = Control.FOCUS_NONE
 		slider.min_value = 0.0
 		slider.max_value = 1.0
@@ -118,7 +132,9 @@ func _settings(column: VBoxContainer) -> void:
 	shake.text = Game.T("set_shake")
 	shake.button_pressed = bool(Game.data.get("shake", true))
 	shake.add_theme_font_size_override("font_size", 14)
-	shake.add_theme_color_override("font_color", Color("#b9cdc3"))
+	shake.add_theme_color_override("font_color", Color("#a3bfb2"))
+	shake.add_theme_color_override("font_hover_color", INK)
+	shake.add_theme_color_override("font_pressed_color", INK)
 	shake.toggled.connect(func(on: bool): Game.data.shake = on)
 	column.add_child(shake)
 	var keys := Label.new()
@@ -126,15 +142,28 @@ func _settings(column: VBoxContainer) -> void:
 	keys.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	keys.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	keys.add_theme_font_size_override("font_size", 12)
-	keys.add_theme_color_override("font_color", Color("#7f978c"))
+	keys.add_theme_color_override("font_color", Color("#7f9a8e"))
 	column.add_child(keys)
 
 
 func _ornament(column: VBoxContainer) -> void:
-	var line := ColorRect.new()
-	line.color = Color(GOLD, .35)
-	line.custom_minimum_size = Vector2(0, 1)
-	column.add_child(line)
+	column.add_child(UiStyle.ornament(300, Color(RED, .85) if mode == "death" else GOLD))
+
+
+func _style_slider(slider: HSlider) -> void:
+	var track := StyleBoxFlat.new()
+	track.bg_color = Color("#0b3f3a")
+	track.set_corner_radius_all(4)
+	track.content_margin_top = 3
+	track.content_margin_bottom = 3
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = GOLD
+	fill.set_corner_radius_all(4)
+	fill.content_margin_top = 3
+	fill.content_margin_bottom = 3
+	slider.add_theme_stylebox_override("slider", track)
+	slider.add_theme_stylebox_override("grabber_area", fill)
+	slider.add_theme_stylebox_override("grabber_area_highlight", fill)
 
 
 # ------------------------------------------------------------------ actions
@@ -221,22 +250,29 @@ func _button(parent: Control, number: String, caption: String, action: Callable,
 	var button := Button.new()
 	button.text = caption
 	button.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	button.custom_minimum_size.y = 48
-	button.add_theme_font_size_override("font_size", 19)
-	button.add_theme_color_override("font_color", Color("#e8dcc0"))
-	button.add_theme_color_override("font_hover_color", Color("#fff3d2"))
-	button.add_theme_color_override("font_focus_color", Color("#fff3d2"))
-	if Game.font:
-		button.add_theme_font_override("font", Game.font)
-	var base := Color("#3a2421") if mode == "death" and accent else (Color("#2c4a3e") if accent else Color("#1a2628"))
+	button.custom_minimum_size.y = 50
+	button.add_theme_font_size_override("font_size", 20)
+	button.add_theme_font_override("font", UiStyle.SERIF)
+	var light := accent and mode != "death"
+	var text := DEEP if light else INK
+	button.add_theme_color_override("font_color", text)
+	button.add_theme_color_override("font_hover_color", text if light else GOLD)
+	button.add_theme_color_override("font_focus_color", text if light else Color("#ffffff"))
+	button.add_theme_color_override("font_pressed_color", text)
+	var base := Color("#5a1f22") if mode == "death" and accent else (GOLD if accent else PANEL)
+	var edge := RED if mode == "death" and accent else (GOLD if accent else LINE)
 	for state in ["normal", "hover", "pressed", "focus"]:
 		var style := StyleBoxFlat.new()
-		style.bg_color = base if state == "normal" else base.lightened(.14 if state != "pressed" else .05)
-		style.border_color = GOLD if state in ["hover", "focus"] else Color("#46564f")
-		style.set_border_width_all(1)
-		style.border_width_left = 4 if state in ["hover", "focus"] else 1
-		style.set_corner_radius_all(6)
+		style.bg_color = base if state == "normal" else (base.lightened(.12) if state != "pressed" else base.darkened(.15))
+		style.border_color = edge if state == "normal" else (INK if state == "focus" else GOLD)
+		style.set_border_width_all(2 if state == "focus" else 1)
+		style.set_corner_radius_all(25)
+		style.anti_aliasing = true
 		style.content_margin_left = 18
+		style.content_margin_right = 18
+		if accent and state in ["normal", "hover", "focus"]:
+			style.shadow_color = Color(edge, .25)
+			style.shadow_size = 10
 		button.add_theme_stylebox_override(state, style)
 	button.pressed.connect(func():
 		Sfx.play("click")

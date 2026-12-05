@@ -633,7 +633,8 @@ func _unhandled_input(event: InputEvent) -> void:
 					Vfx.spawn(effects, "healing", hero.global_transform)
 					Sfx.play("heal")
 					update_hud()
-			KEY_C:
+			KEY_Q:
+				# Expeditions V4 controls: Q is the heavy strike.
 				use_heavy(facing_aim())
 			KEY_R:
 				cast_magic()

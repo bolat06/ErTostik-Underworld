@@ -4,17 +4,17 @@ extends Control
 
 const SLOT := Vector2(58, 58)
 const GAP := 7.0
-const FRAME := Color("#c9a25a")
-const DARK := Color("#141b22e6")
-const READY := Color("#f2dfb4")
+const FRAME := Color("#8fcf3a")  # Qara Qaqpa lime frame
+const DARK := Color("#062523e6")  # Qara Qaqpa deep teal
+const READY := Color("#f4e8c8")
 const SLOTS := [
 	# key label, icon, name key, cooldown field, mana cost field
 	["↑←↓→", "sword", "bar_attack", "", ""],
-	["C", "strike", "bar_strike", "heavy_cd", "HEAVY_COST"],
+	["Q", "strike", "bar_strike", "heavy_cd", "HEAVY_COST"],
 	["R", "magic", "bar_magic", "magic_cd", "MAGIC_COST"],
 	["Space", "roll", "bar_roll", "roll_cd", ""],
 	["X", "bow", "bar_bow", "bow_cd", "BOW_COST"],
-	["Q", "ally", "bar_ally", "", ""],
+	["T", "ally", "bar_ally", "", ""],
 	["V", "bandage", "bar_bandage", "", ""],
 	["E", "hand", "bar_use", "", ""],
 ]

@@ -1,0 +1,42 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+START CHAPTER 1
+TUTORIAL | guard opening seen | fight 7.4s | hp 91
+START CHAPTER 2
+SPIKES | true | at 4.2s
+BOSS 2 | 12.2s | HP 100 -> 64 (min 64) | hits 4 | dodges 0 | TailSweep,rage,Lunge,TailGrab
+ROUTE 2 | 19.1s | minimum hp 92
+START CHAPTER 3
+MONSTERS | slain 2 | 10.6s | hp 76
+MONSTERS | slain 5 | 20.3s | hp 67
+CART | true | at 9.0s | boss (5.312325, 0.0, 0.001899)
+BOSS 3 | 19.0s | HP 100 -> 83 (min 51) | hits 3 | dodges 1 | Charge,Stomp,rage
+ROUTE 3 | 54.8s | minimum hp 67
+START CHAPTER 4
+MONSTERS | slain 2 | 8.0s | hp 79
+MONSTERS | slain 7 | 47.2s | hp 68
+BOSS 4 | 23.1s | HP 100 -> 89 (min 89) | hits 1 | dodges 0 | WaterBolt,SirenSong,rage
+ROUTE 4 | 80.9s | minimum hp 58
+START CHAPTER 5
+MONSTERS | slain 2 | 10.7s | hp 63
+MONSTERS | slain 7 | 30.5s | hp 82
+BOSS 5 | 14.3s | HP 100 -> 66 (min 66) | hits 2 | dodges 1 | Fade,Spin,rage,Scare
+ROUTE 5 | 67.9s | minimum hp 53
+START CHAPTER 6
+MONSTERS | slain 2 | 9.0s | hp 100
+MONSTERS | slain 4 | 36.8s | hp 0
+  left lair0 mystan hp 71 asleep false at (15.40265, 3.2, 31.3773) hero (13.65355, 3.2, 27.89924)
+  left extra1 kolenke_bori hp 29 asleep false at (13.70459, 3.2, 26.95056) hero (13.65355, 3.2, 27.89924)
+  left extra2 kolenke_bori hp 14 asleep false at (12.93274, 3.2, 27.7331) hero (13.65355, 3.2, 27.89924)
+FAILED 424.08s | route monsters defeated
+PATROL LEFT hp 0 hero (13.65355, 3.2, 27.89924)
+  patrol hp 9 at (10.49985, 3.2, 28.12469)
+  pack lair0 mystan hp 71 awake true at (15.40265, 3.2, 31.3773)
+  pack extra1 kolenke_bori hp 29 awake true at (13.70459, 3.2, 26.95056)
+  pack extra2 kolenke_bori hp 14 awake true at (12.93274, 3.2, 27.7331)
+WARNING: 42 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 2 RID allocations of type 'N13RendererDummy15MaterialStorage13DummyMaterialE' were leaked at exit.
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

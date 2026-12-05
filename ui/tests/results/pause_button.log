@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS Hidden during the opening fall (Esc there leaves the chapter)
+PASS Shown once the chapter is playable
+PASS Button opens the chapter's own pause menu
+PASS Button hides while the game is paused
+PASS A second press never stacks another menu
+PASS Continue resumes the game and brings the button back
+PASS Hidden when the hero has fallen
+PASS Hidden on the main menu
+PAUSE_BUTTON: 8 checks, 0 failures
