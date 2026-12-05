@@ -25,8 +25,9 @@ func _ready() -> void:
 			save_path = "user://save_test_%s.json" % test_role
 	# Godot's bundled Open Sans (OFL), emboldened. Arial was removed: it may not be redistributed.
 	var bold := FontVariation.new()
-	bold.base_font = ThemeDB.fallback_font
-	bold.variation_embolden = .9
+	# Bold HUD font like the team's V4 build (PT Sans Bold, OFL; Arial may not be redistributed).
+	bold.base_font = load("res://ui/fonts/PT_Sans-Web-Bold.ttf")
+	bold.variation_embolden = 0.0
 	font = bold
 	migrate_story_save()
 	load_save()

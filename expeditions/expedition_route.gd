@@ -108,6 +108,14 @@ func _init(chapter: Node3D, kind: String) -> void:
 func _ready() -> void:
 	art = (load(PATH + "scenes/" + style + ".tscn") as PackedScene).instantiate()
 	add_child(art)
+	var details := preload("res://expeditions/dungeon_details.gd").new()
+	details.name = "DungeonDetails"
+	add_child(details)
+	details.dress_route(self)
+	var atmosphere := preload("res://expeditions/room_atmosphere.gd").new()
+	atmosphere.name = "RoomAtmosphere"
+	add_child(atmosphere)
+	atmosphere.build(self)
 	finish_gate = (load("res://art/environment/ertostik/interactives/portcullis.tscn") as PackedScene).instantiate() as Node3D
 	art.add_child(finish_gate)
 	finish_gate.global_position = Vector3(0, 6.4, 56.8)

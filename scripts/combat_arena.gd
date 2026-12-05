@@ -62,6 +62,11 @@ func _ready() -> void:
 func setup_combat() -> void:
 	lesson = Lesson.FIGHT
 	build_floor()
+	if is_instance_valid(expedition) and expedition.get("style"):
+		var details := preload("res://expeditions/dungeon_details.gd").new()
+		details.name = "ArenaDressing"
+		geometry.add_child(details)
+		details.dress_arena(self, expedition.style)
 	spawn_hero(starting_position())
 	cues = CueScene.instantiate()
 	enemy_cues = CueScene.instantiate()
