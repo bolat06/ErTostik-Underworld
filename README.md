@@ -1,5 +1,7 @@
 # Ер Төстік · Жер асты әлемі
 
+[English](README.en.md) · **Русский**
+
 ## ⬇️ [Скачать игру (Windows, ErTostik_Windows.zip)](https://github.com/bolat06/ErTostik-Underworld/releases/download/v1.0-jam/ErTostik_Windows.zip)
 
 Скомпилированный билд лежит в разделе **[Releases → v1.0-jam](https://github.com/bolat06/ErTostik-Underworld/releases/tag/v1.0-jam)** (файл 137 МБ больше лимита GitHub в 100 МБ для папок репозитория). Распакуйте и запустите `ErTostik.exe`.
