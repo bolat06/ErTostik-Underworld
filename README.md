@@ -76,4 +76,4 @@
 
 ## Команда и лицензии
 
-Команда **Baursak Overflow**: bolat06, Рахат (L1bnoss), bauyrsaq01. Модели и музыка — CC0 / CC BY (см. `CREDITS.md`). Шрифты PT Sans / PT Serif — OFL.
+Команда **Baursak Overflow**: bolat06, Рахат (L1bnoss), bauyrsaq01. Код — MIT (см. `LICENSE`). Модели и музыка — CC0 / CC BY (см. `CREDITS.md`). Шрифты PT Sans / PT Serif — OFL.
